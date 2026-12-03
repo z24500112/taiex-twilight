@@ -68,6 +68,12 @@ export function pineFormatDiagnostics(version:number,locate:Locate,describe:Desc
     const operation=owner+'.'+name
     for(const [index,value] of args.entries()){
       if(index===0)continue
+      // A bare na has no type to format: log.info("{0}", na) fails to
+      // compile at the call (TradingView: Wrong type name: "na").
+      if(isLog&&typeOf(value)?.type==='na'){
+        logs.push({position:locate(callee.object)??locate(callee),message:'Wrong type name: '+quoted('na')})
+        continue
+      }
       if(unresolved.has(value)){
         (isLog?cascades:expressions).push(checkArguments(operation,'arg_'+index,value,undefined,expected,true))
       }else{

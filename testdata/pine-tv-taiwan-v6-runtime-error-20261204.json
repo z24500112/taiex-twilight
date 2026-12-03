@@ -1,0 +1,30 @@
+{
+ "tool": "Claude in Chrome",
+ "captured": "2026-12-04",
+ "page": "https://www.tradingview.com/chart/G09bibgs/",
+ "layout": "Pine 相容性驗證",
+ "chart": {
+  "symbol": "TWSE_DLY:2330",
+  "resolution": "1D",
+  "timezone": "Asia/Taipei",
+  "last": "2026-12-03"
+ },
+ "program": "pine-tv-taiwan-v6-runtime-error-20261204.pine",
+ "source_sha256": "b01703fdec82d4d589037c2ab0a4423fa7e700c71713c19098da82a1445685f4",
+ "bars": {
+  "file": "pine-tv-taiwan-v6-plots-20261204-2330-1D.json.gz",
+  "sha256": "cc6ed8011fe682c38794a01b546a0cfc75dc94e6c5fbf8128a32e6930e9c8383",
+  "note": "the same TSMC daily bars from 1994-09-05, bar_index 7858 on the last"
+ },
+ "note": "The study's error status after the script stops (study.status().errorDescription).",
+ "prefix": "[2026-12-03T09:00:00.000+08:00]: ",
+ "logs": [],
+ "runtimeError": {
+  "code": "RE10142",
+  "error": "Error on bar {bar_index}: 停止 6.42507",
+  "bar_index": 100,
+  "title": "User-defined error",
+  "is_user_defined": true,
+  "line": 4
+ }
+}

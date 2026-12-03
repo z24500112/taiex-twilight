@@ -57,7 +57,8 @@ function PineLogs({ logs, onClear }: { logs: PineLog[]; onClear: () => void }) {
       <button type="button" onClick={onClear}>清除</button>
     </header>
     <ol>{shown.map((item, index) => <li key={index} className={'pine-log-' + item.level}>
-      <span>{logLevels[item.level]}</span><pre>{item.text}</pre>
+      {/* TradingView's Pine Logs read "[time]: message". */}
+      <span>{logLevels[item.level]}</span><pre>{item.text.replace(/^(\[[^\]\n]*\]) /, '$1: ')}</pre>
     </li>)}</ol>
   </section>
 }

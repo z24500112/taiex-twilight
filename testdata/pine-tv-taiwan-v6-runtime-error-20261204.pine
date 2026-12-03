@@ -1,0 +1,5 @@
+//@version=6
+indicator("P v6 runtime")
+if bar_index == 100
+    runtime.error("停止 " + str.tostring(close))
+plot(close)

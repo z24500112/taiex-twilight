@@ -39,6 +39,13 @@ hline／fill 探針（`pine-tv-taiwan-v6-hline-fill-20261204`）在同兩檔執�
 
 - **hline 之間的填色：** `fill(h1, h2)` 原本被站內丟掉（只認得 plot 當兩端）。現在被填色引用的 hline 會建一條各介面都不顯示的價位序列，當作填色的兩端；「樣式」分頁不列出這條序列。
 
+log 探針（`pine-tv-taiwan-v6-logs-20261204`）在台積電日 K 最後一根以 `log.info`、`log.warning`、`log.error` 記 18 則訊息：預設數字格式（千分位、三位小數、`NaN`、`-0`、1e21 全展開）、布林與字串、`#.##`、`percent`、`integer`、`date`（以 UTC 格式化）、陣列、單引號跳脫、參數順序與多行。本站逐則的層級、時間戳與內文都一致（`scripts/pine-v6-logs.cjs`）。比對找出並修正了：
+
+- **未定型的 na：** `log.info("{0}", na)` 原生在編譯時以 `Wrong type name: "na"` 報在呼叫開頭，站內原本印出 `NaN`；現在同樣拒絕。
+- **面板格式：** 原生面板寫「[時間]: 訊息」，站內 Pine Logs 補上冒號。
+
+`runtime.error` 探針（`pine-tv-taiwan-v6-runtime-error-20261204`）在第 100 根停止，原生為 `RE10142`、`Error on bar 100: 停止 6.42507`、第 4 行，站內訊息相同。`alert()` 與 `alertcondition()` 只在即時 K 棒觸發，歷史資料沒有原生紀錄可比，維持待驗證。
+
 input 探針在台積電日 K 與 60 分 K 用預設值執行全部 13 種 `input.*` 與泛型 `input()` 的多載，含 `options`、列舉標題、時段、時間戳、週期與商品請求。數值逐棒 plot，字串在最後一根寫入表格。14 列都一致。
 
 syminfo 探針在台積電、0050 與環球晶日 K 執行，比對的是站內個股頁實際算出的 syminfo：索引記錄一份站內 `/instruments/<代號>` 的回應快照（`pine-site-taiwan-v6-syminfo-20261203-instruments.json`），重播以 `web/src/pine-feed.ts` 從快照得出商品資訊，K 棒仍用原生擷取。TradingView 這個版面的台積電與 0050 代號為 `TWSE_DLY`，站內以同一代號查詢。字串欄位、價格級距與 `shares_outstanding_total`（含環球晶的 528114000.00000006）等 25 列一致。下列仍待驗證：

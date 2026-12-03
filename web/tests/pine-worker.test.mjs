@@ -2655,3 +2655,13 @@ test('v4 distinguishes OHLC bars from candles and retains per-bar wick and borde
   assert.deepEqual(model.series[1].bars,bars.map(({time,open,high,low,close})=>({time,open,high,low,close})))
   assert.deepEqual(model.series[1].barColors, bars.map(()=>({color:'#4CAF50',wickColor:'#FF5252',borderColor:'#2196F3'})))
 })
+
+test('a bare na as a v6 log argument fails to compile at the call, as natively',async()=>{
+  // testdata/pine-tv-taiwan-v6-logs-20261204.pine with na for float(na):
+  // TradingView reports "Error at 8:5 Wrong type name: "na"".
+  const prefix='//@version=6\nindicator("Logs")\nif barstate.islast\n'
+  await assert.rejects(run(prefix+'    log.info("{0}", na)\nplot(close)'),/第 4 行，第 5 欄：Wrong type name: "na"/)
+  await assert.rejects(run(prefix+'    log.warning("{0} {1}", 1, na)\nplot(close)'),/第 4 行，第 5 欄：Wrong type name: "na"/)
+  const {model}=await run(prefix+'    log.info("{0}", float(na))\nplot(close)')
+  assert.equal(model.series.length,1)
+})

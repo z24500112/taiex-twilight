@@ -1,0 +1,101 @@
+{
+ "tool": "Claude in Chrome",
+ "captured": "2026-12-04",
+ "page": "https://www.tradingview.com/chart/G09bibgs/",
+ "layout": "Pine 相容性驗證",
+ "chart": {
+  "symbol": "TWSE_DLY:2330",
+  "resolution": "1D",
+  "timezone": "Asia/Taipei",
+  "last": "2026-12-03"
+ },
+ "program": "pine-tv-taiwan-v6-logs-20261204.pine",
+ "source_sha256": "1d1f23036af14ef008099aa758de9d2864beb717ba9ee8524add497c12ffe3ee",
+ "bars": {
+  "file": "pine-tv-taiwan-v6-plots-20261204-2330-1D.json.gz",
+  "sha256": "cc6ed8011fe682c38794a01b546a0cfc75dc94e6c5fbf8128a32e6930e9c8383",
+  "note": "the same TSMC daily bars from 1994-09-05, bar_index 7858 on the last"
+ },
+ "note": "Pine Logs of the probe as the panel lists them, text after the \"[time]: \" prefix; the level is the entry color (rgb(112,112,112) info, rgb(245,124,0) warning, rgb(242,54,69) error).",
+ "prefix": "[2026-12-03T09:00:00.000+08:00]: ",
+ "logs": [
+  {
+   "level": "info",
+   "text": "plain text"
+  },
+  {
+   "level": "info",
+   "text": "1,234.568"
+  },
+  {
+   "level": "info",
+   "text": "39,309,959"
+  },
+  {
+   "level": "info",
+   "text": "7,858"
+  },
+  {
+   "level": "info",
+   "text": "NaN"
+  },
+  {
+   "level": "info",
+   "text": "true str"
+  },
+  {
+   "level": "info",
+   "text": "330.71"
+  },
+  {
+   "level": "info",
+   "text": "12%"
+  },
+  {
+   "level": "info",
+   "text": "2"
+  },
+  {
+   "level": "info",
+   "text": "2026-12-03 01:00"
+  },
+  {
+   "level": "info",
+   "text": "[1, 2.5, 3]"
+  },
+  {
+   "level": "info",
+   "text": "{0} 5"
+  },
+  {
+   "level": "info",
+   "text": "y x"
+  },
+  {
+   "level": "info",
+   "text": "a\nb"
+  },
+  {
+   "level": "warning",
+   "text": "w -0"
+  },
+  {
+   "level": "error",
+   "text": "e 1,000,000,000,000,000,000,000"
+  },
+  {
+   "level": "info",
+   "text": "0.333"
+  },
+  {
+   "level": "info",
+   "text": "-7"
+  }
+ ],
+ "diagnostics": [
+  {
+   "change": "log.info(\"{0}\", float(na)) written log.info(\"{0}\", na)",
+   "native": "Error at 8:5 Wrong type name: \"na\""
+  }
+ ]
+}
