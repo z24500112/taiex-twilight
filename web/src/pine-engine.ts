@@ -3,6 +3,7 @@ import type { FootprintSource } from '@luxalgo/vela-pinets'
 import type {SessionDate} from './pine-periods'
 import type { PineEventPoint } from './pine-events'
 import type { WatchPineSeries } from './pine-feed'
+import { scriptInputs, styleInputs, withStyleSettings } from './pine-style-settings'
 
 export type LibraryLookup = (author:string,name:string,version:number)=>Promise<string|null>
 export type PineEventSample = PineEventPoint
@@ -175,18 +176,29 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         worker.send({kind:'bars',bars:getBars?.()??request.bars,reason})
       }
       const tracked = request.mode==='live'?watchSeries?.(request.market,()=>notifyBars('secondary')):undefined
-      const worker = spawn(handlers,tracked?.fetch??seriesLookup??fetchSeries,()=>initialCalculation)
+      // The Style and Visibility settings apply to the model the script yields;
+      // changing only them re-dresses the last model instead of a new run.
+      let styles=styleInputs(execution.inputs), lastModel:Parameters<ExecutionHandlers['onModel']>[0]|undefined
+      let ownInputs=JSON.stringify(scriptInputs(execution.inputs)??{}), ownProps=JSON.stringify(execution.props??{})
+      const styled:ExecutionHandlers={...handlers,onModel(model){lastModel=model;handlers.onModel(withStyleSettings(model,styles,execution.market.timeframe))}}
+      const worker = spawn(styled,tracked?.fetch??seriesLookup??fetchSeries,()=>initialCalculation)
       // The stock page opens a chart by its local code (e.g. 2330). Pine
       // identifies that same chart by the exchange ID returned by the feed.
       const {market}=execution
       const info=market.symbolInfo
       const chartMarket=info?.ticker===market.symbol && typeof info.tickerid==='string' && /^(?:TWSE|TPEX):/.test(info.tickerid)
         ? {...market,symbol:info.tickerid} : market
-      worker.send({kind:'execute',source,instanceId,request:{...execution,market:chartMarket,props:scriptProps(execution.props),requestLimit:getRequestLimit?.()}})
+      worker.send({kind:'execute',source,instanceId,request:{...execution,inputs:scriptInputs(execution.inputs),market:chartMarket,props:scriptProps(execution.props),requestLimit:getRequestLimit?.()}})
       return {
         stop:()=>{tracked?.stop();close(worker)},
         getContext:(select?:ContextSelect)=>worker.call<EngineContextSnapshot|null>({kind:'context',select}),
-        update:(inputs,props)=>{initialCalculation=Date.now();worker.arm();worker.send({kind:'update',inputs,props:scriptProps(props)})},
+        update:(inputs,props)=>{
+          styles=styleInputs(inputs)
+          const own=JSON.stringify(scriptInputs(inputs)??{}), declared=JSON.stringify(props??{})
+          if(own===ownInputs&&declared===ownProps){if(lastModel)handlers.onModel(withStyleSettings(lastModel,styles,execution.market.timeframe));return}
+          ownInputs=own;ownProps=declared
+          initialCalculation=Date.now();worker.arm();worker.send({kind:'update',inputs:scriptInputs(inputs),props:scriptProps(props)})
+        },
         setVisibleRange:range=>{if (prepared.reactsToViewport) {worker.arm();worker.send({kind:'range',range})}},
         notifyBars,
       }
