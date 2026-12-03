@@ -78,8 +78,17 @@ const economicSeries: Record<string,{region:string;field:string;name:string}> = 
   USNFP:{region:'US',field:'NFP',name:'United States Non Farm Payrolls'},
 }
 
+// The exchange price indices, by TradingView ticker. Their bars come from
+// the site's official index series.
+const marketIndices: Record<string,{code:string;market:string;name:string}> = {
+  'TWSE:TAIEX':{code:'TAIEX',market:'twse',name:'Taiwan Capitalization Weighted Stock Index'},
+  'TPEX:IX0043':{code:'TPEX',market:'tpex',name:'TPEx Index'},
+}
+
 export function parsePineTicker(ticker: string): { prefix: string | undefined; code: string } {
   const normalized = ticker.toUpperCase()
+  const index = marketIndices[normalized.replace(/^TWSE_DLY:/,'TWSE:')]
+  if (index) return {prefix:'INDEX',code:index.code}
   const financial=financialTicker(normalized)
   if(financial)return {prefix:'FUND',code:financial.ticker}
   const economic = /^ECONOMICS:([A-Z]+)$/.exec(normalized)
@@ -140,6 +149,12 @@ export async function loadPineInstrument(ticker: string, cutoff: string, read: P
     return {instrument,observations,marketAt:()=>instrument.market,prefix:'FUND',hasSplitHistory:false}
   }
   const { prefix, code } = parsePineTicker(ticker)
+  if (prefix === 'INDEX') {
+    const [symbol,index] = Object.entries(marketIndices).find(([,item])=>item.code===code)!
+    const instrument:PineInstrument = {symbol,ticker:symbol.split(':')[1],name:index.name,kind:'index',
+      market:index.market,timezone:'Asia/Taipei',currency:'TWD'}
+    return {instrument,marketAt:()=>index.market,prefix,hasSplitHistory:false}
+  }
   if (prefix === 'ECONOMICS') {
     const instrument:PineInstrument = {symbol:prefix+':'+code,ticker:code,name:economicSeries[code].name,
       kind:'economic',market:'economics',timezone:'Etc/UTC',currency:''}
@@ -304,6 +319,8 @@ export async function loadPineDataset(ticker: string, timeframe: string, cutoff:
     }
     return result
   }
+  if (prefix === 'INDEX' && (unit === 'S'||unit === 'T'||unit === ''))
+    throw Object.assign(Error('本站目前只提供指數的日、週、月 K'),{status:422})
   if (unit === 'S'||unit === 'T') {
     dataset.bars = await adjusted(await tapeBars(dataset.symbol,unit,multiplier,cutoff,read,signal,range))
     return dataset
@@ -312,15 +329,17 @@ export async function loadPineDataset(ticker: string, timeframe: string, cutoff:
     dataset.bars=await adjusted(await loadMinuteHistory(code,multiplier,cutoff,marketAt,prefix,read,signal,range))
     return dataset
   }
-  const daily = await read<PriceHistoryResponse>('/prices/' + code + '?history=all&end=' + cutoff + '&volume_basis=twse_non_block', { signal })
-  let rows = stockTradingDays(daily.items, cutoff)
-  if (cutoff === taipeiDate(Date.now()) && !rows.some(row => row.date.slice(0, 10) === cutoff)) {
+  const index = prefix === 'INDEX'
+  const daily = index ? await read<PriceHistoryResponse>('/pine-index/' + code + '?end=' + cutoff, { signal })
+    : await read<PriceHistoryResponse>('/prices/' + code + '?history=all&end=' + cutoff + '&volume_basis=twse_non_block', { signal })
+  let rows = index ? daily.items : stockTradingDays(daily.items, cutoff)
+  if (!index && cutoff === taipeiDate(Date.now()) && !rows.some(row => row.date.slice(0, 10) === cutoff)) {
     const quotes = await read<{ items: { symbol: string; trading_date: string; source_time: string; close?: CandleRow['close'] }[] }>('/realtime/quotes?symbols=' + code, { signal })
     const current = quotes.items.find(q => q.symbol === code && taipeiDate(q.source_time) === cutoff)
     if (current && finiteNumber(current.close) !== 0)
       rows = withLiveDay(rows, current, cutoff, cutoff)
   }
-  const bars = rows.filter(row => !prefix || exchanges[row.market || marketAt(row.date)] === prefix)
+  const bars = rows.filter(row => !prefix || index || exchanges[row.market || marketAt(row.date)] === prefix)
     .map(row => dailyBar(row, marketAt(row.date), session))
   // The official daily OHLCV includes the closing auction. The tick window
   // includes millisecond timestamps in the latest allowed auction minute.

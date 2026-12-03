@@ -189,8 +189,8 @@ func (w *Worker) prepareDatasets(ctx context.Context, j job) error {
 				if from.Before(dsStart) {
 					from = dsStart
 				}
-				if id == "TaiwanStockTotalReturnIndex" {
-					for _, index := range []string{"TAIEX", "TPEx"} {
+				if len(d.DataIDs) > 0 {
+					for _, index := range d.DataIDs {
 						add(index, id, from.Format("2006-01-02"), to.Format("2006-01-02"))
 					}
 				} else {

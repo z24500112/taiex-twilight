@@ -51,6 +51,11 @@ function symbolInfo(data: PineInstrument): SymbolInfo {
       currency:data.currency,timezone:data.timezone,session:'24x7',session_extended:'24x7',volumetype:'n/a',
       pricescale,minmove:1,mintick:1/pricescale,mincontract:1,pointvalue:1,timeframes:{finest:'1D',default:'1D'}}
   }
+  if (data.kind === 'index') return {
+    ticker:data.ticker,tickerid:data.symbol,prefix:data.symbol.split(':')[0],root:data.ticker,description:data.name,type:'index',
+    currency:data.currency,timezone:data.timezone,country:'TW',volumetype:'n/a',pricescale:100,minmove:1,mintick:0.01,
+    mincontract:1,pointvalue:1,session:'0900-1330',session_extended:'0900-1330',timeframes:{finest:'1D',default:'1D'},
+  }
   if (data.kind === 'economic') return {
     ticker:data.ticker,tickerid:data.symbol,prefix:'ECONOMICS',description:data.name,type:'economic',
     currency:data.currency,timezone:data.timezone,session:'24x7',session_extended:'24x7',

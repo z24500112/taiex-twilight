@@ -78,6 +78,45 @@
     },
     "reviewed_at": "2026-11-06"
   },
+  "TaiwanExchangeRate": {
+    "fields": {
+      "currency": {
+        "label": "幣別",
+        "description": "外幣代碼",
+        "kind": "identifier"
+      },
+      "cash_buy": {
+        "label": "現金買入",
+        "description": "臺灣銀行現金買入牌告",
+        "kind": "number",
+        "unit": "新台幣／每單位外幣"
+      },
+      "cash_sell": {
+        "label": "現金賣出",
+        "description": "臺灣銀行現金賣出牌告",
+        "kind": "number",
+        "unit": "新台幣／每單位外幣"
+      },
+      "spot_buy": {
+        "label": "即期買入",
+        "description": "臺灣銀行即期買入牌告",
+        "kind": "number",
+        "unit": "新台幣／每單位外幣"
+      },
+      "spot_sell": {
+        "label": "即期賣出",
+        "description": "臺灣銀行即期賣出牌告",
+        "kind": "number",
+        "unit": "新台幣／每單位外幣"
+      },
+      "date": {
+        "label": "日期",
+        "description": "日期",
+        "kind": "date"
+      }
+    },
+    "reviewed_at": "2026-12-03"
+  },
   "TaiwanStockTotalMarginPurchaseShortSale": {
     "fields": {
       "TodayBalance": {

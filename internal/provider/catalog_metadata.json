@@ -14,6 +14,11 @@
     "update_schedule": "Mon-Fri 16:50",
     "since": "2003-01-01"
   },
+  "TaiwanExchangeRate": {
+    "columns": "date (str), currency (str), cash_buy (float64), cash_sell (float64), spot_buy (float64), spot_sell (float64)",
+    "update_schedule": "Mon-Fri 17:30",
+    "since": "2021-01-01"
+  },
   "TaiwanStockTotalMarginPurchaseShortSale": {
     "columns": "TodayBalance, YesBalance, buy, date, name, Return, sell",
     "update_schedule": "Mon-Fri 21:00",

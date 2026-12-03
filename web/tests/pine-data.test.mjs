@@ -513,3 +513,28 @@ test('same-stock and cross-stock lower timeframe updates wake only the scripts w
     assert.deepEqual(errors,[])
   } finally {feed.destroy()}
 })
+
+test('the exchange price indices read the official index series without volume or adjustments', async () => {
+  const calls = []
+  const index = history.map(row => ({...row, volume: null}))
+  const read = async path => {
+    calls.push(path)
+    if (path.startsWith('/pine-index/')) return { items: index }
+    if (path.startsWith('/pine-calendar?')) return { items: [
+      {date: '2024-04-03', open: true}, {date: '2024-04-04', open: false}, {date: '2024-04-05', open: false}] }
+    throw new Error('unexpected ' + path)
+  }
+  assert.deepEqual(parsePineTicker('TWSE:TAIEX'), {prefix: 'INDEX', code: 'TAIEX'})
+  assert.deepEqual(parsePineTicker('twse_dly:taiex'), {prefix: 'INDEX', code: 'TAIEX'})
+  assert.deepEqual(parsePineTicker('TPEX:IX0043'), {prefix: 'INDEX', code: 'TPEX'})
+  const daily = await loadPineDataset('TWSE:TAIEX', '1D', '2024-04-03', read)
+  assert.equal(daily.symbol, 'TWSE:TAIEX')
+  assert.equal(daily.kind, 'index')
+  assert.deepEqual(daily.bars.map(bar => bar.close), [50, 57, 61, 48])
+  assert.equal(daily.bars[0].volume, null)
+  const weekly = await loadPineDataset('TWSE:TAIEX', '1W', '2024-04-03', read)
+  assert.deepEqual([weekly.bars.at(-1).open, weekly.bars.at(-1).high, weekly.bars.at(-1).low, weekly.bars.at(-1).close], [50, 63, 47, 48])
+  assert.equal(calls[0], '/pine-index/TAIEX?end=2024-04-03')
+  assert.ok(!calls.some(path => path.startsWith('/instruments/') || path.startsWith('/prices/')))
+  await assert.rejects(loadPineDataset('TWSE:TAIEX', '5', '2024-04-03', read), /指數的日、週、月 K/)
+})

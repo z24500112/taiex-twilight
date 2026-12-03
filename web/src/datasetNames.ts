@@ -2,6 +2,7 @@ export const datasetNames:Record<string,string> = {
   "TaiwanStockInfo": "標的市場資訊",
   "TaiwanStockDelisting": "下市櫃紀錄",
   "TaiwanStockTotalReturnIndex": "加權／櫃買報酬指數",
+  "TaiwanExchangeRate": "臺灣銀行牌告匯率",
   "TaiwanStockTotalMarginPurchaseShortSale": "市場融資融券",
   "TaiwanStockTotalInstitutionalInvestors": "市場三大法人",
   "TaiwanTotalExchangeMarginMaintenance": "大盤融資維持率",

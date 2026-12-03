@@ -81,6 +81,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("DELETE /api/v1/pine-scripts/{id}", s.protect(s.deletePineScript))
 	mux.HandleFunc("GET /api/v1/pine-libraries/{author}/{name}/{version}", s.protect(s.getPineScript))
 	mux.HandleFunc("GET /api/v1/pine-data/{symbol}", s.protect(s.pineEventSeries))
+	mux.HandleFunc("GET /api/v1/pine-index/{symbol}", s.protect(s.pineIndexBars))
 	mux.HandleFunc("POST /api/v1/admin/pine-data", s.admin(s.importPineData))
 	mux.HandleFunc("POST /api/v1/admin/pine-forecasts", s.admin(s.importPineForecast))
 	mux.HandleFunc("PUT /api/v1/preferences/workbench", s.protect(s.workbenchPreferences))

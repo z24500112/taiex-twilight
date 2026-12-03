@@ -28,6 +28,8 @@ type Dataset struct {
 	StockOnly      bool     `json:"stock_only"`
 	ETFOnly        bool     `json:"etf_only"`
 	Columns        string   `json:"columns"`
+	// DataIDs lists the data_id values a global dataset is requested by.
+	DataIDs []string `json:"data_ids,omitempty"`
 	UpdateSchedule string   `json:"update_schedule"`
 	Core           string   `json:"core,omitempty"`
 	Display        any      `json:"display"`
@@ -36,7 +38,10 @@ type Dataset struct {
 var Catalog = []Dataset{
 	{ID: "TaiwanStockInfo", Name: "標的市場資訊", Group: "股利與事件", Frequency: "master", Global: true, Units: "來源市場、產業及日期"},
 	{ID: "TaiwanStockDelisting", Name: "下市櫃紀錄", Group: "股利與事件", Frequency: "master", Global: true, Units: "日期、股票代號"},
-	{ID: "TaiwanStockTotalReturnIndex", Name: "加權／櫃買報酬指數", Group: "大盤資料", Global: true, MarketWide: true, Units: "price：指數點", Note: "大盤整體數據，非此個股；TAIEX 與 TPEx 分別保存"},
+	{ID: "TaiwanStockTotalReturnIndex", Name: "加權／櫃買報酬指數", Group: "大盤資料", Global: true, MarketWide: true, DataIDs: []string{"TAIEX", "TPEx"}, Units: "price：指數點", Note: "大盤整體數據，非此個股；TAIEX 與 TPEx 分別保存"},
+	{ID: "TaiwanExchangeRate", Name: "臺灣銀行牌告匯率", Group: "大盤資料", Global: true, MarketWide: true,
+		DataIDs: []string{"USD", "JPY", "EUR", "CNY", "HKD", "GBP", "AUD", "CAD", "SGD", "CHF", "KRW", "ZAR", "SEK", "NZD", "THB", "PHP", "IDR", "MYR", "VND"},
+		Units: "cash_buy、cash_sell、spot_buy、spot_sell：新台幣／每單位外幣", Note: "依幣別分列；本站 Pine request.currency_rate() 使用即期買賣中價"},
 	{ID: "TaiwanStockTotalMarginPurchaseShortSale", Name: "市場融資融券", Group: "大盤資料", Global: true, MarketWide: true, Keys: []string{"name"}, Units: "融資金額及融資融券股數依 name 項目原始單位，不跨項目加總"},
 	{ID: "TaiwanStockTotalInstitutionalInvestors", Name: "市場三大法人", Group: "大盤資料", Global: true, MarketWide: true, Keys: []string{"name"}, Units: "buy、sell：新台幣元"},
 	{ID: "TaiwanTotalExchangeMarginMaintenance", Name: "大盤融資維持率", Group: "大盤資料", Global: true, MarketWide: true, Tier: "backer", Units: "TotalExchangeMarginMaintenance：百分點"},
@@ -142,7 +147,7 @@ func (d Dataset) Query(symbol, start, end, broker string) (url.Values, error) {
 	if d.Endpoint == "data" {
 		q.Set("dataset", d.ID)
 	}
-	if symbol != "" && (!d.Global || d.ID == "TaiwanStockTotalReturnIndex") {
+	if symbol != "" && (!d.Global || len(d.DataIDs) > 0) {
 		q.Set("data_id", symbol)
 	}
 	if d.Endpoint == "taiwan_stock_trading_daily_report" {

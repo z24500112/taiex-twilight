@@ -607,7 +607,7 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 		fail(w, 422, "本站尚無對應的總經資料集")
 		return
 	case "currency_rate":
-		fail(w, 422, "本站尚無對應的總經或匯率資料集")
+		s.writePineCurrencyRate(w, r, strings.ToUpper(r.PathValue("symbol")), strings.ToUpper(key.Field), end)
 		return
 	default:
 		fail(w, 422, "本站尚未提供此 Pine 資料請求")
