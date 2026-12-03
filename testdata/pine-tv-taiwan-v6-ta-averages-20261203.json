@@ -1,0 +1,300 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-ta-averages-20261203.pine",
+  "source_sha256": "e7eaed4336ae12b7bbe0421584c4ed844df3eaa851a1296ecd2ccc8da3e82c83",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-ta-averages-20261203-1D.json.gz",
+      "packed_sha256": "8589dde3081494ca7e8e7cfc591af17331a7a678db269b94e1d0fdf8fa0128b2",
+      "json_sha256": "ba4d5466d19505bdafcbfd39d14a7c5dd927d56a8e1a2264eac69b704949df83",
+      "captured": "2026-12-03T10:46:42.505Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 57,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "ta.sma",
+      "columns": [
+        "T:sma 20",
+        "T:sma na"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.ema",
+      "columns": [
+        "T:ema 12",
+        "T:ema na"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.rma",
+      "columns": [
+        "T:rma 14",
+        "T:rma na"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.wma",
+      "columns": [
+        "T:wma 10",
+        "T:wma na"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.vwma",
+      "columns": [
+        "T:vwma 20"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.hma",
+      "columns": [
+        "T:hma 16"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.alma",
+      "columns": [
+        "T:alma 9",
+        "T:alma floor"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.swma",
+      "columns": [
+        "T:swma"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.linreg",
+      "columns": [
+        "T:linreg 20",
+        "T:linreg offset"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.stdev",
+      "columns": [
+        "T:stdev 20",
+        "T:stdev sample"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.variance",
+      "columns": [
+        "T:variance 20",
+        "T:variance sample"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.dev",
+      "columns": [
+        "T:dev 20"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.correlation",
+      "columns": [
+        "T:correlation 20"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.median",
+      "columns": [
+        "T:median 15",
+        "T:median even"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.mode",
+      "columns": [
+        "T:mode 20"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.percentile_linear_interpolation",
+      "columns": [
+        "T:percentile_linear_interpolation 20"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.percentile_nearest_rank",
+      "columns": [
+        "T:percentile_nearest_rank 20"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.percentrank",
+      "columns": [
+        "T:percentrank 20"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.highest",
+      "columns": [
+        "T:highest 20",
+        "T:highest source"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.lowest",
+      "columns": [
+        "T:lowest 20",
+        "T:lowest source"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.highestbars",
+      "columns": [
+        "T:highestbars 20"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.lowestbars",
+      "columns": [
+        "T:lowestbars 20"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.max",
+      "columns": [
+        "T:max"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.min",
+      "columns": [
+        "T:min"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.range",
+      "columns": [
+        "T:range 20"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.cum",
+      "columns": [
+        "T:cum"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.change",
+      "columns": [
+        "T:change",
+        "T:change 5",
+        "T:change na"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.mom",
+      "columns": [
+        "T:mom 10"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.roc",
+      "columns": [
+        "T:roc 10"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.cog",
+      "columns": [
+        "T:cog 10"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.rising",
+      "columns": [
+        "T:rising 3"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.falling",
+      "columns": [
+        "T:falling 3"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.cross",
+      "columns": [
+        "T:cross"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.crossover",
+      "columns": [
+        "T:crossover"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.crossunder",
+      "columns": [
+        "T:crossunder"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.barssince",
+      "columns": [
+        "T:barssince"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.valuewhen",
+      "columns": [
+        "T:valuewhen 0",
+        "T:valuewhen 1"
+      ]
+    }
+  ]
+}

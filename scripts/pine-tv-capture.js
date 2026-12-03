@@ -46,6 +46,10 @@ window.__pineCapture = {
       settlementAsClose: props.settlementAsClose?.value(), sessionId: props.sessionId?.value()}
   },
   async run({name, source, resume = false}) {
+    // A resumed or repeated save may omit the source of the previous run.
+    if (!source && resume) source = this.lastSource, name = name ?? this.lastName
+    this.lastSource = source
+    this.lastName = name
     const title = this.title(source)
     if (!title) throw Error('the probe declares no title')
     const before = this.consoleLines().length

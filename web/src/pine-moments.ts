@@ -13,10 +13,21 @@ export function pineMomentVariance(sum:number,squares:number,length:number,biase
   return Math.max(0,variance)
 }
 
-export function pineWindowVariance(values:number[],sum:number,biased=true){
-  const squares={value:0,error:0}
-  for(const value of values)addCompensated(squares,value*value)
-  return pineMomentVariance(sum,squares.value+squares.error,values.length,biased)
+// The v6 window variance of TradingView: the plain sums of the samples and of
+// their squares, added from the oldest sample, as q/n - m*m, or with Bessel's
+// correction as q/(n-1) - s*m/(n-1). The native ta.variance and ta.stdev
+// probes (pine-tv-taiwan-v6-ta-averages) agree on every bar.
+export function pineWindowVariance(values:number[],_sum:number,biased=true){
+  let sum=0,squares=0
+  // The engine exposes the last sample first.
+  for(let i=values.length-1;i>=0;i--){
+    const value=values[i]
+    sum+=value
+    squares+=value*value
+  }
+  const length=values.length,mean=sum/length
+  const variance=biased ? squares/length-mean*mean : squares/(length-1)-(sum*mean)/(length-1)
+  return Math.max(0,variance)
 }
 
 export function pineMomentMean(values:number[]){
