@@ -2,8 +2,10 @@ package httpapi
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"sort"
+	"strconv"
 	"time"
 
 	"twstock/internal/realtime"
@@ -13,6 +15,9 @@ const (
 	pineIncome  = "TaiwanStockFinancialStatements"
 	pineBalance = "TaiwanStockBalanceSheet"
 	pineCash    = "TaiwanStockCashFlowsStatement"
+	// pineField terms read the site's own series for a supported Pine
+	// financial ID, the same values a script requesting it receives.
+	pineField = "pine-field"
 )
 
 // pineTerm is one provider line of a derived financial: its statement, its
@@ -54,6 +59,9 @@ var (
 		pineOptionalLine(pineCash, "PropertyAndPlantAndEquipment")}
 )
 
+func pineFieldOf(field string) pineTerm        { return pineTerm{pineField, field, 1, false} }
+func pineNegatedFieldOf(field string) pineTerm { return pineTerm{pineField, field, -1, false} }
+
 func pineSumOf(terms ...pineTerm) pineDerivedFinancial {
 	return pineDerivedFinancial{numerator: terms, scale: 1, unit: "TWD"}
 }
@@ -69,6 +77,23 @@ func pineRatioOf(numerator, denominator []pineTerm, scale float64, unit string) 
 // lessee-free issuer does not report.
 var pineGenericFinancialDefinitions = map[string]pineDerivedFinancial{
 	"PPE_TOTAL_NET": pineSumOf(pineLine(pineBalance, "PropertyPlantAndEquipment"), pineOptionalLine(pineBalance, "RightOfUseAsset")),
+}
+
+// pineGenericRatioDefinitions are the ratios and margins of an issuer without
+// curated statements, computed from the site's own series of their operands
+// as TradingView computes them from its fields: on TSMC's and MediaTek's daily
+// charts each native value is the ratio of the native operands (percent for
+// margins) rounded to 15 significant digits (current ratio on all 104 FQ and
+// FY periods; margins and quick ratio on about 97%, the rest one unit off in
+// the 15th digit).
+var pineGenericRatioDefinitions = map[string]pineDerivedFinancial{
+	"CURRENT_RATIO": pineRatioOf([]pineTerm{pineFieldOf("TOTAL_CURRENT_ASSETS")},
+		[]pineTerm{pineFieldOf("TOTAL_CURRENT_LIABILITIES")}, 1, "ratio"),
+	"QUICK_RATIO": pineRatioOf([]pineTerm{pineFieldOf("TOTAL_CURRENT_ASSETS"), pineNegatedFieldOf("TOTAL_INVENTORY")},
+		[]pineTerm{pineFieldOf("TOTAL_CURRENT_LIABILITIES")}, 1, "ratio"),
+	"GROSS_MARGIN":     pineRatioOf([]pineTerm{pineFieldOf("GROSS_PROFIT")}, []pineTerm{pineFieldOf("TOTAL_REVENUE")}, 100, "percent"),
+	"OPERATING_MARGIN": pineRatioOf([]pineTerm{pineFieldOf("OPER_INCOME")}, []pineTerm{pineFieldOf("TOTAL_REVENUE")}, 100, "percent"),
+	"NET_MARGIN":       pineRatioOf([]pineTerm{pineFieldOf("NET_INCOME")}, []pineTerm{pineFieldOf("TOTAL_REVENUE")}, 100, "percent"),
 }
 
 var pineDerivedFinancials = map[string]pineDerivedFinancial{
@@ -111,7 +136,9 @@ var pineDerivedFinancials = map[string]pineDerivedFinancial{
 	"DEPRECIATION_DEPLETION": pineSumOf(pineLine(pineCash, "Depreciation")),
 	"DEP_AMORT_EXP_INCOME_S": pineSumOf(pineNegatedOptionalLine(pineCash, "Depreciation"),
 		pineNegatedOptionalLine(pineCash, "AmortizationExpense")),
-	"COST_OF_GOODS_EXCL_DEP_AMORT": pineSumOf(pineNegatedLine(pineIncome, "CostOfGoodsSold"),
+	// Both use the site's signed cost of goods: TradingView's definitions hold
+	// on every native period of both issuers with the native cost of goods.
+	"COST_OF_GOODS_EXCL_DEP_AMORT": pineSumOf(pineFieldOf("COST_OF_GOODS"),
 		pineOptionalLine(pineCash, "Depreciation"), pineOptionalLine(pineCash, "AmortizationExpense")),
 	"AMORTIZATION":                         pineSumOf(pineLine(pineCash, "AmortizationExpense")),
 	"CASH_FLOW_DEPRECATION_N_AMORTIZATION": pineSumOf(pineOptionalLine(pineCash, "Depreciation"), pineOptionalLine(pineCash, "AmortizationExpense")),
@@ -126,7 +153,7 @@ var pineDerivedFinancials = map[string]pineDerivedFinancial{
 	"CASH_TO_DEBT":             pineRatioOf([]pineTerm{pineLine(pineBalance, "CashAndCashEquivalents")}, pineTotalDebt, 1, "ratio"),
 	"EBITDA_MARGIN":            pineRatioOf(pineEBITDA, []pineTerm{pineLine(pineIncome, "Revenue")}, 100, "percent"),
 	// TradingView reports this one as a fraction of revenue, not a percent.
-	"COGS_TO_REVENUE":       pineRatioOf([]pineTerm{pineLine(pineIncome, "CostOfGoodsSold")}, []pineTerm{pineLine(pineIncome, "Revenue")}, 1, "ratio"),
+	"COGS_TO_REVENUE":       pineRatioOf([]pineTerm{pineNegatedFieldOf("COST_OF_GOODS")}, []pineTerm{pineFieldOf("TOTAL_REVENUE")}, 1, "ratio"),
 	"FREE_CASH_FLOW_MARGIN": pineRatioOf(pineFreeCashFlow, []pineTerm{pineLine(pineIncome, "Revenue")}, 100, "percent"),
 }
 
@@ -135,6 +162,9 @@ var pineDerivedFinancials = map[string]pineDerivedFinancial{
 // in a trailing-year request takes its quarter-end value.
 func (s *Server) pineDerivedComponent(ctx context.Context, code, end, exchange string, term pineTerm, period string) (map[string]float64, error) {
 	var query string
+	if term.dataset == pineField {
+		return nil, nil // read by pineFieldComponent
+	}
 	args := []any{code, end, exchange, term.dataset, term.key}
 	switch {
 	case term.dataset == pineCash:
@@ -204,6 +234,9 @@ func (s *Server) writePineDerivedFinancial(w http.ResponseWriter, r *http.Reques
 			continue
 		}
 		values, err := s.pineDerivedComponent(r.Context(), code, end, exchange, term, key.Period)
+		if term.dataset == pineField {
+			values, err = s.pineFieldComponent(r, term.key)
+		}
 		if err != nil {
 			s.dbError(w, err)
 			return
@@ -227,19 +260,26 @@ func (s *Server) writePineDerivedFinancial(w http.ResponseWriter, r *http.Reques
 		}
 		if len(derived.denominator) > 0 {
 			divisor, ok := pineDerivedSum(derived.denominator, components, date)
-			if !ok || divisor == 0 {
+			if !ok {
 				continue
 			}
-			value /= divisor
+			if divisor == 0 {
+				// An undefined ratio clears the previous period's value.
+				if day, err := time.ParseInLocation(time.DateOnly, date, newYork); err == nil && key.Period != "FH" {
+					items = append(items, pineEventPoint{Time: day.UnixMilli()})
+				}
+				continue
+			}
+			// TradingView stores a ratio to 15 significant digits.
+			value, _ = strconv.ParseFloat(strconv.FormatFloat(value/divisor*derived.scale, 'g', 15, 64), 64)
 		} else {
 			// TradingView's standardized statements keep each period's amount
 			// in millions: a quarter, a year or a trailing year plots as the
 			// double nearest its exact amount in millions, times a million
 			// (TSMC amortization: 2094.758 million plots as 2094757999.9999998,
 			// a trailing 8416.092 million as 8416092000.000001).
-			value = value / 1_000_000 * 1_000_000
+			value = value / 1_000_000 * 1_000_000 * derived.scale
 		}
-		value *= derived.scale
 		// The anchors of the statement queries: the fiscal close in New York for
 		// quarters, years and trailing years, the next Taipei session for halves.
 		day, err := time.ParseInLocation(time.DateOnly, date, newYork)
@@ -261,4 +301,31 @@ func (s *Server) writePineDerivedFinancial(w http.ResponseWriter, r *http.Reques
 		}
 	}
 	write(w, 200, map[string]any{"items": items, "dataset": "本站財報科目推算", "unit": derived.unit})
+}
+
+// pineFieldComponent is the site's series for a supported financial ID in the
+// period of the request, keyed by the New York date of each point (the fiscal
+// close of a quarter, a year or a trailing year). An unanswered request leaves
+// the operand absent.
+func (s *Server) pineFieldComponent(r *http.Request, field string) (map[string]float64, error) {
+	request := r.Clone(r.Context())
+	query := request.URL.Query()
+	query.Set("field", field)
+	request.URL.RawQuery = query.Encode()
+	recorder := &pineRecorder{header: http.Header{}, status: 200}
+	s.pineEventSeries(recorder, request)
+	values := map[string]float64{}
+	var series struct {
+		Items []pineEventPoint `json:"items"`
+	}
+	if recorder.status != 200 || json.Unmarshal(recorder.body.Bytes(), &series) != nil {
+		return values, nil
+	}
+	newYork, _ := time.LoadLocation("America/New_York")
+	for _, point := range series.Items {
+		if point.Value != nil {
+			values[time.UnixMilli(point.Time).In(newYork).Format(time.DateOnly)] = *point.Value
+		}
+	}
+	return values, nil
 }

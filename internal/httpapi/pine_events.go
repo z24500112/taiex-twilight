@@ -353,6 +353,22 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 		args = append(args, pineTWSEDividendNoticesJSON, string(pineVerifiedPayoutJSON), pineDividendRevisionsJSON)
 		dataSQL, dataset, unit = pineDividendRows, "TaiwanStockDividendResult 與已核對的發行人公告", "TWD/share"
 	case "financial":
+		// The ratios and margins of an issuer without curated statements or
+		// registered publication evidence, whose fields read the provider
+		// statements at the fiscal close.
+		if ratio, ok := pineGenericRatioDefinitions[key.Field]; ok && key.Period != "FH" && !tsmc &&
+			len(pineMOPSFinancialSources[key.Symbol]) == 0 && pineBalanceSheetFilings[key.Symbol] == "" {
+			var stock, published bool
+			if err := s.S.DB.QueryRow(r.Context(), `SELECT EXISTS(SELECT 1 FROM instruments WHERE symbol=$1 AND kind='stock'),
+				EXISTS(SELECT 1 FROM research_publications WHERE symbol=$1 AND dataset IN ($2,$3))`, code, pineIncome, pineBalance).Scan(&stock, &published); err != nil {
+				s.dbError(w, err)
+				return
+			}
+			if stock && !published {
+				s.writePineDerivedFinancial(w, r, key, exchange, code, end, ratio)
+				return
+			}
+		}
 		if fundEPS {
 			dataset, unit = "元大台灣50 ETF 公司每股盈餘", "TWD/share"
 			break
