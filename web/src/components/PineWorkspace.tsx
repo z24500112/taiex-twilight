@@ -65,12 +65,13 @@ function PineLogs({ logs, onClear }: { logs: PineLog[]; onClear: () => void }) {
 
 interface Props { symbol: string; date: string; initialTimeframe: string; live?: boolean; trigger: HTMLButtonElement; onClose: () => void }
 
-// TradingView's chart types that only change how the bars are drawn, with
-// TradingView's Traditional Chinese names. A Heikin Ashi chart would also have
-// to feed its bars to the Pine scripts, as TradingView does; the site's Pine
-// engine still reads the standard bars, so it is not offered yet.
+// TradingView's chart types, with its Traditional Chinese names. On a Heikin
+// Ashi chart Vela hands the scripts its Heikin Ashi bars and chart style, so
+// they see what TradingView's scripts see there: the Heikin Ashi prices,
+// chart.is_heikinashi and the Heikin Ashi syminfo.tickerid (the 300 bars of
+// testdata/pine-tv-taiwan-chart-types-20261127-heikinashi-1D-v6 agree).
 const chartStyles: readonly (readonly [string, string])[] = [['bars', '美國線'], ['candles', 'K線'], ['columns', '柱狀圖'], ['line', '折線'],
-  ['linemarkers', '帶標記的折線'], ['stepline', '階梯線'], ['area', '面積'], ['baseline', '基準線']]
+  ['linemarkers', '帶標記的折線'], ['stepline', '階梯線'], ['area', '面積'], ['baseline', '基準線'], ['heikinashi', '平均 K 線']]
 
 export default function PineWorkspace({ symbol, date, initialTimeframe, live = false, trigger, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
