@@ -4,7 +4,7 @@ import zhHant from '@luxalgo/vela/locales/zh-Hant'
 import { applyTheme, createTheme, ensureUIHost } from '@luxalgo/vela/ui'
 import { DataWindow } from '@luxalgo/vela/widget'
 import { api, fmt, today } from '../api'
-import { createPineEngine, type PineRequestLimit } from '../pine-engine'
+import { createPineEngine, type PineLog, type PineRequestLimit } from '../pine-engine'
 import { createPineFeed } from '../pine-feed'
 import { loadPineEventDataset, loadPineSeedBars } from '../pine-events'
 import { footprintSource } from '../pine-footprints'
@@ -19,6 +19,58 @@ const tradeTime = new Intl.DateTimeFormat('zh-TW', {
   timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false,
 })
 
+const logLevels = {log:'訊息', warn:'警告', error:'錯誤'} as const
+const maxLogs = 1000
+
+// The performance figures the engine reports for a strategy run. Optional
+// figures appear only when the engine computes them.
+function StrategySummary({ run }: { run: ScriptRun }) {
+  const state = run.strategy
+  if (!state) return null
+  const closed = state.wins + state.losses + state.even
+  const money = (value: number | undefined) => value == null || !Number.isFinite(value) ? '—' : fmt(value, 2)
+  const rows: [string, string][] = [
+    ['淨損益', money(state.netPnl)],
+    ['毛利', money(state.grossProfit)],
+    ['毛損', money(state.grossLoss)],
+    ['獲利因子', state.grossLoss ? fmt(state.grossProfit / Math.abs(state.grossLoss), 3) : '—'],
+    ['已平倉交易', String(closed)],
+    ['勝率', closed ? fmt(state.wins / closed * 100, 2) + '%' : '—'],
+    ['獲利／虧損／平手', `${state.wins}／${state.losses}／${state.even}`],
+    ['最大回落', money(state.maxDrawdown)],
+    ['最大上漲', money(state.maxRunup)],
+    ['未實現損益', money(state.openPnl)],
+    ['持倉數量', String(state.position)],
+    ['帳戶權益', money(state.equity)],
+    ['初始資金', money(state.initialCapital)],
+  ]
+  if (state.cagr != null) rows.push(['年化報酬率', fmt(state.cagr, 2) + '%'])
+  if (state.sharpe != null) rows.push(['夏普比率', fmt(state.sharpe, 3)])
+  if (state.sortino != null) rows.push(['索提諾比率', fmt(state.sortino, 3)])
+  if (state.buyHoldPnl != null) rows.push(['買進持有損益', money(state.buyHoldPnl)])
+  return <dl className="pine-summary" aria-label={run.title + '策略績效'}>
+    {rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+  </dl>
+}
+
+function PineLogs({ logs, onClear }: { logs: PineLog[]; onClear: () => void }) {
+  const [level, setLevel] = useState<'all' | PineLog['level']>('all')
+  const shown = level === 'all' ? logs : logs.filter(item => item.level === level)
+  return <section className="pine-logs" aria-label="Pine Logs">
+    <header>
+      <h3>Pine Logs <small>{logs.length >= maxLogs ? `最近 ${maxLogs} 筆` : `${logs.length} 筆`}</small></h3>
+      <label>層級 <select value={level} onChange={event => setLevel(event.target.value as typeof level)}>
+        <option value="all">全部</option>
+        {Object.entries(logLevels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+      </select></label>
+      <button type="button" onClick={onClear}>清除</button>
+    </header>
+    <ol>{shown.map((item, index) => <li key={index} className={'pine-log-' + item.level}>
+      <span>{logLevels[item.level]}</span><pre>{item.text}</pre>
+    </li>)}</ol>
+  </section>
+}
+
 function TradeList({ run }: { run: ScriptRun }) {
   const [trades, setTrades] = useState<readonly StrategyTrade[] | null>(null)
   const [error, setError] = useState('')
@@ -32,6 +84,7 @@ function TradeList({ run }: { run: ScriptRun }) {
   }, [run])
   return <section className="pine-ledger" aria-label={run.title + '交易明細'}>
     <h3>{run.title} · 模擬交易{trades && <small> {trades.length} 筆</small>}</h3>
+    <StrategySummary run={run}/>
     {trades?.length ? <div className="table-scroll"><table><thead><tr>
       {['方向', '進場時間', '進場價', '出場時間', '出場價', '數量', '損益', '手續費', '最大有利變動', '最大不利變動', '進場訊號', '出場訊號'].map(title => <th key={title}>{title}</th>)}
     </tr></thead><tbody>{trades.map((trade, index) => <tr key={trade.id + '-' + index}>
@@ -66,6 +119,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   const [runs, setRuns] = useState<Record<string, ScriptRun>>({})
   const [target, setTarget] = useState('')
   const [running, setRunning] = useState(false)
+  const [logs, setLogs] = useState<PineLog[]>([])
   const noteDirty = useCallback((value: boolean) => setDirty(value), [])
   const serial = useRef(0)
   const close = () => { if (!dirty || window.confirm('捨棄尚未儲存的編輯並返回個股？')) onClose() }
@@ -99,7 +153,8 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     (source, ticker) => loadPineSeedBars(source, ticker, date, api, scope.signal),
     (ticker, timeframe, range) => feed.loadRange!({symbol:ticker,timeframe},range),
     async year => (await api<{items:SessionDate[]}>('/pine-calendar?from='+year+'-01-01&to='+year+'-12-31',{signal:scope.signal})).items,
-    () => requestLimit.current, feed.watchSeries)
+    () => requestLimit.current, feed.watchSeries,
+    batch => setLogs(current => [...current, ...batch].slice(-maxLogs)))
     const instance = new Vela(chartHost.current!, {
       symbol, timeframe: initialTimeframe, bars: 32000, live: live && date === today(),
       theme: 'dark', locale: 'zh-Hant', upColor: '#e48284', downColor: '#69bea5',
@@ -115,7 +170,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     readout.current = panel
     setReadoutOpen(false)
     const scripts = () => setHandles(instance.indicators().filter(item => item.language === 'pine'))
-    instance.on('load:start', () => { setDataStatus('載入行情…'); setRuns({}) })
+    instance.on('load:start', () => { setDataStatus('載入行情…'); setRuns({}); setLogs([]) })
     instance.on('load:end', ({ bars }) => setDataStatus(bars ? '' : '此商品與週期尚無可用行情。'))
     instance.on('data:unavailable', ({ reason }) => setError('無法載入此行情 · ' + reason))
     instance.on('indicator:error', ({ error }) => setError(error.message))
@@ -157,6 +212,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     const generation = ++serial.current
     setRunning(true)
     setError('')
+    setLogs([])
     try {
       const old = instance.indicators().find(item => item.id === target)
       // Keep the previous drawing and its ledger until the new code succeeds.
@@ -215,6 +271,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
           {running ? '執行中…' : '套用到圖表'}</button>
         {error && <pre className="pine-error" role="alert">{error}</pre>}
         {Object.values(runs).flatMap(run => run.warnings.map((warn, i) => <p className="pine-warning" key={run.id + i}>{run.title} · {warn.message}</p>))}
+        {logs.length > 0 && <PineLogs logs={logs} onClear={() => setLogs([])}/>}
         <PineLibrary draft={draft} setDraft={setDraft} onDirty={noteDirty}/>
         <footer><a href="/pine-coverage.csv" download>相容性清單</a><a href="/pine-source.tgz" download>本站對應原始碼</a><a href="/pine-licenses/pinets.txt" target="_blank" rel="noreferrer">引擎授權</a></footer>
       </aside>

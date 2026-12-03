@@ -23,6 +23,18 @@
 .pine-ledger { padding:8px 14px 15px; }
 .pine-ledger td,.pine-ledger th { white-space:nowrap; padding:6px 10px; }
 .pine-ledger .pine-signal { white-space:pre; }
+.pine-summary { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:6px 14px; margin:6px 0 10px; }
+.pine-summary div { display:flex; justify-content:space-between; gap:8px; border-bottom:1px solid var(--line); padding:3px 0; font-size:12px; }
+.pine-summary dt { color:var(--muted); }
+.pine-summary dd { margin:0; font-variant-numeric:tabular-nums; }
+.pine-logs { display:grid; gap:6px; border-top:1px solid var(--line); padding-top:10px; min-width:0; }
+.pine-logs header { display:flex; flex-wrap:wrap; align-items:center; gap:9px; }
+.pine-logs h3 { margin:0; font-size:13px; margin-right:auto; }
+.pine-logs ol { list-style:none; margin:0; padding:0; max-height:28vh; overflow:auto; font-size:12px; }
+.pine-logs li { display:grid; grid-template-columns:auto 1fr; gap:8px; padding:2px 0; border-bottom:1px solid var(--line); }
+.pine-logs pre { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font:12px/1.5 'Courier Prime',Consolas,monospace; }
+.pine-log-warn span { color:var(--accent); }
+.pine-log-error span,.pine-log-error pre { color:#f4a7ab; }
 .pine-editor { display:flex; flex-direction:column; gap:10px; align-items:stretch; padding:16px; border-left:1px solid var(--line); background:var(--panel); }
 .pine-editor textarea { font:13px/1.6 'Courier Prime',Consolas,monospace; color:#dce7f4; border:1px solid #3d4c61; background:#0b121d; border-radius:6px; resize:vertical; min-height:190px; height:32vh; padding:10px; tab-size:4; white-space:pre; }
 .pine-editor label,.pine-library { display:grid; gap:5px; }

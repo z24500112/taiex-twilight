@@ -88,7 +88,7 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
 
 export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLookup, lookupSymbol?:(symbol:string)=>Promise<SymbolInfo>,
   footprints?:FootprintSource, seeds?:SeedLookup, seriesLookup?:ExecutionRequest['fetchSeries'], calendar?:(year:number)=>Promise<SessionDate[]>,
-  getRequestLimit?:()=>PineRequestLimit, watchSeries?:WatchPineSeries): ScriptingEngine & {terminate():void} {
+  getRequestLimit?:()=>PineRequestLimit, watchSeries?:WatchPineSeries, onLogs?:(logs:PineLog[])=>void): ScriptingEngine & {terminate():void} {
   const workers = new Set<ReturnType<typeof channel>>()
   let disposed = false
   function spawn(handlers:ExecutionHandlers, fetchSeries?:ExecutionRequest['fetchSeries'], forecastAsOf?:()=>number) {
@@ -102,7 +102,12 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         case 'done': handlers.onDone?.(); break
         case 'warning': handlers.onWarning?.(message.value); break
         case 'alert': handlers.onAlert?.(message.value); break
-        case 'logs': for(const {level,text} of message.value as PineLog[])console[level](text); break
+        case 'logs': {
+          const logs = message.value as PineLog[]
+          for(const {level,text} of logs)console[level](text)
+          onLogs?.(logs)
+          break
+        }
         case 'error': handlers.onError?.(Error(message.message)); break
         case 'read': {
           const answer = async () => {

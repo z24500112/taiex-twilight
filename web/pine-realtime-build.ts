@@ -96,9 +96,9 @@ export function adaptPineRealtime(upstream:string) {
     // The pinned broker lacks the historical tick-feed execution mode.
     ['function sx(t,e){const i={title:', `function sx(t,e){
       if((t._propOverrides?.use_bar_magnifier??e.use_bar_magnifier)===true)
-        throw Error("本站尚未實作 use_bar_magnifier=true 的低週期成交模擬");
+        throw Error("本站尚未實作 use_bar_magnifier=true 的低週期成交模擬：本站未收錄歷史逐筆成交，官方分鐘 K 只涵蓋部分商品與期間");
       if((t._propOverrides?.calc_on_every_history_tick??e.calc_on_every_history_tick)===true)
-        throw Error("本站尚未實作 calc_on_every_history_tick=true 的每個歷史 tick 執行");
+        throw Error("本站尚未實作 calc_on_every_history_tick=true 的每個歷史 tick 執行：本站未收錄歷史逐筆成交");
       const i={title:`],
     // A regular close order waits for a later price update. The declaration
     // option can fill on an actual close, while immediately=true uses this tick.
