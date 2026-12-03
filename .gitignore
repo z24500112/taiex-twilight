@@ -11,3 +11,4 @@
 /.codegraph/
 /tmp/
 /.claude/settings.local.json
+/reports/20261107-supplementary-coverage-audit*.json
