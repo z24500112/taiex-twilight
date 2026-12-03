@@ -31,8 +31,9 @@ input 探針在台積電日 K 與 60 分 K 用預設值執行全部 13 種 `inpu
 
 syminfo 探針在台積電、0050 與環球晶日 K 執行，比對的是站內個股頁實際算出的 syminfo：索引記錄一份站內 `/instruments/<代號>` 的回應快照（`pine-site-taiwan-v6-syminfo-20261203-instruments.json`），重播以 `web/src/pine-feed.ts` 從快照得出商品資訊，K 棒仍用原生擷取。TradingView 這個版面的台積電與 0050 代號為 `TWSE_DLY`，站內以同一代號查詢。字串欄位、價格級距與 `shares_outstanding_total`（含環球晶的 528114000.00000006）等 25 列一致。下列仍待驗證：
 
-- **分析師資料：** `recommendations_*` 與 `target_price_*` 的原生值只在最近幾週出現，站內沒有分析師資料來源。
-- **浮動股數：** `shares_outstanding_float` 站內沒有來源。
+- **分析師資料：** `recommendations_*` 與 `target_price_*` 的原生值只在最近幾週出現。站內與 FinMind 的 95 個資料集都沒有券商評等或目標價，維持 na。
+- **浮動股數：** `shares_outstanding_float` 是 FactSet 扣除內部人與策略持有者後的股數。FinMind 只有外資持股與匿名的股權分級人數，沒有董監或大股東持股，無法算出相同定義的數值，維持 na。
+- **員工人數：** FinMind 只有員工酬勞與員工股利金額，沒有人數。
 - **股東數：** 環球晶的 `syminfo.shareholders` 一致；台積電的原生值 64,891 其實是台半（5425）2023 年報的股東數，站內不沿用。
 - **原生無值：** `employees` 與 `expiration_date` 在三檔原生都是 na，沒有可比的值。
 
