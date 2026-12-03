@@ -22,7 +22,9 @@ const documentedDiagnostics=new Map([
 ].map(([id,expected])=>['v5/v5-language-'+id+'.pine',expected]))
 documentedDiagnostics.set('v5/v5-concepts-other-timeframes-and-data-08.pine',/^Failed to transpile Pine Script version 5:.*expression 不能依賴迴圈變數 i$/)
 const cramerExample='v5/v5-language-matrices-33.pine'
-const cramerSolution={x0:1,x1:2,x2:3}
+// TradingView's own run of this example (v6, 2026-12-03) keeps the rounding of
+// the pivoted determinants instead of the documented 1, 2 and 3.
+const cramerSolution={x0:1.0000000000000002,x1:2,x2:2.999999999999999}
 const unusedLoopExample='v5/v5-writing-profiling-and-optimization-17.pine'
 
 async function main() {

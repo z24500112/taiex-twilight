@@ -23,11 +23,11 @@ export function pineMatrixEigen(matrix: number[][]) {
 }
 
 /**
- * TradingView's matrix.inv: LU elimination that swaps rows only when a pivot
- * is zero, as for the matching determinant, then forward substitution and
- * back substitution subtracting from the last column down. The native matrix
- * probe agrees on every 2330 daily bar from 2021. Returns undefined for a
- * singular matrix.
+ * TradingView's matrix.inv: LU elimination with partial pivoting (the largest
+ * magnitude in the column, the first on a tie), as for the matching
+ * determinant, then forward substitution and back substitution subtracting
+ * from the last column down. The native matrix probe agrees on every 2330
+ * daily bar from 2021. Returns undefined for a singular matrix.
  */
 export function pineMatrixInverse(matrix: number[][]): number[][] | undefined {
   const size = matrix.length
@@ -36,8 +36,9 @@ export function pineMatrixInverse(matrix: number[][]): number[][] | undefined {
   const order = matrix.map((_, i) => i)
   for (let column = 0; column < size; column++) {
     let pivot = column
-    while (pivot < size && upper[pivot][column] === 0) pivot++
-    if (pivot === size) return
+    for (let row = column + 1; row < size; row++)
+      if (Math.abs(upper[row][column]) > Math.abs(upper[pivot][column])) pivot = row
+    if (upper[pivot][column] === 0) return
     if (pivot !== column) {
       ;[upper[column], upper[pivot]] = [upper[pivot], upper[column]]
       ;[order[column], order[pivot]] = [order[pivot], order[column]]

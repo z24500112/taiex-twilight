@@ -56,7 +56,8 @@ export function adaptPineBroker(upstream: string): string {
       '_snapBarForBroker(e){if(!this._fillsOnTickGrid||!e.strategy)return null;const i=e.pine?.syminfo;if(!i?.mintick||i.mintick<=0)return null;'],
     // openTrade(): retain the creation bar of the originating order. A limit
     // or stop can fill many bars after it was submitted.
-    ['vn(t,e.id,s,','vn(t,e,s,',4],
+    // Two calls remain after pine-math-build.ts opens a reversal's new side as one trade.
+    ['vn(t,e.id,s,','vn(t,e,s,',2],
     ['function vn(t,e,i,r,n,s,a,o){const l=t.strategy',
       'function vn(t,entryOrder,i,r,n,s,a,o){const e=entryOrder.id,l=t.strategy'],
     ['g._entry_qty=Math.abs(g.size),l.opentrades.push(g)',
@@ -204,7 +205,7 @@ export function adaptPineBroker(upstream: string): string {
     '...(pineForeignAccount(t)?{_pineExitPointValue:a,_pineExitFee:q}:{}),_bracket_entry:d._bracket_entry,entry_bar_index:L.entry_bar_index'])
   patches.push(['return Math.abs(t.size)*t.entry_price*e+i','return Math.abs(t.size)*t.entry_price*(t._pineExitPointValue??e)+i'])
   patches.push(['const u=o(c);return u!==0?100*c.profit/u:NaN',
-    'const u=o(c);if(c._pineExitPointValue!==undefined)return pineForeignReturn(c,u);return u!==0?100*c.profit/u:NaN'])
+    'const u=o(c);if(c._pineExitPointValue!==undefined)return pineForeignReturn(c,u);return u!==0?c.profit/u*100:NaN'])
   patches.push(['O.commission=(O.commission??0)+(I.commission??0)',
     'O.commission=(O.commission??0)+(I.commission??0),O._pineExitFee!==undefined&&(O._pineExitFee+=I._pineExitFee)'])
   // Record each path vertex in the account currency prevailing at that vertex.
@@ -332,7 +333,8 @@ export function adaptPineBroker(upstream: string): string {
     return pineSliceCash(entry,entry.qty,type,entry.commission);
   }
   function pineExcursionPercent(amount, basis) {
-    return basis > 0 ? 100 * amount / basis : 0;
+    // Divide first, as the native trade percentages do.
+    return basis > 0 ? amount / basis * 100 : 0;
   }
   function pineTradeExcursions(money, entry, qty, commissionType, favorable, adverse, pointValue, foreign) {
     const fields = {

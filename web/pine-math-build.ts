@@ -63,6 +63,11 @@ export function adaptPineMath(source: string) {
     ['!i&&o>1&&(c=c*o/(o-1)),', '!i&&o>1&&(c=a/(o-1)-s/(o-1)*l),'],
     ['const s=r/n;let a=0;for(const l of e.array){const c=Number(l);!isNaN(c)&&c!==null&&c!==void 0&&(a+=(c-s)*(c-s))}const o=i?n:n-1;return o<=0?NaN:t.precision(a/o)}}',
       'const s=r/n;let a=0;for(const l of e.array){const c=Number(l);!isNaN(c)&&c!==null&&c!==void 0&&(a+=c*c)}const o=i?n:n-1;return o<=0?NaN:i?a/n-s*s:a/(n-1)-r/(n-1)*s}}'],
+    // matrix.det eliminates with partial pivoting (the largest magnitude in
+    // the column, the first on a tie): the native v6 Cramer example gives a
+    // base determinant of -5.999999999999999 and x0 = 1.0000000000000002.
+    ['let s=n;for(;s<e&&i[s][n]===0;)s++;if(s===e)return 0;s!==n&&([i[n],i[s]]=[i[s],i[n]],r*=-1)',
+      'let s=n;for(let a=n+1;a<e;a++)Math.abs(i[a][n])>Math.abs(i[s][n])&&(s=a);if(i[s][n]===0)return 0;s!==n&&([i[n],i[s]]=[i[s],i[n]],r*=-1)'],
     // matrix.inv uses TradingView's LU solve (pineMatrixInverse in
     // src/pine-matrix.ts, imported by the collections adapter).
     ['function $n(t){const e=t.length;if(e===0)return[];const i=new Array(e);for(let n=0;n<e;n++){i[n]=new Array(2*e);for(let s=0;s<e;s++)i[n][s]=t[n][s];for(let s=0;s<e;s++)i[n][e+s]=n===s?1:0}for(let n=0;n<e;n++){let s=Math.abs(i[n][n]),a=n;for(let l=n+1;l<e;l++){const c=Math.abs(i[l][n]);c>s&&(s=c,a=l)}if(s<1e-14)return t.map(l=>l.map(()=>NaN));if(a!==n){const l=i[n];i[n]=i[a],i[a]=l}const o=i[n][n];for(let l=n;l<2*e;l++)i[n][l]/=o;for(let l=0;l<e;l++){if(l===n)continue;const c=i[l][n];if(c!==0)for(let u=n;u<2*e;u++)i[l][u]-=c*i[n][u]}}const r=new Array(e);for(let n=0;n<e;n++){r[n]=new Array(e);for(let s=0;s<e;s++)r[n][s]=i[n][e+s]}return r}',
@@ -73,6 +78,26 @@ export function adaptPineMath(source: string) {
     // buys 700 for "Add" ahead of the 1,700-share "Short" reversal.
     ['if(e.category==="entry"&&Math.sign(s.position_size)===$e(e.direction)&&Xu(s,$e(e.direction))){e.status="cancelled";return}',
       'if(e.category==="entry"&&!e._reversesPending&&Math.sign(s.position_size)===$e(e.direction)&&Xu(s,$e(e.direction))){e.status="cancelled";return}'],
+    // A market entry is rejected when it is placed if the quantity it adds to
+    // the position held at the time, at the bar's close, needs more margin than
+    // the equity. The native "A" buy of 400 at 2,440 against 975,240 never
+    // fills (the short it reverses is still pending), while a 1,700-share
+    // "Short" reversing 1,200 held needs only 500. The fill check keeps the fill
+    // price ("X" at 2,205).
+    ['if(T<=0&&!k)return;const F=k?Math.abs(m)+T:T,L=y.from(t.data.openTime).get(0),',
+      'if(T<=0&&!k)return;const F=k?Math.abs(m)+T:T,stockHeld=g.position_size,stockClosing=stockHeld!==0&&Math.sign(stockHeld)!==d?Math.min(Math.abs(stockHeld),F):0;if(v==="market"&&Tr(F-stockClosing,_,d===1?g.config.margin_long??100:g.config.margin_short??100,t.pine?.syminfo?.pointvalue??1)>g.equity)return;const L=y.from(t.data.openTime).get(0),'],
+    // An entry that reverses a position still pending on the bar and cannot
+    // be afforded is rejected whole, not cut to its own quantity: the native
+    // "A" buy of 400 at 2,410 against 975,240 of equity never fills.
+    ['te=F>w&&e._reversesPending&&c===0&&q>0&&!A(e.qty-q)&&A(q)', 'te=!1'],
+    // The new side of a reversing entry is one trade, even when the position
+    // shrank between placement and fill: the native "L" entry buys 200 against
+    // 50 left short and opens a single 150-share trade.
+    ['const h=e._base_qty;h!==void 0&&c>h+1e-9?(vn(t,e.id,s,h,i,r,e.comment,h/e.qty),vn(t,e.id,s,c-h,i,r,e.comment,(c-h)/e.qty)):vn(t,e.id,s,c,i,r,e.comment,c/e.qty)',
+      'vn(t,e.id,s,c,i,r,e.comment,c/e.qty)'],
+    // Trade-level percentages divide first and then multiply by 100 (the
+    // excursion and closed-trade returns are in pine-broker-build.ts).
+    ['return g!==0?100*d/g:NaN}', 'return g!==0?d/g*100:NaN}'],
     // Strategy summary values as in the native strategy probe: percentages
     // divide first and then multiply by 100; the average trade percentages
     // average each trade's profit over its entry cost before multiplying by
@@ -90,9 +115,10 @@ export function adaptPineMath(source: string) {
     ['e.closedtrades.length===0?NaN:e.netprofit/e.closedtrades.length}}', 'e.closedtrades.length===0?NaN:pineSignificant(e.netprofit/e.closedtrades.length,10)}}'],
     ['return!e||e.wintrades===0?NaN:e.wintrades_total_profit/e.wintrades}}', 'return!e||e.wintrades===0?NaN:pineSignificant(e.wintrades_total_profit/e.wintrades,10)}}'],
     ['return!e||e.losstrades===0?NaN:e.grossloss/e.losstrades}}', 'return!e||e.losstrades===0?NaN:pineSignificant(e.grossloss/e.losstrades,10)}}'],
-    // A precision rounds the scaled value half up and scales it back.
+    // A precision rounds half away from zero on the decimal form: -1.005 to
+    // two places is -1.01 in the native numeric fixtures.
     ['if(!n)return gl(r);const s=10**n,a=Math.abs(r)*s*s;return!Number.isFinite(a)||a>=Number.MAX_SAFE_INTEGER?gl(r*s)/s:Math.sign(r)*Math.round(Math.round(a)/s)/s}',
-      'if(!n)return gl(r);const s=10**n;return Math.round(r*s)/s}'],
+      'if(!n)return gl(r);return pineRoundDecimals(r,n)}'],
   ]) {
     if (source.split(site).length !== 2) throw Error('Revalidate the PineTS math adapter at ' + site.slice(0, 60))
     source = source.replace(site, replacement)

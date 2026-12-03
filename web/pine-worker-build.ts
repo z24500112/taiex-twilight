@@ -202,7 +202,7 @@ export async function workerBundle() {
           if(contents.split(site).length!==2)throw Error('Revalidate the PineTS channel width adapter')
           contents=contents.replace(site,replacement)
         }
-        contents='import { pineWindowVariance, pineSignificant } from "stock-pine-moments";\n'+adaptPineMath(adaptPineWindows(contents))
+        contents='import { pineWindowVariance, pineSignificant, pineRoundDecimals } from "stock-pine-moments";\n'+adaptPineMath(adaptPineWindows(contents))
         for(const level of ['log','warn','error']){
           const site='this.context.isSecondaryContext||console.'+level+'('
           if(contents.split(site).length!==2)throw Error('Revalidate the PineTS log adapter for '+level)

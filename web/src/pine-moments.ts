@@ -13,20 +13,16 @@ export function pineMomentVariance(sum:number,squares:number,length:number,biase
   return Math.max(0,variance)
 }
 
-// The v6 window variance of TradingView: the plain sums of the samples and of
-// their squares, added from the oldest sample, as q/n - m*m, or with Bessel's
-// correction as q/(n-1) - s*m/(n-1). The native ta.variance and ta.stdev
-// probes (pine-tv-taiwan-v6-ta-averages) agree on every bar.
-export function pineWindowVariance(values:number[],_sum:number,biased=true){
-  let sum=0,squares=0
-  // The engine exposes the last sample first.
-  for(let i=values.length-1;i>=0;i--){
-    const value=values[i]
-    sum+=value
-    squares+=value*value
-  }
-  const length=values.length,mean=sum/length
-  const variance=biased ? squares/length-mean*mean : squares/(length-1)-(sum*mean)/(length-1)
+// The window variance of TradingView: the window sum from the engine and the
+// compensated sum of the squares. The biased form is q/n - m*m, which keeps
+// the native cancellation of the v6 band precision probe (values near 1e6);
+// the sample form is q/(n-1) - s*m/(n-1), as in the native ta.variance and
+// ta.stdev probe (pine-tv-taiwan-v6-ta-averages) on every 2330 daily bar.
+export function pineWindowVariance(values:number[],sum:number,biased=true){
+  const squares={value:0,error:0}
+  for(const value of values)addCompensated(squares,value*value)
+  const q=squares.value+squares.error, length=values.length, mean=sum/length
+  const variance=biased ? q/length-mean*mean : q/(length-1)-(sum*mean)/(length-1)
   return Math.max(0,variance)
 }
 
@@ -69,3 +65,27 @@ export function pineSignificant(value:number,digits:number){
   const rounded=Number(kept[0]+'.'+kept.slice(1,digits).join('')+'e'+(Number(exponent)+shift))
   return value<0?-rounded:rounded
 }
+
+/**
+ * Rounds to `decimals` places, half away from zero, on the shortest decimal
+ * form of the value (as Java's BigDecimal.valueOf(x).setScale(n, HALF_UP)).
+ * TradingView's math.round(x, precision) rounds -1.005 to -1.01.
+ */
+export function pineRoundDecimals(value:number,decimals:number){
+  if(!Number.isFinite(value) || value===0)return value
+  const [mantissa,exponent]=Math.abs(value).toExponential().split('e')
+  const figures=mantissa.replace('.','').split('').map(Number)
+  const kept=Number(exponent)+1+decimals
+  if(kept>=figures.length)return value
+  if(kept<0)return value<0?-0:0
+  let digits=figures.slice(0,kept)
+  if(figures[kept]>=5){
+    let i=digits.length-1
+    while(i>=0 && digits[i]===9){digits[i]=0;i--}
+    if(i<0)digits=[1,...digits]
+    else digits[i]++
+  }
+  const rounded=Number((digits.length?digits.join(''):'0')+'e'+(-decimals))
+  return value<0?-rounded:rounded
+}
+
