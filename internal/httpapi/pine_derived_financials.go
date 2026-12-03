@@ -253,5 +253,12 @@ func (s *Server) writePineDerivedFinancial(w http.ResponseWriter, r *http.Reques
 		v := value
 		items = append(items, pineEventPoint{Time: day.UnixMilli(), Value: &v})
 	}
+	if key.Period == "FH" {
+		var err error
+		if items, err = s.pineWithoutQuarterlyHalves(r.Context(), code, items); err != nil {
+			s.dbError(w, err)
+			return
+		}
+	}
 	write(w, 200, map[string]any{"items": items, "dataset": "本站財報科目推算", "unit": derived.unit})
 }

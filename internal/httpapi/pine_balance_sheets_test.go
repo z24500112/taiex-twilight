@@ -91,6 +91,32 @@ func withGenericHistory(result, prior pineBalanceQuery) bool {
 	return next == len(archived)
 }
 
+// withoutQuarterlyHalves reports whether a FH response only drops points of an
+// archived response, the half years of a quarterly reporter
+// (pineWithoutQuarterlyHalves): the kept points appear unchanged and in order.
+func withoutQuarterlyHalves(result, prior pineBalanceQuery) bool {
+	if result.Period != "FH" || result.Status != 200 || prior.Status != 200 {
+		return false
+	}
+	current, ok1 := result.Body["items"].([]any)
+	archived, ok2 := prior.Body["items"].([]any)
+	if !ok1 || !ok2 || len(current) >= len(archived) {
+		return false
+	}
+	next := 0
+	for _, point := range archived {
+		if next < len(current) && reflect.DeepEqual(point, current[next]) {
+			next++
+		}
+	}
+	for key, value := range prior.Body {
+		if key != "items" && !reflect.DeepEqual(result.Body[key], value) {
+			return false
+		}
+	}
+	return next == len(current)
+}
+
 func writeBalanceQueries(t *testing.T, path string, queries []pineBalanceQuery) {
 	t.Helper()
 	raw, err := json.Marshal(queries)
@@ -124,7 +150,7 @@ func assertBalanceQuerySnapshot(t *testing.T, name string, queries []pineBalance
 			prior = withReviewedQuarterlyEquity(t, prior, review)
 		}
 		if !reflect.DeepEqual(result, prior) && !reflect.DeepEqual(withMillionsPrecision(result), withMillionsPrecision(prior)) &&
-			!withGenericHistory(result, prior) {
+			!withGenericHistory(result, prior) && !withoutQuarterlyHalves(result, prior) {
 			// Report every changed request, not only the first.
 			t.Errorf("API differs for %s/%s/%s at %s", result.Ticker, result.Field, result.Period, result.End)
 		}
@@ -224,8 +250,8 @@ func TestPineTaiwanBalanceSheets(t *testing.T) {
 	if !reflect.DeepEqual(queries[len(queries)-1].Body["items"], beforeRelease) {
 		t.Fatal("a new cash revision reused the release evidence for the old amount")
 	}
-	// An explicitly published six-month series still works in a market that
-	// otherwise has only quarterly snapshots.
+	// A six-month balance of a quarterly reporter is not a FH value: TSMC's FH
+	// fields are na in TradingView (v6 financial probes of 2026-12-03).
 	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
 		VALUES ('TaiwanStockBalanceSheet','2330','2026-06-30','qa-half-year','{"type":"CashAndCashEquivalents","value":71}',1);
 		INSERT INTO research_publications(dataset,symbol,period,record_key,published_at,available_at,source_url,evidence,revision)
@@ -235,8 +261,8 @@ func TestPineTaiwanBalanceSheets(t *testing.T) {
 	read("TWSE:2330", "CASH_N_EQUIVALENTS", "FH", "2026-10-20")
 	prior := queries[len(queries)-2].Body["items"].([]any)
 	released := queries[len(queries)-1].Body["items"].([]any)
-	if len(prior) != 0 || len(released) != 1 || released[0].(map[string]any)["value"] != float64(71) {
-		t.Fatal("separately disclosed half-year cash did not respect the publication date")
+	if len(prior) != 0 || len(released) != 0 {
+		t.Fatal("a quarterly reporter's six-month cash became a FH value", released)
 	}
 }
 

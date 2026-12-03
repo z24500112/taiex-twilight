@@ -90,8 +90,9 @@ func TestPineTaiwanBalanceRatios(t *testing.T) {
 		}
 	}
 
-	// A separately released half-year is valid. Each required component
-	// must come from that same half-year even when quarterly figures exist.
+	// A six-month release of a quarterly reporter plots na, as TSMC's FH ratios
+	// do in TradingView (pine-tv-taiwan-balance-ratios-20261128-strict-2330-fh).
+	// Conflicting components are still reported.
 	publish := func(id, line, period string, amount int) {
 		t.Helper()
 		f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
@@ -122,14 +123,14 @@ func TestPineTaiwanBalanceRatios(t *testing.T) {
 		field string
 		value float64
 	}{{"CURRENT_RATIO", 2}, {"QUICK_RATIO", 1.5}} {
-		if got := values(check.field, "2026-10-20"); !reflect.DeepEqual(got, []any{check.value}) {
+		if got := values(check.field, "2026-10-20"); len(got) != 0 {
 			t.Fatalf("%s = %v", check.field, got)
 		}
 	}
 	publish("zero-assets", "CurrentAssets", "2026-06-30", 50)
 	publish("zero-debts", "CurrentLiabilities", "2026-06-30", 0)
-	if got := values("CURRENT_RATIO", cutoff); !reflect.DeepEqual(got, []any{float64(2), nil}) {
-		t.Fatalf("undefined denominator did not clear the previous ratio: %v", got)
+	if got := values("CURRENT_RATIO", cutoff); len(got) != 0 {
+		t.Fatalf("a quarterly reporter's half years plotted %v", got)
 	}
 	publish("different-assets", "CurrentAssets", "2025-12-31", 125)
 	if got := read("TWSE:2330", "CURRENT_RATIO", "FH", cutoff); got.Status != 422 {

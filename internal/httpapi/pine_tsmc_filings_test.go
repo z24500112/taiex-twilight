@@ -221,7 +221,7 @@ func TestPineFinancialFiledOperatingCostsAndBalance(t *testing.T) {
 	check("COST_OF_GOODS", income, "FH", cutoff)
 	check("COST_OF_GOODS", income, "FY", cutoff, -1572481146)
 	check(total, income, "FY", cutoff, -1873409923)
-	check(total, income, "FH", cutoff, -901975614, -971434309, -985865314)
+	check(total, income, "FH", cutoff) // na for a quarterly reporter, as in the v6 TSMC probe
 	check(total, income, "TTM", cutoff, -1873409923, -1919178955, -1957299623, -2086460760)
 	f.sql(t, `UPDATE dataset_records SET payload=jsonb_set(payload,'{value}','116436437001'),revision=2
 		WHERE symbol='2330' AND date='2026-09-30' AND record_key='OperatingExpenses'`)

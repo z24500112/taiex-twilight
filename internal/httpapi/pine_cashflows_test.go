@@ -59,8 +59,10 @@ func TestPineCashFlowDurationsAndPublishedYTD(t *testing.T) {
 	check(op, "FQ", "2021-06-16", 10, 40, 25)
 	check(op, "FQ", "2021-08-24", 10, 40, 25, 15)
 	check(op, "FQ", "2022-12-31", 10, 40, 25, 16, -6)
-	check(op, "FH", "2021-08-24", 50, 40)
-	check(op, "FH", "2021-08-27", 50, 41)
+	// The issuer reports the quarters within each half: its FH is na, as for
+	// TSMC in TradingView (v6 financial probes of 2026-12-03).
+	check(op, "FH", "2021-08-24")
+	check(op, "FH", "2021-08-27")
 	check(op, "FY", "2021-08-27", 90)
 	check(op, "TTM", "2021-10-24", 90, 75)
 	check(op, "TTM", "2021-10-27", 90, 88)
@@ -200,7 +202,6 @@ func TestPineCashFlowTSMCFiledPeriods(t *testing.T) {
 	const cutoff = "2026-11-13"
 	for _, metric := range cases {
 		quarterly := make([]cashPoint, 0, len(bars))
-		var halfYear []cashPoint
 		annual := []cashPoint{{closeBefore[bars[0].open], metric.fy2021}}
 		trailing := append([]cashPoint(nil), annual...)
 		for i, amount := range metric.quarters {
@@ -212,9 +213,6 @@ func TestPineCashFlowTSMCFiledPeriods(t *testing.T) {
 			check(metric.field, "FQ", day.AddDate(0, 0, -1).Format(time.DateOnly), quarterly)
 			quarterly = append(quarterly, cashPoint{closeBefore[bar.open], amount})
 			check(metric.field, "FQ", bar.public, quarterly)
-			if i >= 2 && i%2 == 0 {
-				halfYear = append(halfYear, cashPoint{bar.open, amount + metric.quarters[i-1]})
-			}
 			if i >= 3 {
 				rolling := cashPoint{closeBefore[bar.open], amount + metric.quarters[i-1] + metric.quarters[i-2] + metric.quarters[i-3]}
 				trailing = append(trailing, rolling)
@@ -223,7 +221,7 @@ func TestPineCashFlowTSMCFiledPeriods(t *testing.T) {
 				}
 			}
 		}
-		check(metric.field, "FH", cutoff, halfYear)
+		check(metric.field, "FH", cutoff, nil) // na for a quarterly reporter
 		check(metric.field, "FY", cutoff, annual)
 		check(metric.field, "TTM", cutoff, trailing)
 		compareNative(metric.plot+"Q", quarterly)

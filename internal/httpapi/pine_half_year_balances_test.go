@@ -337,9 +337,11 @@ func TestPineHalfYearBalanceMerge(t *testing.T) {
 	f.sql(t, `INSERT INTO prices(symbol,date,close,volume,market,source,revision)
 		VALUES('6488','2026-07-01',500,100,'tpex','qa',1) ON CONFLICT DO NOTHING`)
 	merged := items("TPEX:6488")
-	if len(prior) != 2 || len(merged) != 3 || !reflect.DeepEqual(merged[0], prior[0]) ||
+	// The 2026 six-month filing is not a FH value: 6488 also reported the first
+	// quarter of 2026, and its native FH series keeps the 2014 half year.
+	if len(prior) != 2 || len(merged) != 2 || !reflect.DeepEqual(merged[0], prior[0]) ||
 		merged[1].(map[string]any)["time"] != prior[1].(map[string]any)["time"] ||
-		merged[1].(map[string]any)["value"] != float64(10083409001) || merged[2].(map[string]any)["value"] != float64(321) {
+		merged[1].(map[string]any)["value"] != float64(10083409001) {
 		t.Fatalf("unmerged fiscal periods: prior %v, merged %v", prior, merged)
 	}
 	// A registered, deliberately empty dataset has precedence over both sources.

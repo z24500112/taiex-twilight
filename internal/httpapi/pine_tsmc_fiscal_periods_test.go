@@ -106,8 +106,8 @@ func TestPineTSMCFiscalPeriods(t *testing.T) {
 	checkLast("PRETAX_INCOME", "FQ", snapshot.Cutoff, "2026-06-30T04:00:00Z", 860991615000)
 	checkLast("PRETAX_INCOME", "TTM", snapshot.Cutoff, "2026-06-30T04:00:00Z", 2661931283000)
 
-	// A published six-month statement remains eligible even when the issuer's
-	// quarterly feed does not supply a separate half-year series.
+	// A published six-month statement of a quarterly reporter is not a FH
+	// value: TSMC's FH fields are na in TradingView (v6 probes of 2026-12-03).
 	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
 		VALUES ('TaiwanStockFinancialStatements','2330','2025-06-30','half-year-revenue',
 		'{"stock_id":"2330","date":"2025-06-30","type":"Revenue","value":1773045533000}',1);
@@ -118,7 +118,9 @@ func TestPineTSMCFiscalPeriods(t *testing.T) {
 	if points := read("TOTAL_REVENUE", "FH", "2025-08-13"); len(points) != 0 {
 		t.Fatal("half-year statement was available before its recorded release", points)
 	}
-	checkLast("TOTAL_REVENUE", "FH", "2025-08-14", "2025-07-01T01:00:00Z", 1773045533000)
+	if points := read("TOTAL_REVENUE", "FH", "2025-08-14"); len(points) != 0 {
+		t.Fatal("a quarterly reporter's six-month revenue became a FH value", points)
+	}
 
 	t.Run("DilutedShareBasis", func(t *testing.T) {
 		const field = "DILUTED_SHARES_OUTSTANDING"

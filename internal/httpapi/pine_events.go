@@ -860,7 +860,69 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 	if historyLine != "" {
 		items = s.pineWithGenericHistory(r, items, historyFilings, historyLine)
 	}
+	if key.Function == "financial" && key.Period == "FH" && !genericOnly {
+		var err error
+		if items, err = s.pineWithoutQuarterlyHalves(r.Context(), code, items); err != nil {
+			s.dbError(w, err)
+			return
+		}
+	}
 	write(w, 200, map[string]any{"items": items, "dataset": dataset, "unit": unit})
+}
+
+// pineHalfYearEnd is the end of the half year a FH point reports: the quarter
+// end in the last week of its quarter, else the last quarter end before it (the
+// next session or a publication date).
+func pineHalfYearEnd(point pineEventPoint) time.Time {
+	day := time.UnixMilli(point.Time).In(realtime.Taipei)
+	date := time.Date(day.Year(), day.Month(), day.Day(), 0, 0, 0, 0, time.UTC)
+	quarter := time.Date(date.Year(), time.Month((int(date.Month())+2)/3*3)+1, 1, 0, 0, 0, 0, time.UTC).AddDate(0, 0, -1)
+	if quarter.Sub(date) > 7*24*time.Hour {
+		quarter = time.Date(quarter.Year(), quarter.Month()-2, 1, 0, 0, 0, 0, time.UTC).AddDate(0, 0, -1)
+	}
+	return quarter
+}
+
+// pineWithoutQuarterlyHalves drops the FH points of the half years in which the
+// issuer also reported the quarter in between. TradingView's FH series of a
+// quarterly reporter is na: on TSMC's daily chart all 53 v6 FH fields are na
+// from 1994 on, including the fields the site derived from its six-month and
+// quarterly statements, and MediaTek's FH fields keep its last half-year
+// report (2006) on every later bar.
+func (s *Server) pineWithoutQuarterlyHalves(ctx context.Context, code string, items []pineEventPoint) ([]pineEventPoint, error) {
+	if len(items) == 0 {
+		return items, nil
+	}
+	middles := make([]string, len(items))
+	for i, point := range items {
+		end := pineHalfYearEnd(point)
+		middles[i] = time.Date(end.Year(), end.Month()-2, 1, 0, 0, 0, 0, time.UTC).AddDate(0, 0, -1).Format(time.DateOnly)
+	}
+	rows, err := s.S.DB.Query(ctx, `SELECT DISTINCT date::text FROM dataset_records WHERE symbol=$1
+		AND dataset IN ('TaiwanStockFinancialStatements','TaiwanStockBalanceSheet','TaiwanStockCashFlowsStatement')
+		AND date=ANY($2::date[])`, code, middles)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	quarterly := map[string]bool{}
+	for rows.Next() {
+		var date string
+		if err := rows.Scan(&date); err != nil {
+			return nil, err
+		}
+		quarterly[date] = true
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	kept := []pineEventPoint{}
+	for i, point := range items {
+		if !quarterly[middles[i]] {
+			kept = append(kept, point)
+		}
+	}
+	return kept, nil
 }
 
 // pineGenericOnly marks an internal request that reads a curated issuer

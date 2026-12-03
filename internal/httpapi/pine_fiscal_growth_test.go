@@ -101,7 +101,7 @@ func TestPineTaiwanFiscalGrowthFinancialRegression(t *testing.T) {
 				"?function=financial&field="+q.Field+"&period="+q.Period+"&end="+q.End, nil)
 			current := pineBalanceQuery{q.Ticker, q.Field, q.Period, q.End, status, body}
 			if status != q.Status || !reflect.DeepEqual(body, q.Body) && !reflect.DeepEqual(withMillionsPrecision(current), withMillionsPrecision(q)) &&
-				!withGenericHistory(current, q) {
+				!withGenericHistory(current, q) && !withoutQuarterlyHalves(current, q) {
 				// Report every changed request, not only the first.
 				t.Errorf("%s %s/%s through %s: %d, expected %d", q.Ticker, q.Field, q.Period, q.End, status, q.Status)
 			}
