@@ -47,8 +47,14 @@ func TestPineTSMCActualEarningsUseAcceptedSourceAndCutoff(t *testing.T) {
 			t.Fatal(last)
 		}
 	}
-	get(symbol, "estimate", "2026-04-16", 422)
-	get("TWSE:2317", "actual", "2026-04-16", 422)
+	// No analyst estimates are recorded, and the fixture holds no 2317 statements.
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES('2330','台積電','twse','stock'),('2317','鴻海','twse','stock')`)
+	if items := get(symbol, "estimate", "2026-04-16", 200)["items"].([]any); len(items) != 0 {
+		t.Fatal(items)
+	}
+	if items := get("TWSE:2317", "actual", "2026-04-16", 200)["items"].([]any); len(items) != 0 {
+		t.Fatal(items)
+	}
 }
 
 func TestPineTSMCStandardizedEarningsUseDilutedSharesAndFilingCutoff(t *testing.T) {

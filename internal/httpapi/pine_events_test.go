@@ -74,8 +74,14 @@ func TestPineDataRequestsUseEventEvidence(t *testing.T) {
 	if points := query("TWSE:2330?function=financial&field=TOTAL_REVENUE&period=TTM&end=2020-07-01", 200); len(points) != 0 {
 		t.Fatal("a single quarter cannot supply a trailing year", points)
 	}
-	query("TWSE:2330?function=dividends&field=net&end=2020-07-01", 422)
-	query("TWSE:2330?function=splits&field=numerator&end=2020-07-01", 422)
+	// No share action follows these payouts, so their restated net amounts are na.
+	net := query("TWSE:2330?function=dividends&field=net&end=2020-07-01", 200)
+	if len(net) != 2 || net[0].(map[string]any)["value"] != nil || net[1].(map[string]any)["value"] != nil {
+		t.Fatal("net dividends without a later share action", net)
+	}
+	if splits := query("TWSE:2330?function=splits&field=numerator&end=2020-07-01", 200); len(splits) != 0 {
+		t.Fatal("no recorded share action", splits)
+	}
 	for _, ticker := range []string{"TWSE:2330", "TWSE_DLY:2330"} {
 		if points := query(ticker+"?function=earnings&field=actual&end=2020-07-01", 200); len(points) != 0 {
 			t.Fatal("actual earnings outside the recorded period must stay empty", points)

@@ -164,7 +164,7 @@ const pineSplitRequestDates = `[{"symbol":"TWSE:00662","date":"2026-11-17","obse
 const pineSplitRows = `
 	WITH request_dates AS (
 		SELECT * FROM json_to_recordset($6::json) AS r(symbol text,date date,observed date,published date)
-	), notices AS (
+	), registered AS (
 		SELECT n.date,COALESCE(r.observed,n.date) AS observed,n.numerator,n.denominator FROM json_to_recordset($4::json)
 		AS n(symbol text,date date,published date,numerator int,denominator int)
 		LEFT JOIN request_dates r USING(symbol,date)
@@ -181,6 +181,46 @@ const pineSplitRows = `
 		SELECT n.date,n.date,n.split_numerator,n.split_denominator
 		FROM json_to_recordset($9::json) AS n(symbol text,date date,published date,split_numerator int,split_denominator int)
 		WHERE n.symbol=($3::text||':'||$1::text) AND n.published<=$2::date AND n.date<=$2::date AND n.split_numerator IS NOT NULL
+	), exchange_splits AS (
+		-- The exchange's split and par-value notices give the reference price
+		-- before and after the event. A whole-number price ratio is the share ratio.
+		SELECT date,(payload->>'before_price')::numeric/NULLIF((payload->>'after_price')::numeric,0) AS ratio
+		FROM dataset_records WHERE symbol=$1 AND date<=$2::date AND dataset='TaiwanStockSplitPrice'
+		UNION ALL
+		SELECT date,(payload->>'before_close')::numeric/NULLIF((payload->>'after_ref_close')::numeric,0)
+		FROM dataset_records WHERE symbol=$1 AND date<=$2::date AND dataset='TaiwanStockParValueChange'
+	), stock_dividends AS (
+		-- A stock distribution of s TWD per NT$10 share issues s/10 new shares.
+		SELECT DISTINCT ON (payload->>'StockExDividendTradingDate')
+			(payload->>'StockExDividendTradingDate')::date AS date,
+			round((COALESCE((payload->>'StockEarningsDistribution')::numeric,0)
+				+COALESCE((payload->>'StockStatutorySurplus')::numeric,0))*10000)::bigint AS free
+		FROM dataset_records WHERE symbol=$1 AND dataset='TaiwanStockDividend'
+			AND payload->>'StockExDividendTradingDate' ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+			AND (payload->>'StockExDividendTradingDate')::date<=$2::date
+			AND COALESCE(NULLIF(payload->>'AnnouncementDate',''),payload->>'StockExDividendTradingDate')<=to_char($2::date,'YYYY-MM-DD')
+		ORDER BY payload->>'StockExDividendTradingDate',payload->>'AnnouncementDate' DESC,payload->>'AnnouncementTime' DESC NULLS LAST,revision DESC
+	), derived AS (
+		SELECT date,date AS observed,
+			CASE WHEN ratio>=1 AND abs(ratio-round(ratio))<=0.02*ratio THEN round(ratio)::int
+			     WHEN ratio<1 AND abs(1/ratio-round(1/ratio))<=0.02/ratio THEN 1 END AS numerator,
+			CASE WHEN ratio>=1 AND abs(ratio-round(ratio))<=0.02*ratio THEN 1
+			     WHEN ratio<1 AND abs(1/ratio-round(1/ratio))<=0.02/ratio THEN round(1/ratio)::int END AS denominator
+		FROM exchange_splits WHERE ratio>0
+		UNION ALL
+		SELECT date,date,((100000+free)/gcd(100000,free))::int,(100000/gcd(100000,free))::int
+		FROM stock_dividends WHERE free>0
+	), notices AS (
+		SELECT date,observed,numerator,denominator FROM registered
+		UNION ALL
+		-- The provider's records apply only before the issue's registers begin:
+		-- a register states the exchange's ratios, which can differ from the
+		-- nominal stock distribution, and its later publications.
+		SELECT * FROM (
+			SELECT DISTINCT ON (d.date) d.date,d.observed,d.numerator,d.denominator FROM derived d
+			WHERE d.date<$10::date AND NOT EXISTS(SELECT 1 FROM registered r WHERE r.date=d.date)
+			ORDER BY d.date,d.numerator IS NULL
+		) provider
 	), event_days AS (
 		SELECT date FROM notices UNION
 		SELECT date FROM dataset_records WHERE symbol=$1 AND date<=$2::date

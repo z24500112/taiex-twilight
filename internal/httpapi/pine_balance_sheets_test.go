@@ -60,7 +60,8 @@ func assertBalanceQuerySnapshot(t *testing.T, name string, queries []pineBalance
 			prior = withReviewedQuarterlyEquity(t, prior, review)
 		}
 		if !reflect.DeepEqual(result, prior) {
-			t.Fatalf("API differs for %s/%s/%s at %s", result.Ticker, result.Field, result.Period, result.End)
+			// Report every changed request, not only the first.
+			t.Errorf("API differs for %s/%s/%s at %s", result.Ticker, result.Field, result.Period, result.End)
 		}
 	}
 }

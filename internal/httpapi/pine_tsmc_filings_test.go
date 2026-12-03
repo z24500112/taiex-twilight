@@ -92,11 +92,14 @@ func TestPineFinancialTSMCFiledQuarters(t *testing.T) {
 		// These are quarterly statements. The native half-year requests
 		// in the 2330-fh balance sheet export have no observations.
 		check("2330", balance.field, "FH", "2025-11-15")
-		check("2331", balance.field, "FQ", "2025-11-15")
+		// An issuer without curated filings reads its own provider statements
+		// once each statutory filing deadline has passed.
+		check("2331", balance.field, "FQ", "2025-11-15", balance.amounts[:]...)
 	}
 	check("2330", "TOTAL_REVENUE", "FH", "2025-08-15")
 	check("2330", "TOTAL_REVENUE", "TTM", "2025-11-15")
-	check("2331", "TOTAL_REVENUE", "FQ", "2025-11-15")
+	check("2331", "TOTAL_REVENUE", "FQ", "2025-11-13", metrics[0].amounts[:2]...)
+	check("2331", "TOTAL_REVENUE", "FQ", "2025-11-15", metrics[0].amounts[:]...)
 	f.sql(t, `UPDATE dataset_records SET payload=jsonb_set(payload,'{value}','933791869001'),revision=2
 		WHERE symbol='2330' AND date='2025-06-30' AND record_key='Revenue';
 		UPDATE dataset_records SET payload=jsonb_set(payload,'{stock_id}','"2331"')

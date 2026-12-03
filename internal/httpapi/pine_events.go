@@ -328,14 +328,14 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 	fundBookSeries := bookValue && key.Symbol == "TWSE:0050"
 	fundEPS := key.Function == "financial" && key.Symbol == "TWSE:0050" &&
 		(key.Field == "EARNINGS_PER_SHARE_BASIC" || key.Field == "EARNINGS_PER_SHARE_DILUTED")
-	negateExpense := false
+	negateExpense, genericFinancial := false, false
 	switch q.Get("function") {
 	case "quandl", "seed":
 		fail(w, 404, "本站尚未登錄此資料集、欄序或 Pine Seeds 商品")
 		return
 	case "dividends":
-		if q.Get("field") != "gross" {
-			fail(w, 422, "本站股利資料只能對應 dividends.gross")
+		if q.Get("field") != "gross" && q.Get("field") != "net" {
+			fail(w, 422, "本站股利資料只能對應 dividends.gross 或 dividends.net")
 			return
 		}
 		args = append(args, pineTWSEDividendNoticesJSON, string(pineVerifiedPayoutJSON), pineDividendRevisionsJSON)
@@ -488,6 +488,22 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 			filings = balanceFilings
 			balanceInMillions = key.Period != "FH" && pineDirectBalanceInMillions(key.Symbol, key.Field)
 		}
+		// An issuer without curated filings for this statement reads the
+		// provider statements, using the clock and sign of the curated issuers.
+		// Registered publication evidence keeps its own clock and durations.
+		genericFinancial = !tsmc && !observedBalance && (len(mops) == 0 || metric.dataset == "TaiwanStockCashFlowsStatement")
+		if genericFinancial {
+			var published bool
+			if err := s.S.DB.QueryRow(r.Context(), `SELECT EXISTS(SELECT 1 FROM research_publications WHERE symbol=$1 AND dataset=$2)`,
+				code, metric.dataset).Scan(&published); err != nil {
+				s.dbError(w, err)
+				return
+			}
+			genericFinancial = !published
+		}
+		if genericFinancial {
+			filings = "[]"
+		}
 		args = append(args, metric.dataset, metric.key, key.Period, filings)
 		dataset, unit = metric.dataset, "TWD"
 		if metric.dataset == "TaiwanStockCashFlowsStatement" {
@@ -495,6 +511,23 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 			if tsmc && key.Period != "FH" {
 				dataSQL = pineCashFlowPeriods + pineCashFlowFiscalClose
 			}
+			if genericFinancial {
+				dataSQL = pineGenericCashFlowPeriods + pineFinancialAnchor
+				if key.Period != "FH" {
+					dataSQL = pineGenericCashFlowPeriods + pineCashFlowFiscalClose
+				}
+			}
+		} else if genericFinancial {
+			dataSQL = pineGenericFinancialRows + pineFinancialAnchor
+			if key.Period != "FH" {
+				dataSQL = pineGenericFinancialRows + pineFiscalCloseFinancialAnchor
+			}
+			addend := ""
+			if key.Field == "TOTAL_OPER_EXPENSE" {
+				addend = "OperatingExpenses"
+			}
+			negateExpense = key.Field == "COST_OF_GOODS" || key.Field == "TOTAL_OPER_EXPENSE"
+			args = append(args, addend)
 		} else {
 			dataSQL = pineFinancialRows + pineFinancialAnchor
 			if observedBalance && key.Period == "FH" {
@@ -545,8 +578,16 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 		}
-		fail(w, 422, "本站尚無此商品與口徑的盈餘來源")
-		return
+		if key.Field != "actual" && key.Field != "standardized" && key.Field != "estimate" {
+			fail(w, 422, "本站尚無此商品與口徑的盈餘來源")
+			return
+		}
+		// Reported quarterly EPS gives the actual earnings of every issuer.
+		// The site holds no diluted EPS or analyst estimates, so those series are empty.
+		dataSQL, dataset, unit = pineGenericEarningsRows, "TaiwanStockFinancialStatements 季 EPS 與法定申報期限", "TWD/share"
+		if key.Field != "actual" {
+			dataSQL = pineNoEarningsRows
+		}
 	case "economic":
 		if feed, ok := pineBuiltinEconomy[key.Symbol][key.Field]; ok {
 			writePineEconomicFeed(w, end, feed)
@@ -616,7 +657,8 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 			// Empty is meaningful only for a verified action register spanning the
 			// site's price history of this listing. A withdrawn issue is excluded
 			// after its public cancellation becomes available.
-			if _, known := pineEquityActionRegister.Symbols[key.Symbol]; kind == "stock" && known {
+			_, known := pineEquityActionRegister.Symbols[key.Symbol]
+			if kind == "stock" && known {
 				var first *string
 				err = s.S.DB.QueryRow(r.Context(), `SELECT MIN(p.date)::text FROM prices p WHERE p.symbol=$1 AND p.date<=$2::date
 					AND CASE p.market WHEN 'twse' THEN 'TWSE' WHEN 'tpex' THEN 'TPEX' WHEN 'emerging' THEN 'TPEX' END=$3`, args[:3]...).Scan(&first)
@@ -628,7 +670,11 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 					covered = pineHistoryWithoutShareActions(key.Symbol, *first, end, pineAnalysisCutoff(end))
 				}
 			}
-			if !covered {
+			// An issue outside the action register reads the share ratios from
+			// the exchange's market-wide split, par-value and stock dividend
+			// records. A registered issue with an unresolved action, and an
+			// event without a whole ratio, still return a diagnostic.
+			if !covered && (known || (kind != "stock" && kind != "etf")) {
 				fail(w, 422, "本站尚無此商品的交易所換股比例或已登錄的拆股序列")
 				return
 			}
@@ -638,7 +684,7 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 			dates = append(dates, twseETFSplits.dates[code]...)
 		}
 		registryDates, _ := json.Marshal(dates)
-		args = append(args, string(registryDates), string(pineShareActionJSON), string(pineVerifiedPayoutJSON))
+		args = append(args, string(registryDates), string(pineShareActionJSON), string(pineVerifiedPayoutJSON), pineShareRegisterStart(key.Symbol))
 	}
 	if !balanceRatio && !incomeMargin && !growth && key.Function != "splits" && kind == "etf" && strings.ContainsAny(code[len(code)-1:], "KMSC") {
 		fail(w, 422, "此 ETF 的配息幣別缺乏證據")
@@ -667,7 +713,7 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 	}
 	defer rows.Close()
 	items := []pineEventPoint{}
-	incomeInMillions := key.Function == "financial" && (tsmc || len(pineMOPSFinancialSources[key.Symbol]) > 0) &&
+	incomeInMillions := key.Function == "financial" && (tsmc || len(pineMOPSFinancialSources[key.Symbol]) > 0 || genericFinancial) &&
 		(key.Field == "TOTAL_REVENUE" || key.Field == "GROSS_PROFIT" || key.Field == "COST_OF_GOODS" || key.Field == "OPER_INCOME" || key.Field == "NET_INCOME")
 	for rows.Next() {
 		var stamp time.Time
@@ -740,6 +786,15 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 	if err = rows.Err(); err != nil {
 		s.dbError(w, err)
 		return
+	}
+	if key.Function == "dividends" && key.Field == "net" {
+		factors, err := s.pineShareFactors(r.Context(), code, end, exchange, kind, pineShareRegisterStart(exchange+":"+code))
+		if err != nil {
+			s.dbError(w, err)
+			return
+		}
+		pineNetDividends(items, factors)
+		dataset += " 與換股比例"
 	}
 	if growth && len(items) == 0 && kind != "etf" && !tsmc && (key.Period == "FH" || len(pineMOPSFinancialSources[key.Symbol]) == 0) {
 		// An empty history before this company's first site statement is
