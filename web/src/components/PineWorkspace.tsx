@@ -106,7 +106,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   const [runs, setRuns] = useState<Record<string, ScriptRun>>({})
   const [target, setTarget] = useState('')
   const [running, setRunning] = useState(false)
-  const [logs, setLogs] = useState<PineLog[]>([])
+  const [logs, setLogs] = useState<Record<string, PineLog[]>>({})
   const [alerts, setAlerts] = useState<PineAlert[]>([])
   const noteDirty = useCallback((value: boolean) => setDirty(value), [])
   useEffect(() => {
@@ -147,7 +147,13 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     (ticker, timeframe, range) => feed.loadRange!({symbol:ticker,timeframe},range),
     async year => (await api<{items:SessionDate[]}>('/pine-calendar?from='+year+'-01-01&to='+year+'-12-31',{signal:scope.signal})).items,
     () => requestLimit.current, feed.watchSeries,
-    batch => setLogs(current => [...current, ...batch].slice(-maxLogs)))
+    // Each script keeps the logs of its latest calculation, as TradingView's
+    // Pine Logs do; realtime ticks add to them.
+    (batch, replace, script) => setLogs(current => {
+      const next = { ...current, [script]: (replace ? batch : [...current[script] ?? [], ...batch]).slice(-maxLogs) }
+      if (!next[script].length) delete next[script]
+      return next
+    }))
     const instance = new Vela(chartHost.current!, {
       symbol, timeframe: initialTimeframe, bars: 32000, live: live && date === today(),
       theme: 'dark', locale: 'zh-Hant', upColor: '#e48284', downColor: '#69bea5',
@@ -173,7 +179,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     objectTree.current = tree
     setTreeOpen(false)
     const scripts = () => setHandles(instance.indicators().filter(item => item.language === 'pine'))
-    instance.on('load:start', () => { setDataStatus('載入行情…'); setRuns({}); setLogs([]) })
+    instance.on('load:start', () => { setDataStatus('載入行情…'); setRuns({}); setLogs({}) })
     instance.on('alert', alert => setAlerts(current => [{ time: alert.time, indicator: alert.indicator ?? '', message: alert.message,
       title: alert.title, frequency: alert.freq }, ...current].slice(0, maxAlerts)))
     instance.on('load:end', ({ bars }) => setDataStatus(bars ? '' : '此商品與週期尚無可用行情。'))
@@ -228,7 +234,6 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     const generation = ++serial.current
     setRunning(true)
     setError('')
-    setLogs([])
     try {
       const old = instance.indicators().find(item => item.id === target)
       // Keep the previous drawing and its ledger until the new code succeeds.
@@ -312,7 +317,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
         {error && <pre className="pine-error" role="alert">{error}</pre>}
         {Object.values(runs).flatMap(run => run.warnings.map((warn, i) => <p className="pine-warning" key={run.id + i}>{run.title} · {warn.message}</p>))}
         {alerts.length > 0 && <PineAlerts alerts={alerts} onClear={() => setAlerts([])}/>}
-        {logs.length > 0 && <PineLogs logs={logs} onClear={() => setLogs([])}/>}
+        {Object.keys(logs).length > 0 && <PineLogs logs={Object.values(logs).flat()} onClear={() => setLogs({})}/>}
         <PineLibrary draft={draft} setDraft={setDraft} onDirty={noteDirty}/>
         <footer><a href="/pine-coverage.csv" download>相容性清單</a><a href="/pine-source.tgz" download>本站對應原始碼</a><a href="/pine-licenses/pinets.txt" target="_blank" rel="noreferrer">引擎授權</a></footer>
       </aside>

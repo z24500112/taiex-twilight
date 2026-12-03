@@ -27,8 +27,13 @@ const respond=(data:Message)=>self.postMessage(data)
 const messageOf=(error:unknown)=>error instanceof Error?error.message:String(error)
 const pineLogs:PineLog[]=[]
 Object.assign(globalThis,{stockBufferPineLog:(level:PineLog['level'],text:string)=>pineLogs.push({level,text})})
+// TradingView's Pine Logs hold the latest calculation of a script: a run
+// over the history replaces them, while new realtime ticks add to them. The
+// first logs a full calculation publishes, even none, say so.
+let freshLogs=true
 function publishPineLogs(){
-  if(pineLogs.length)respond({kind:'logs',value:pineLogs.splice(0)})
+  if(freshLogs){freshLogs=false;respond({kind:'logs',value:pineLogs.splice(0),replace:true})}
+  else if(pineLogs.length)respond({kind:'logs',value:pineLogs.splice(0)})
 }
 let sequence=0
 const reads=new Map<number,{resolve:(value:any)=>void,reject:(error:Error)=>void}>()
@@ -125,6 +130,7 @@ function execute(request:ExecutionRequest & {requestLimit?:PineRequestLimit},ver
   data.setRequestLimit(version>=6 && request.requestLimit===64?64:40)
   data.resetRequestHistory()
   bars=request.bars
+  freshLogs=true
   const market=Object.assign({},request.market,{async lookupSymbol(symbol:string) {
     const seed=parseSeedTicker(symbol)
     if(seed)return {ticker:seed.symbol,tickerid:symbol,prefix:seed.source,timezone:'Etc/UTC',session:'24x7',type:'economic'}
@@ -221,7 +227,10 @@ function execute(request:ExecutionRequest & {requestLimit?:PineRequestLimit},ver
     onError:error=>publish(()=>onError(error)),
     onDone:()=>publish(()=>respond({kind:'done'}))
   }
-  function start(){if(!stopped&&!loading&&!resolving)run=modern.execute(req,handlers) as PineExecutionSession}
+  function start(){if(!stopped&&!loading&&!resolving){freshLogs=true;run=modern.execute(req,handlers) as PineExecutionSession}}
+  // A static run always recalculates the whole history; a live stream only
+  // when its history completes.
+  function rerun(reason?:string){if(req.mode==='live'?reason==='complete':reason!=='backfill')freshLogs=true}
   function selectFrame(){
     if(!studyTimeframe)return
     const settings=studyTimeframeSettings(studyTimeframe,req,chartTimeframe)
@@ -234,7 +243,7 @@ function execute(request:ExecutionRequest & {requestLimit?:PineRequestLimit},ver
     if(restart){run?.stop();run=undefined}
     if(selectedFrame===chartTimeframe){
       loading=false;selectedBars=undefined;req.alignPlots=undefined;market.timeframe=chartTimeframe
-      if(run)run.notifyBars(secondary?'secondary':undefined)
+      if(run){rerun(secondary?'secondary':undefined);run.notifyBars(secondary?'secondary':undefined)}
       else start()
       return
     }
@@ -248,7 +257,7 @@ function execute(request:ExecutionRequest & {requestLimit?:PineRequestLimit},ver
       const project=studyPlotAlignment(chart,result,chartTimeframe,selectedFrame,waitForClose,req.mode==='live')
       projectCurrent=project
       req.alignPlots=alignCurrent
-      if(run&&!resolving)run.notifyBars(secondary?'secondary':undefined)
+      if(run&&!resolving){rerun(secondary?'secondary':undefined);run.notifyBars(secondary?'secondary':undefined)}
       else start()
     }).catch(error=>{
       if(stopped||generation!==loadRevision)return
@@ -276,13 +285,13 @@ function execute(request:ExecutionRequest & {requestLimit?:PineRequestLimit},ver
       data.resetForecasts();data.resetRequestHistory()
       Object.assign(req.inputs??={},inputs);Object.assign(req.props??={},props)
       if(studyTimeframe){selectFrame();refreshFrame(true)}
-      else if(!resolving)run?.update(inputs,props)
+      else if(!resolving){freshLogs=true;run?.update(inputs,props)}
     },
-    setVisibleRange:range=>{req.visibleRange=range;run?.setVisibleRange(range)},
+    setVisibleRange:range=>{req.visibleRange=range;rerun();run?.setVisibleRange(range)},
     notifyBars:reason=>{
       if(reason==='complete')req.historyState='complete'
       if(studyTimeframe)refreshFrame(false,reason==='secondary')
-      else if(!resolving)run?.notifyBars(reason)
+      else if(!resolving){rerun(reason);run?.notifyBars(reason)}
     }
   }
   if(studyTimeframe){selectFrame();refreshFrame(true)}

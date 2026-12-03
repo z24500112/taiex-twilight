@@ -13,6 +13,9 @@ export type SeedBar = {openTime:number;closeTime:number;open:number;high:number;
 export type SeedLookup = (source:string,symbol:string)=>Promise<SeedBar[]>
 export type PineRequestLimit = 40|64
 export type PineLog = {level:'log'|'warn'|'error';text:string}
+/** A script's new Pine Logs: `replace` when they start a new calculation of
+ *  that script (instance), which TradingView's Pine Logs then show alone. */
+export type PineLogListener = (logs:PineLog[], replace:boolean, instance:string)=>void
 export type PineBarChangeReason = Parameters<ExecutionSession['notifyBars']>[0] | 'secondary'
 type EventData = {kind:string; [key:string]:any}
 const executionLimit = 30_000
@@ -90,10 +93,10 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
 
 export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLookup, lookupSymbol?:(symbol:string)=>Promise<SymbolInfo>,
   footprints?:FootprintSource, seeds?:SeedLookup, seriesLookup?:ExecutionRequest['fetchSeries'], calendar?:(year:number)=>Promise<SessionDate[]>,
-  getRequestLimit?:()=>PineRequestLimit, watchSeries?:WatchPineSeries, onLogs?:(logs:PineLog[])=>void): ScriptingEngine & {terminate():void} {
+  getRequestLimit?:()=>PineRequestLimit, watchSeries?:WatchPineSeries, onLogs?:PineLogListener): ScriptingEngine & {terminate():void} {
   const workers = new Set<ReturnType<typeof channel>>()
   let disposed = false
-  function spawn(handlers:ExecutionHandlers, fetchSeries?:ExecutionRequest['fetchSeries'], forecastAsOf?:()=>number) {
+  function spawn(handlers:ExecutionHandlers, fetchSeries?:ExecutionRequest['fetchSeries'], forecastAsOf?:()=>number, logInstance='') {
     if (disposed) throw Error('進階分析已關閉')
     const endpoint = channel(message=>{
       switch (message.kind) {
@@ -107,7 +110,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         case 'logs': {
           const logs = message.value as PineLog[]
           for(const {level,text} of logs)console[level](text)
-          onLogs?.(logs)
+          onLogs?.(logs,message.replace===true,logInstance)
           break
         }
         case 'error': handlers.onError?.(Error(message.message)); break
@@ -183,7 +186,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       let ownInputs=JSON.stringify(scriptInputs(execution.inputs)??{}), ownProps=JSON.stringify(execution.props??{})
       const dress=(model:Parameters<ExecutionHandlers['onModel']>[0])=>withLegendPricescale(withStyleSettings(model,styles,execution.market.timeframe),Number(execution.market.symbolInfo?.pricescale) || undefined)
       const styled:ExecutionHandlers={...handlers,onModel(model){lastModel=model;handlers.onModel(dress(model))}}
-      const worker = spawn(styled,tracked?.fetch??seriesLookup??fetchSeries,()=>initialCalculation)
+      const worker = spawn(styled,tracked?.fetch??seriesLookup??fetchSeries,()=>initialCalculation,instanceId)
       // The stock page opens a chart by its local code (e.g. 2330). Pine
       // identifies that same chart by the exchange ID returned by the feed.
       const {market}=execution
@@ -192,7 +195,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         ? {...market,symbol:info.tickerid} : market
       worker.send({kind:'execute',source,instanceId,request:{...execution,inputs:scriptInputs(execution.inputs),market:chartMarket,props:scriptProps(execution.props),requestLimit:getRequestLimit?.()}})
       return {
-        stop:()=>{tracked?.stop();close(worker)},
+        stop:()=>{tracked?.stop();close(worker);onLogs?.([],true,instanceId)},
         getContext:(select?:ContextSelect)=>worker.call<EngineContextSnapshot|null>({kind:'context',select}),
         update:(inputs,props)=>{
           styles=styleInputs(inputs)
