@@ -1,0 +1,218 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-str-color-20261203.pine",
+  "source_sha256": "42738ba0ff719d9d8bdc0bdf6058a63b0305133ab88d5a993e1af89b461d07a8",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-str-color-20261203-1D.json.gz",
+      "packed_sha256": "c1a0480ab9d6e20279d0e4d81113d99b82b2f2127f79c37fb3d467830816aca8",
+      "json_sha256": "9beb2a08da07e5b0071e657c97e15b3d2db27c576f85064ed99f5e2afe66de9b",
+      "captured": "2026-12-03T11:27:17.785Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 53,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "str.tostring",
+      "columns": [
+        "S:tostring close",
+        "S:tostring ratio",
+        "S:tostring pattern",
+        "S:tostring zeros",
+        "S:tostring mintick",
+        "S:tostring percent",
+        "S:tostring volume",
+        "S:tostring int",
+        "S:tostring bool",
+        "S:tostring large",
+        "S:tostring small"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "str.format",
+      "columns": [
+        "S:format number",
+        "S:format integer"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "str.format_time",
+      "columns": [
+        "S:format_time taipei",
+        "S:format_time default",
+        "S:format_time tokens"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "str.length",
+      "columns": [
+        "S:length"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "str.contains",
+      "columns": [
+        "S:contains"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "str.startswith",
+      "columns": [
+        "S:startswith"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "str.endswith",
+      "columns": [
+        "S:endswith"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "str.lower",
+      "columns": [
+        "S:lower"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "str.upper",
+      "columns": [
+        "S:upper"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "str.match",
+      "columns": [
+        "S:match"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "str.pos",
+      "columns": [
+        "S:pos"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "str.repeat",
+      "columns": [
+        "S:repeat"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "str.replace",
+      "columns": [
+        "S:replace"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "str.replace_all",
+      "columns": [
+        "S:replace_all"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "str.split",
+      "columns": [
+        "S:split size",
+        "S:split first"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "str.substring",
+      "columns": [
+        "S:substring range",
+        "S:substring tail"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "str.tonumber",
+      "columns": [
+        "S:tonumber",
+        "S:tonumber exponent",
+        "S:tonumber invalid"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "str.trim",
+      "columns": [
+        "S:trim"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "color.r",
+      "columns": [
+        "C:r new"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "color.g",
+      "columns": [
+        "C:g constant"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "color.b",
+      "columns": [
+        "C:b new"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "color.new",
+      "columns": [
+        "C:new t"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "color.rgb",
+      "columns": [
+        "C:rgb r",
+        "C:rgb g",
+        "C:rgb b",
+        "C:rgb t"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "color.from_gradient",
+      "columns": [
+        "C:from_gradient r",
+        "C:from_gradient g",
+        "C:from_gradient b",
+        "C:from_gradient t"
+      ]
+    }
+  ]
+}
