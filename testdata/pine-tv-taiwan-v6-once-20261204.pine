@@ -1,0 +1,22 @@
+//@version=6
+indicator("P v6 once", precision=16, calc_bars_count=10000)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+var float firstUp = na
+once close > open and bar_index > 10
+    firstUp := close
+var int firstBar = na
+once
+    firstBar := bar_index
+var int hits = 0
+once close > ta.sma(close, 50)
+    hits += 1
+    hits += 10
+plot(firstUp, "ONCE_condition")
+plot(firstBar, "ONCE_bare")
+plot(hits, "ONCE_block")
+// @check Keywords/once ONCE_condition ONCE_bare ONCE_block

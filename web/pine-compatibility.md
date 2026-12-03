@@ -46,7 +46,7 @@ log 探針（`pine-tv-taiwan-v6-logs-20261204`）在台積電日 K 最後一根�
 
 `runtime.error` 探針（`pine-tv-taiwan-v6-runtime-error-20261204`）在第 100 根停止，原生為 `RE10142`、`Error on bar 100: 停止 6.42507`、第 4 行，站內訊息相同。`alert()` 與 `alertcondition()` 只在即時 K 棒觸發，歷史資料沒有原生紀錄可比，維持待驗證。
 
-語言探針（`pine-tv-taiwan-v6-language-20261204`）在台積電日 K 逐棒輸出 21 個運算子（含 `7 / 2`、序列整數相除、負數取餘數、浮點取餘數、複合指定、`:=`、固定與動態索引的歷史參照）、13 個關鍵字（`and`、`or`、`not`、`if` 運算式、`for` 與倒數步進、`for...in` 與索引、`while`、兩種 `switch`、`var`、`varip`、`type`、`method`、`enum`）與 12 種型別宣告（`const`、`simple`、`series`、基本型別、`color`、`array`、`matrix`、`map`、`chart.point`）。2021 年起 46 列逐棒一致。`export`、`import` 屬函式庫（C4），繪圖物件型別見繪圖探針，`footprint`、`volume_row` 待足跡請求探針。
+語言探針（`pine-tv-taiwan-v6-language-20261204`）在台積電日 K 逐棒輸出 21 個運算子（含 `7 / 2`、序列整數相除、負數取餘數、浮點取餘數、複合指定、`:=`、固定與動態索引的歷史參照）、13 個關鍵字（`and`、`or`、`not`、`if` 運算式、`for` 與倒數步進、`for...in` 與索引、`while`、兩種 `switch`、`var`、`varip`、`type`、`method`、`enum`）與 12 種型別宣告（`const`、`simple`、`series`、基本型別、`color`、`array`、`matrix`、`map`、`chart.point`）。2021 年起 46 列逐棒一致。2026 年 8 月新增的 `once`（區塊只在條件第一次成立的已收盤 K 棒執行，條件可省略）另以 `pine-tv-taiwan-v6-once-20261204` 核對有條件、無條件與多行區塊，逐棒一致。`export`、`import` 屬函式庫（C4），繪圖物件型別見繪圖探針，`footprint`、`volume_row` 待足跡請求探針。
 
 input 探針在台積電日 K 與 60 分 K 用預設值執行全部 13 種 `input.*` 與泛型 `input()` 的多載，含 `options`、列舉標題、時段、時間戳、週期與商品請求。數值逐棒 plot，字串在最後一根寫入表格。14 列都一致。
 
