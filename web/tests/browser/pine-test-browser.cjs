@@ -274,6 +274,14 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
         // and its model still receive and calculate the complete input history.
         for (const s of m.value.series) if (plotTitles.includes(s.title)) plots[s.title] = plotRange
           ? s.points.filter(p=>p.time>=plotRange[0]&&p.time<=plotRange[1]) : s.points
+        // plotcandle and plotbar: "<title>.open" and so on read that price of each bar.
+        for (const title of plotTitles) {
+          const field=/^(.*)\.(open|high|low|close)$/.exec(title)
+          const candles=field&&m.value.series.find(s=>s.title===field[1]&&Array.isArray(s.bars))
+          if(!candles)continue
+          const points=candles.bars.flatMap(b=>b?[{time:b.time,value:Number.isFinite(b[field[2]])?b[field[2]]:null}]:[])
+          plots[title]=plotRange?points.filter(p=>p.time>=plotRange[0]&&p.time<=plotRange[1]):points
+        }
         if(mode==='live') {
           if(queuedUpdates){
             liveModels++

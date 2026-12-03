@@ -27,6 +27,14 @@
 
 106 列中 100 列在兩個週期都一致。
 
+plot 探針（`pine-tv-taiwan-v6-plots-20261204`）在台積電與聯發科日 K 執行 `plot`（前後偏移、`display.none`、`display.data_window`、斷線、柱狀、階梯、圓點）、`plotshape`、`plotchar`、`plotarrow`、`plotcandle` 與 `plotbar`。2021 年起兩檔六列逐棒一致。比對找出並修正了：
+
+- **偏移：** 原生資料把值存在算出它的 K 棒，繪圖時才移 `offset` 根；站內序列存在畫出它的 K 棒。重播依原稿的 `offset` 對位後比對，移出資料兩端的 K 棒不比。
+- **plotchar 的值：** `plotchar(cond, location = location.top)` 原生記 1／0，常用來在資料視窗看數值；站內原本只替 plotshape 與絕對位置的 plotchar 建數值序列，現在比照 plotshape，布林值記為 1／0。
+- **K 線與美國線：** 擷取把 `plotcandle`、`plotbar` 的四個價位存成「標題.open」等欄位，重播讀站內同名序列的開高低收。
+
+顏色（逐棒的 plot 顏色、`bgcolor`、`barcolor`）在原生資料是調色盤索引，擷取已另存調色盤，比對待補；`hline` 與 `fill` 沒有逐棒資料。
+
 input 探針在台積電日 K 與 60 分 K 用預設值執行全部 13 種 `input.*` 與泛型 `input()` 的多載，含 `options`、列舉標題、時段、時間戳、週期與商品請求。數值逐棒 plot，字串在最後一根寫入表格。14 列都一致。
 
 syminfo 探針在台積電、0050 與環球晶日 K 執行，比對的是站內個股頁實際算出的 syminfo：索引記錄一份站內 `/instruments/<代號>` 的回應快照（`pine-site-taiwan-v6-syminfo-20261203-instruments.json`），重播以 `web/src/pine-feed.ts` 從快照得出商品資訊，K 棒仍用原生擷取。TradingView 這個版面的台積電與 0050 代號為 `TWSE_DLY`，站內以同一代號查詢。字串欄位、價格級距與 `shares_outstanding_total`（含環球晶的 528114000.00000006）等 25 列一致。下列仍待驗證：

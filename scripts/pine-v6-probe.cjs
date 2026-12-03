@@ -25,6 +25,18 @@ const read = (name, digest) => {
 // The native metadata escapes plot titles as HTML text, as in "new&lt;type&gt;".
 const plotTitle = title => (title ?? '').replace(/&(lt|gt|quot|#39|amp);/g, (_, e) => ({lt: '<', gt: '>', quot: '"', '#39': "'", amp: '&'})[e])
 const inputs = ['P:open', 'P:high', 'P:low', 'P:close', 'P:volume', 'P:time_close']
+// A plot's literal offset in the probe: TradingView's data holds each value on
+// the bar that computed it and draws it `offset` bars away, while the site's
+// series holds it on the bar it is drawn on. Bars whose value is drawn past
+// either end of the data are not compared.
+function plotOffsets(source) {
+  const offsets = {}
+  for (const line of source.split('\n')) {
+    const match = /^\s*(?:plot|plotshape|plotchar|plotarrow)\(.*?"([^"]+)".*\boffset\s*=\s*(-?\d+)/.exec(line)
+    if (match) offsets[match[1]] = Number(match[2])
+  }
+  return offsets
+}
 
 // The exchange calendar the engine asks for, by year. Up to the last captured
 // bar it is the bars' own trading days (a day without a bar is closed);
@@ -132,7 +144,9 @@ async function main() {
       const market = {symbol: capture.chart.symbol, session: capture.chart.sessionId ?? 'regular',
         timeframe: capture.chart.resolution, symbolInfo: site ? await site.symbolInfo(capture.chart.symbol) : symbolInfo(capture.chart)}
       const events = site ? await site.events(source, market.symbolInfo.tickerid) : []
-      const compared = titles.filter(t => !inputs.includes(t))
+      // A colorer plot holds palette indexes of another plot's colors, not values.
+      const compared = titles.filter((t, i) => !inputs.includes(t) && !/colorer$/.test(capture.study.plots[i].type))
+      const offsets = plotOffsets(source)
       // A weekly or monthly chart takes its trading days from the daily capture.
       const days = /^\d*[WM]$/.test(market.timeframe) && daily ? daily.bars : bars
       const drawn = capture.drawings ? {drawings: true, tables: true, polylines: true, rendering: true} : {}
@@ -151,8 +165,12 @@ async function main() {
           const column = titles.indexOf(title) + 1
           const points = new Map((run.plots[title] ?? []).map(p => [p.time, p.value]))
           const stats = {compared: 0, differences: 0, valid: 0, before: {compared: 0, differences: 0}}
-          for (const row of capture.rows) {
-            const time = row[0] * 1000, native = row[column], site = points.get(time)
+          const offset = offsets[title] ?? 0
+          if (offset) stats.offset = offset
+          for (const [i, row] of capture.rows.entries()) {
+            const drawn = capture.rows[i + offset]
+            if (!drawn) continue
+            const time = row[0] * 1000, native = row[column], site = points.get(drawn[0] * 1000)
             const bucket = time >= from ? stats : stats.before
             bucket.compared++
             if (time >= from && native !== null) stats.valid++

@@ -132,13 +132,15 @@ export async function workerBundle() {
   if (typeof plot.options.format === "string") overlay.format = plot.options.format;
   const declared = parseDisplay(plot.options.display);`],
           ['const value = typeof d.value === "number" && Number.isFinite(d.value) ? d.value : null;',
-           'const value = plot.style === "shape" && typeof d.value === "boolean" ? Number(d.value) : globalThis.stockPinePlotNumber(d.value);'],
+           'const value = (plot.style === "shape" || plot.style === "char" || plot.options?.char !== undefined) && typeof d.value === "boolean" ? Number(d.value) : globalThis.stockPinePlotNumber(d.value);'],
           ['const options = p.options ?? {};\n    return {\n      key,',
            'const tailOffset=Array.isArray(p.data)?p.data.at(-1)?.options?.offset:undefined;\n    const options=tailOffset===undefined?p.options??{}:{...p.options,offset:tailOffset};\n    return {\n      key,'],
           ['      case "markers":\n        if (displayIncludesPane(plot.options.display)) labels.push(...markersToLabels(plot, instanceId, ids));\n        break;',
            `      case "markers": {
         if (displayIncludesPane(plot.options.display)) labels.push(...markersToLabels(plot, instanceId, ids));
-        if (plot.style === "shape" || markerYLoc(asString(plot.options.location)) === "price") {
+        // A shape or char reports its series in the Data Window wherever it
+        // is drawn (TradingView's plotchar(..., location.top) debugging idiom).
+        if (plot.style === "shape" || plot.style === "char" || plot.options.char !== undefined || markerYLoc(asString(plot.options.location)) === "price") {
           const readout=toSeries("line",plot,ids.next(instanceId,"marker-value",title),title);
           readout.display={...readout.display,pane:false,priceScale:false};
           readout.visible=false;

@@ -1,0 +1,36 @@
+//@version=6
+indicator("P v6 plots", overlay=true, precision=16, calc_bars_count=10000)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+up = close > open
+avg = ta.sma(close, 5)
+plot(avg, "PL_offset_forward", offset = 2)
+plot(avg, "PL_offset_back", offset = -3)
+plot(close, "PL_display_none", display = display.none)
+plot(close, "PL_display_data_window", display = display.data_window)
+plot(up ? close : na, "PL_linebr", style = plot.style_linebr)
+plot(close - open, "PL_histogram", style = plot.style_histogram, histbase = 0)
+plot(close, "PL_stepline", style = plot.style_stepline, color = up ? color.green : color.red)
+plot(bar_index % 3 == 0 ? high : na, "PL_circles", style = plot.style_circles, join = true)
+plotshape(up, "PS_bool", style = shape.triangleup, location = location.belowbar)
+plotshape(up ? high : na, "PS_absolute", style = shape.circle, location = location.absolute)
+plotshape(close < open, "PS_offset", style = shape.xcross, location = location.abovebar, offset = 1)
+plotchar(close > close[1], "PC_bool", char = "▲", location = location.top)
+plotchar(close < close[1] ? low : na, "PC_absolute", char = "v", location = location.absolute)
+plotarrow(close - open, "PA_diff")
+plotarrow(bar_index % 4 == 0 ? na : close - close[1], "PA_gaps")
+plotcandle(open, high, low, close, "PCD_candle", color = up ? color.teal : color.orange)
+plotbar(open, math.max(open, close), math.min(open, close), close, "PB_bar")
+hline(2000, "H_level")
+bgcolor(up ? color.new(color.green, 90) : na, title = "BG_up")
+barcolor(close > avg ? color.blue : na, title = "BC_above")
+// @check plot PL_offset_forward PL_offset_back PL_display_none PL_display_data_window PL_linebr PL_histogram PL_stepline PL_circles
+// @check plotshape PS_bool PS_absolute PS_offset
+// @check plotchar PC_bool PC_absolute
+// @check plotarrow PA_diff PA_gaps
+// @check plotcandle PCD_candle.open PCD_candle.high PCD_candle.low PCD_candle.close
+// @check plotbar PB_bar.open PB_bar.high PB_bar.low PB_bar.close

@@ -101,14 +101,19 @@ window.__pineCapture = {
       return {status: errors.length ? 'error' : 'pending', console: lines.slice(-12)}
     }
     const meta = study._study.metaInfo()
-    const plots = meta.plots.map(p => ({id: p.id, type: p.type, title: meta.styles?.[p.id]?.title ?? null}))
+    // plotcandle and plotbar keep their title on the ohlc group: each price is
+    // stored as "<title>.open" and so on. Colorers keep the plot they color.
+    const plotTitle = p => meta.styles?.[p.id]?.title ?? (p.type.startsWith('ohlc_') && p.type !== 'ohlc_colorer' && meta.ohlcPlots?.[p.target]?.title
+      ? meta.ohlcPlots[p.target].title + '.' + p.type.slice(5) : null)
+    const plots = meta.plots.map(p => ({id: p.id, type: p.type, title: plotTitle(p), ...(p.target && {target: p.target}), ...(p.palette && {palette: p.palette})}))
     const rows = []
     study._study.data().each((i, v) => { rows.push(Array.from(v, x => (x === undefined || Number.isNaN(x)) ? null : x)); return false })
     const series = this.series()
     const capture = {tool: 'pine-tv-capture', name, captured: new Date().toISOString(), page: location.origin + location.pathname,
       layout: document.title, chart: {symbol: this.chart().symbol(), resolution: this.chart().resolution(), ...series, bars: undefined},
       seriesBars: series.bars.length, study: {title, id: study._study.id?.(), inputs: study.getInputValues(), plots,
-        pine: meta.pine ?? null, shortDescription: meta.shortDescription ?? null},
+        pine: meta.pine ?? null, shortDescription: meta.shortDescription ?? null,
+        ...(meta.palettes && {palettes: meta.palettes, paletteColors: meta.defaults?.palettes ?? null})},
       source, console: this.consoleLines().slice(before), rows}
     if (Object.keys(meta.graphics ?? {}).some(kind => kind.startsWith('dwg'))) capture.drawings = this.drawings(study)
     const blob = new Blob([JSON.stringify(capture)], {type: 'application/json'})

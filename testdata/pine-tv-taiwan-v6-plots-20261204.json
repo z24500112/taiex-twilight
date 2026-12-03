@@ -1,0 +1,103 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-plots-20261204.pine",
+  "source_sha256": "9c1510e4c86b1d10ba74a34ee86704f511e0490308e37a1979a4c846ccd71c32",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-plots-20261204-2330-1D.json.gz",
+      "packed_sha256": "24a52134ffc339ac377eb5da0ef4bc64a180feb81771a48e11489a530fd36127",
+      "json_sha256": "4b68b86e690004b7b357e7c5c410f3139827904dff0ddef38fbdd360ea761c50",
+      "captured": "2026-12-03T23:13:47.392Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 33,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-plots-20261204-2454-1D.json.gz",
+      "packed_sha256": "384feb9b8c7f7b32e3517b342d3291fe3cee5566dfaa89fb09dd9aaa4f67fac5",
+      "json_sha256": "43034a1ebbb3421feb057a2f5dafc12e9dca83a7b936bb6c6d60662c765a18ba",
+      "captured": "2026-12-03T23:14:12.283Z",
+      "symbol": "TWSE_DLY:2454",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 6219,
+      "plots": 33,
+      "first": "2001-07-23",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "plot",
+      "columns": [
+        "PL_offset_forward",
+        "PL_offset_back",
+        "PL_display_none",
+        "PL_display_data_window",
+        "PL_linebr",
+        "PL_histogram",
+        "PL_stepline",
+        "PL_circles"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "plotshape",
+      "columns": [
+        "PS_bool",
+        "PS_absolute",
+        "PS_offset"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "plotchar",
+      "columns": [
+        "PC_bool",
+        "PC_absolute"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "plotarrow",
+      "columns": [
+        "PA_diff",
+        "PA_gaps"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "plotcandle",
+      "columns": [
+        "PCD_candle.open",
+        "PCD_candle.high",
+        "PCD_candle.low",
+        "PCD_candle.close"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "plotbar",
+      "columns": [
+        "PB_bar.open",
+        "PB_bar.high",
+        "PB_bar.low",
+        "PB_bar.close"
+      ]
+    }
+  ]
+}
