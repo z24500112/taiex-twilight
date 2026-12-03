@@ -20,6 +20,23 @@
       "first": "1994-09-05",
       "last": "2026-12-03",
       "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-time-functions-20261203-5.json.gz",
+      "packed_sha256": "edcb7ea840c0a82e5bf5b055ddb804a8c3e494ad7ff73f726abb4785effa9355",
+      "json_sha256": "ed80f7ed8a1d3a3403f6309fa7570f37998b920b7a8b27cd2fd2e6bc6d9adfe3",
+      "captured": "2026-12-03T13:13:14.397Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "5",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 10000,
+      "plots": 45,
+      "first": "2026-03-02",
+      "last": "2026-12-03",
+      "console": []
     }
   ],
   "rows": [

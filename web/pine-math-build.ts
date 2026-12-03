@@ -43,12 +43,24 @@ export function adaptPineMath(source: string) {
     ['w=h*d+w*(1-d),', 'w=w+d*(h-w),'],
     ['F=v*f+F*(1-f);', 'F=F+f*(v-F);'],
     ['A=w*g+A*(1-g),', 'A=A+g*(w-A),'],
+    // tsi seeds each EMA with the compensated mean of its first samples.
+    ['(_+=u,m===a&&(v=_/a))', '(_+=u,((l.stockSeed??={}).p1??={})[t.idx]=u,m===a&&(v=pineSeedMean(l.stockSeed.p1,a)))'],
+    ['(N+=h,E===a&&(w=N/a))', '(N+=h,((l.stockSeed??={}).a1??={})[t.idx]=h,E===a&&(w=pineSeedMean(l.stockSeed.a1,a)))'],
+    ['(k+=v,T===s&&(F=k/s))', '(k+=v,((l.stockSeed??={}).p2??={})[t.idx]=v,T===s&&(F=pineSeedMean(l.stockSeed.p2,s)))'],
+    ['(q+=w,L===s&&(A=q/s))', '(q+=w,((l.stockSeed??={}).a2??={})[t.idx]=w,L===s&&(A=pineSeedMean(l.stockSeed.a2,s)))'],
     ['const A=2/(k+1),te=T*A+q*(1-A);', 'const A=2/(k+1),te=q+A*(T-q);'],
     ['const q=2/(T+1),A=w*q+L*(1-q);', 'const q=2/(T+1),A=L+q*(w-L);'],
     // kcw is (upper - lower) / basis.
     ['const v=2*_*o/m;return t.precision(v)', 'const v=((m+_*o)-(m-_*o))/m;return v'],
     // wpr is 100 * (close - highest) / (highest - lowest).
     ['const d=(h-o)/f*-100;return t.precision(d)', 'const d=100*(o-h)/f;return d'],
+    // wpr is na when the window's highest equals its lowest. With a zero mean
+    // deviation cci is nz(cci[1]): the previous bar's value through a flat hour
+    // in the native 5-minute probe, and 0 after an na bar or from the start in
+    // the native v6 band report.
+    ['f=h-p;if(f===0)return t.precision(0);', 'f=h-p;if(f===0)return NaN;'],
+    ['if(!u||l.h.size<s)return NaN;const h=u.sum/s,p=l.h.view(s);let f=0;for(let m=0;m<s;m++)f+=Math.abs(p[s-1-m]-h);const d=f/s;if(d===0)return 0;const g=(c-h)/(.015*d);return t.precision(g)}}',
+      't.idx!==l.stockBar&&(l.stockPrevious=l.stockValue,l.stockBar=t.idx);if(!u||l.h.size<s)return l.stockValue=NaN;const h=u.sum/s,p=l.h.view(s);let f=0;for(let m=0;m<s;m++)f+=Math.abs(p[s-1-m]-h);const d=f/s;l.stockValue=d===0?(Number.isNaN(l.stockPrevious??NaN)?0:l.stockPrevious):(c-h)/(.015*d);return l.stockValue}}'],
     // rci is 100 * covariance / (stdev of the time ranks * stdev of the price
     // ranks), each divided by the length.
     ['return o===0?NaN:s/Math.sqrt(a*o)*100}', 'return o===0?NaN:s/e*100/(Math.sqrt(a/e)*Math.sqrt(o/e))}'],

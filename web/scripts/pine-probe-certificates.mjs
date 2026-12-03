@@ -34,8 +34,10 @@ export function probeCertificates(parityDirectory, hash) {
     const source = readFileSync(testdata(index.program), 'utf8').replaceAll('\r\n', '\n')
     if (sha256(source) !== index.source_sha256 || report.source_sha256 !== index.source_sha256) continue
     const captures = index.captures ?? []
+    // A daily, weekly or monthly capture covers the window from 2021. An
+    // intraday capture starts at the first bar the data source still serves.
     if (!captures.length || !captures.every(c => existsSync(testdata(c.file)) && sha256(readFileSync(testdata(c.file))) === c.packed_sha256 &&
-        c.first <= '2021-01-04')) continue
+        (c.first <= '2021-01-04' || !/^\d*[DWM]$/.test(c.resolution ?? '')))) continue
     if (report.captures?.length !== captures.length || report.captures.some(c => c.status !== 'model')) continue
     for (const row of report.rows ?? []) {
       const listed = index.rows.find(r => r.kind === row.kind && r.name === row.name)

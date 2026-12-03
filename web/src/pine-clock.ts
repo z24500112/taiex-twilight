@@ -75,6 +75,13 @@ export function createPineClock(readYear:(year:number)=>Promise<SessionDate[]>, 
         const period=(time:number)=>zonedPeriod(time,target,String(info.exchangeHours||''),String(args.timezone),'23456')
         const zoned=period(source.openTime)
         if(zoned!==undefined){
+          if(main.unit==='' || main.unit==='S'){
+            // On an intraday chart the period closes at the next period's
+            // first session, and a bar of a session that opened before the
+            // chart's first bar has no period (native 5-minute 2330 probe).
+            if(!zoned || zoned.session<ctx.marketData[0].openTime)return NaN
+            return field==='openTime'?zoned.start:zoned.next
+          }
           if(!zoned || field==='openTime')return zoned?.start??NaN
           // The close is projected on the period's first chart bar. It stays
           // na for the whole period when that bar opens after it, as on the

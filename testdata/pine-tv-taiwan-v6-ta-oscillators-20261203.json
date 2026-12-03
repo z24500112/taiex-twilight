@@ -20,6 +20,23 @@
       "first": "1994-09-05",
       "last": "2026-12-03",
       "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-ta-oscillators-20261203-5.json.gz",
+      "packed_sha256": "082a43895f8e416f018343d5e9ff1651576db61124249f31a7e2e054b89d0698",
+      "json_sha256": "85d455b3bf009d32704b3e630adcb62efaf76e615b21b315a3618eb4b6c49e3e",
+      "captured": "2026-12-03T13:15:05.358Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "5",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 10000,
+      "plots": 52,
+      "first": "2026-03-02",
+      "last": "2026-12-03",
+      "console": []
     }
   ],
   "rows": [

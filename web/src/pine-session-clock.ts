@@ -104,19 +104,21 @@ function selectBar(ranges:Bounds[],time:number,width:number,direction:Direction)
  * time("M", "", "UTC") of January 2021 on 2330 opens at 09:00 UTC on the 1st,
  * a Taiwan holiday. A bar belongs to the last session that opened at or
  * before it, and the period is the week (Monday to Sunday) or month of that
- * session's date. `key` identifies the period. Every 2330 daily bar since 1994
+ * session's date. `key` identifies the period, `session` the opening of the
+ * bar's session and `next` the first session of the next period. Every 2330
+ * daily bar since 1994
  * of the native time("M", "", "UTC") and time_close("W", "", "America/New_York")
  * agrees with this rule.
  */
-export function zonedPeriod(time:number,timeframe:Timeframe,session:string,timezone:string,defaultDays:string):(Bounds&{key:number})|null|undefined {
+export function zonedPeriod(time:number,timeframe:Timeframe,session:string,timezone:string,defaultDays:string):(Bounds&{key:number;session:number;next:number})|null|undefined {
   const {unit,multiplier}=timeframe
   if((unit!=='W' && unit!=='M') || multiplier!==1)return
   const hours=schedule(session,timezone,defaultDays)
   if(!hours)return
   if(!Number.isFinite(time))return null
-  let date=Math.floor(hours.zone.local(time)/day)*day
+  let date=Math.floor(hours.zone.local(time)/day)*day, opening:number|undefined
   for(let i=0;i<14;i++,date-=day){
-    const opening=windows(hours,date)[0]?.start
+    opening=windows(hours,date)[0]?.start
     if(opening!==undefined && opening<=time)break
   }
   const calendar=new Date(date)
@@ -128,7 +130,10 @@ export function zonedPeriod(time:number,timeframe:Timeframe,session:string,timez
     const segments=windows(hours,d)
     if(segments.length)end=Math.max(...segments.map(segment=>segment.end))
   }
-  return start===undefined || end===undefined ? null : {key:first,start,end}
+  let following:number|undefined
+  for(let d=next;d<next+14*day && following===undefined;d+=day)following=windows(hours,d)[0]?.start
+  return start===undefined || end===undefined || opening===undefined || following===undefined ? null :
+    {key:first,start,end,session:opening,next:following}
 }
 
 /** Custom session bars use their own local schedule, even across exchange holidays. */

@@ -89,3 +89,14 @@ export function pineRoundDecimals(value:number,decimals:number){
   return value<0?-rounded:rounded
 }
 
+/**
+ * The mean of the seed samples of a running average, kept by bar index so a
+ * recalculated bar replaces its own sample: TradingView seeds an EMA with
+ * its SMA, whose sum is compensated (native 5-minute ta.tsi probe).
+ */
+export function pineSeedMean(samples:Record<number,number>,length:number){
+  const sum={value:0,error:0}
+  for(const value of Object.values(samples))addCompensated(sum,value)
+  return (sum.value+sum.error)/length
+}
+
