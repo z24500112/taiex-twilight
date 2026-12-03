@@ -37,6 +37,57 @@
       "first": "2001-07-23",
       "last": "2026-12-03",
       "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-financial4-20261203-2317-1D.json.gz",
+      "packed_sha256": "58cb8b75fb403e93ee89e75d6c87e828f0b81cf039a071b4ec760872b65e846a",
+      "json_sha256": "62ca5b7f1847ccdeb70d6b105890fd9c3267aa248cfefe96a0cc60373c3023a8",
+      "captured": "2026-12-03T18:42:39.589Z",
+      "symbol": "TWSE_DLY:2317",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 8016,
+      "plots": 43,
+      "first": "1994-02-14",
+      "last": "2026-12-03",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-financial4-20261203-6488-1D.json.gz",
+      "packed_sha256": "7b2f556d09cacf5ee01ea3749189894f5b25db7e20e8f44f3d27e67f5b4d5b20",
+      "json_sha256": "e57b367cc7a766557068f63fe414371a021f0666265f20a49c4b52ee4fb387bc",
+      "captured": "2026-12-03T18:43:15.806Z",
+      "symbol": "TPEX:6488",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 2935,
+      "plots": 43,
+      "first": "2014-10-28",
+      "last": "2026-12-03",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-financial4-20261203-2412-1D.json.gz",
+      "packed_sha256": "bf658ca2e3d37684ad84c18a4902adb862a507541c4e35622d254191f08ea10f",
+      "json_sha256": "dfebba90ffbd0e9282d353a5a67a0ff93afa1951a41abd8be197f98a50f279ea",
+      "captured": "2026-12-03T18:43:54.101Z",
+      "symbol": "TWSE_DLY:2412",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 5168,
+      "plots": 43,
+      "first": "2005-06-30",
+      "last": "2026-12-03",
+      "console": []
     }
   ],
   "rows": [
@@ -302,6 +353,6 @@
   ],
   "site": {
     "file": "pine-site-taiwan-v6-financial-20261203-api.json",
-    "sha256": "77689e7e540700ab7a4c89511dbfab28d1b46182cc578bb3fdefe90ec44ff38d"
+    "sha256": "574fabba6fc2c2db9d424e1d53f9d7c733fc7394da114e6a5c31bd5a6ff754c5"
   }
 }

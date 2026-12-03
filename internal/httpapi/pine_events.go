@@ -330,6 +330,8 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 		key.Symbol = "GENERIC:" + code
 	}
 	tsmc := exchange == "TWSE" && code == "2330" && !genericOnly
+	// Hon Hai and GlobalWafers also have curated filings, from 2022.
+	curatedIssuer := !tsmc && (len(pineMOPSFinancialSources[key.Symbol]) > 0 || pineBalanceSheetFilings[key.Symbol] != "")
 	// TSMC's balance sheet lines that its curated filings do not cover for a
 	// quarter read the provider statements for that quarter.
 	var historyFilings, historyLine string
@@ -445,11 +447,11 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 			dataSQL = pineFinancialRows + pineDisclosedHalfYearFinancialAnchor
 			break
 		}
-		if sources := pineIssuerEPSSources[exchange+":"+code]; len(sources) != 0 {
+		if sources := pineIssuerEPSSources[key.Symbol]; len(sources) != 0 {
 			if component, fieldUnit := pineIssuerEPSField(key.Field, key.Period); component != "" {
 				const statements = "TaiwanStockFinancialStatements"
-				mops := pineMOPSFinancialSources[exchange+":"+code]
-				shares := pineIssuerShareBasisSources[exchange+":"+code]
+				mops := pineMOPSFinancialSources[key.Symbol]
+				shares := pineIssuerShareBasisSources[key.Symbol]
 				args = append(args, statements, component, key.Period, string(mops), "", string(sources), string(shares))
 				dataSQL, dataset, unit = pineIssuerFinancialEPS, statements+"、TaiwanStockBalanceSheet 與每股盈餘及股本附註", fieldUnit
 				break
@@ -531,7 +533,7 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		filings := pineTSMCFilingsJSON
-		mops := pineMOPSFinancialSources[exchange+":"+code]
+		mops := pineMOPSFinancialSources[key.Symbol]
 		if len(mops) > 0 && metric.dataset != "TaiwanStockCashFlowsStatement" {
 			filings = string(mops)
 		}
@@ -561,7 +563,7 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 		// Revenue and net income also read the provider statements for the
 		// quarters before TSMC's curated income filings: on MediaTek's daily
 		// chart the provider's revenue and net income match on every bar.
-		if tsmc && key.Period != "FH" && (metric.dataset == "TaiwanStockBalanceSheet" ||
+		if (tsmc || curatedIssuer) && key.Period != "FH" && (metric.dataset == "TaiwanStockBalanceSheet" ||
 			key.Field == "TOTAL_REVENUE" || key.Field == "NET_INCOME") {
 			historyFilings, historyLine = filings, metric.key
 		}
@@ -887,7 +889,7 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 	}
 	// TSMC's quarters without a curated value of a field computed from other
 	// fields come from those fields, as for an issuer without curated statements.
-	if ratio, ok := pineGenericFieldDefinitions[key.Field]; ok && tsmc && key.Period != "FH" && pineTSMCDerivedHistory[key.Field] {
+	if ratio, ok := pineGenericFieldDefinitions[key.Field]; ok && (tsmc || curatedIssuer) && key.Period != "FH" && pineCuratedDerivedHistory[key.Field] {
 		derived, err := s.pineDerivedItems(r, key, exchange, code, end, ratio)
 		if err != nil {
 			s.dbError(w, err)
@@ -897,8 +899,14 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 		for _, point := range items {
 			covered[pineStatementPeriod(point)] = true
 		}
+		// Another curated issuer's filings are complete from its first one, so
+		// a quarter without a curated value from then on has none.
+		first := ""
+		if curatedIssuer {
+			first = pineFirstFiledPeriod(key.Symbol)
+		}
 		for _, point := range derived {
-			if !covered[pineStatementPeriod(point)] {
+			if period := pineStatementPeriod(point); !covered[period] && (first == "" || period < first) {
 				items = append(items, point)
 			}
 		}
@@ -984,6 +992,25 @@ func (r *pineRecorder) Header() http.Header         { return r.header }
 func (r *pineRecorder) Write(b []byte) (int, error) { return r.body.Write(b) }
 func (r *pineRecorder) WriteHeader(status int)      { r.status = status }
 
+// pineFirstFiledPeriod is the first period of an issuer's curated filings.
+func pineFirstFiledPeriod(symbol string) string {
+	first := ""
+	for _, filings := range []string{string(pineMOPSFinancialSources[symbol]), pineBalanceSheetFilings[symbol]} {
+		var reports []struct {
+			Period string `json:"period"`
+		}
+		if json.Unmarshal([]byte(filings), &reports) != nil {
+			continue
+		}
+		for _, report := range reports {
+			if report.Period != "" && (first == "" || report.Period < first) {
+				first = report.Period
+			}
+		}
+	}
+	return first
+}
+
 // pineStatementPeriod is the fiscal quarter of a financial point: a point on
 // the last trading days of a quarter belongs to that quarter, a later one (on
 // a publication date) to the quarter before.
@@ -1005,20 +1032,23 @@ func pineStatementPeriod(point pineEventPoint) string {
 // sheets match them. A quarter the filings do report keeps the curated value,
 // or none when the provider's line disagrees with the filing.
 func (s *Server) pineWithGenericHistory(r *http.Request, curated []pineEventPoint, filings, line string) []pineEventPoint {
-	var reports []struct {
-		Period  string             `json:"period"`
-		Balance map[string]float64 `json:"balance_thousands_twd"`
-		Income  map[string]float64 `json:"income_thousands_twd"`
-	}
+	// A report covers the line when any of its statements (balance sheet,
+	// quarterly or year-to-date income) reports it.
+	var reports []map[string]json.RawMessage
 	if json.Unmarshal([]byte(filings), &reports) != nil {
 		return curated
 	}
 	covered := map[string]bool{}
 	for _, report := range reports {
-		_, balance := report.Balance[line]
-		_, income := report.Income[line]
-		if balance || income {
-			covered[report.Period] = true
+		var period string
+		if json.Unmarshal(report["period"], &period) != nil {
+			continue
+		}
+		for _, statement := range report {
+			var lines map[string]json.RawMessage
+			if json.Unmarshal(statement, &lines) == nil && lines[line] != nil {
+				covered[period] = true
+			}
 		}
 	}
 	recorder := &pineRecorder{header: http.Header{}, status: 200}

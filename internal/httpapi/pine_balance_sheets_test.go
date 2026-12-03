@@ -64,12 +64,13 @@ func withMillionsPrecision(q pineBalanceQuery) pineBalanceQuery {
 	return q
 }
 
-// withGenericHistory reports whether a TSMC response adds only the quarters
+// withGenericHistory reports whether a curated issuer's response adds only the quarters
 // that its curated filings do not cover (pineWithGenericHistory, and the ratios
 // computed from those fields) to an archived response: every archived point
 // appears unchanged and in order.
 func withGenericHistory(result, prior pineBalanceQuery) bool {
-	if !strings.HasSuffix(result.Ticker, ":2330") || result.Status != 200 || prior.Status != 200 {
+	curated := strings.HasSuffix(result.Ticker, ":2330") || strings.HasSuffix(result.Ticker, ":2317") || strings.HasSuffix(result.Ticker, ":6488")
+	if !curated || result.Status != 200 || prior.Status != 200 {
 		return false
 	}
 	current, ok1 := result.Body["items"].([]any)

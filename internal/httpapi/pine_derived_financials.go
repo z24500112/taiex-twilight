@@ -139,10 +139,11 @@ var (
 	pineEquityPeriods = pineLine(pineBalance, "Equity")
 )
 
-// pineTSMCDerivedHistory are the fields computed from other fields that also
-// fill TSMC's quarters without a curated value. Its native share count is in
-// thousands, so the share count and book value per share do not.
-var pineTSMCDerivedHistory = map[string]bool{"CURRENT_RATIO": true, "QUICK_RATIO": true, "GROSS_MARGIN": true,
+// pineCuratedDerivedHistory are the fields computed from other fields that
+// also fill a curated issuer's quarters without a curated value. TSMC's native
+// share count is in thousands, so the share count and book value per share do
+// not.
+var pineCuratedDerivedHistory = map[string]bool{"CURRENT_RATIO": true, "QUICK_RATIO": true, "GROSS_MARGIN": true,
 	"OPERATING_MARGIN": true, "NET_MARGIN": true, "DILUTED_NET_INCOME": true, "COMMON_EQUITY_TOTAL": true, "EQUITY_TO_ASSET": true}
 
 var pineDerivedFinancials = map[string]pineDerivedFinancial{
