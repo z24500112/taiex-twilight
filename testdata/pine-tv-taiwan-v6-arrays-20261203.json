@@ -1,0 +1,334 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-arrays-20261203.pine",
+  "source_sha256": "959a780d468cff3214b7274718ce80eba97624667f812c05d8b72af1614c4db8",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-arrays-20261203-1D.json.gz",
+      "packed_sha256": "1faf895039e7bca61bc2a099926b0d14428255148799a9dec3ef607e1e54a12f",
+      "json_sha256": "822d075649c6194814a40ba93f5ef22cd6dd51c6eb4f6c6ccb6d7f66d66e87bb",
+      "captured": "2026-12-03T11:40:12.465Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 55,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "array.size",
+      "columns": [
+        "A:size"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.sum",
+      "columns": [
+        "A:sum"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.avg",
+      "columns": [
+        "A:avg"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.min",
+      "columns": [
+        "A:min",
+        "A:min nth"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.max",
+      "columns": [
+        "A:max",
+        "A:max nth"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.median",
+      "columns": [
+        "A:median"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.mode",
+      "columns": [
+        "A:mode"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.stdev",
+      "columns": [
+        "A:stdev",
+        "A:stdev sample"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.variance",
+      "columns": [
+        "A:variance",
+        "A:variance sample"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.range",
+      "columns": [
+        "A:range"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.percentile_linear_interpolation",
+      "columns": [
+        "A:percentile_linear_interpolation"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.percentile_nearest_rank",
+      "columns": [
+        "A:percentile_nearest_rank"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.percentrank",
+      "columns": [
+        "A:percentrank"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.covariance",
+      "columns": [
+        "A:covariance",
+        "A:covariance sample"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.standardize",
+      "columns": [
+        "A:standardize first",
+        "A:standardize last"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.abs",
+      "columns": [
+        "A:abs"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.first",
+      "columns": [
+        "A:first"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.last",
+      "columns": [
+        "A:last"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.get",
+      "columns": [
+        "A:get"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.from",
+      "columns": [
+        "A:from"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.sort",
+      "columns": [
+        "A:sort ascending"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.binary_search",
+      "columns": [
+        "A:binary_search"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.binary_search_leftmost",
+      "columns": [
+        "A:binary_search_leftmost"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.binary_search_rightmost",
+      "columns": [
+        "A:binary_search_rightmost"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.sort_indices",
+      "columns": [
+        "A:sort_indices"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.indexof",
+      "columns": [
+        "A:indexof"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.lastindexof",
+      "columns": [
+        "A:lastindexof"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.includes",
+      "columns": [
+        "A:includes"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.reverse",
+      "columns": [
+        "A:reverse"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.slice",
+      "columns": [
+        "A:slice"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.concat",
+      "columns": [
+        "A:concat"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.fill",
+      "columns": [
+        "A:fill"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.insert",
+      "columns": [
+        "A:insert"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.remove",
+      "columns": [
+        "A:remove"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.clear",
+      "columns": [
+        "A:clear"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.join",
+      "columns": [
+        "A:join"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.every",
+      "columns": [
+        "A:every"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.some",
+      "columns": [
+        "A:some"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_bool",
+      "columns": [
+        "A:new_bool"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_int",
+      "columns": [
+        "A:new_int"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_string",
+      "columns": [
+        "A:new_string"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_color",
+      "columns": [
+        "A:new_color"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_box",
+      "columns": [
+        "A:new_box"
+      ]
+    }
+  ]
+}

@@ -191,7 +191,7 @@ export function adaptPineCollections(source:string) {
     'first(...args){stockCheckArrayView(this.array);return this._first(this,stockTakeBuiltinFrame(args))}':
     method==='set'?'set(...args){stockCheckArrayView(this.array);const frame=stockTakeBuiltinFrame(args);return this._set(this,...C(args,V.set,1),frame)}':
     `${method}(...e){stockCheckArrayView(this.array);return this._${method}(this,...C(e,V.${method},1))}`)
-  return 'import {pineMatrixEigen,pineMatrixPseudoInverse} from "stock-pine-matrix";\n'+source+`
+  return 'import {pineMatrixEigen,pineMatrixInverse,pineMatrixPseudoInverse} from "stock-pine-matrix";\n'+source+`
     const stockArrayViews=new WeakMap();
     function stockMapArrayType(declared,first){
       return [W.int,W.float,W.bool,W.string,W.color].includes(declared)&&declared!==undefined?declared:ai(first)

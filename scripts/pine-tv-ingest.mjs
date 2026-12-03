@@ -42,8 +42,11 @@ const reference = JSON.parse(readFileSync(resolve(root, 'web/pine-reference.json
 const known = kind => new Set(reference[kind] ?? [])
 const namespaces = Object.fromEntries((option('--rows') ?? '').split(',').filter(Boolean).map(pair => pair.split('=')))
 const rows = new Map()
-for (const {title} of capture.study.plots) {
-  const match = /^([A-Za-z]+):(\S+)/.exec(title ?? '')
+// The native metadata escapes plot titles as HTML text, as in "new&lt;type&gt;".
+const plotTitle = title => (title ?? '').replace(/&(lt|gt|quot|#39|amp);/g, (_, e) => ({lt: '<', gt: '>', quot: '"', '#39': "'", amp: '&'})[e])
+for (const {title: escaped} of capture.study.plots) {
+  const title = plotTitle(escaped)
+  const match = /^([A-Za-z]+):(\S+)/.exec(title)
   if (!match || match[1] === 'P') continue
   const mapped = namespaces[match[1]]
   if (mapped === undefined) throw Error(`no namespace for plot prefix ${match[1]} (${title})`)

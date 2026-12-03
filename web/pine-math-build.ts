@@ -53,6 +53,20 @@ export function adaptPineMath(source: string) {
     // ranks), each divided by the length.
     ['return o===0?NaN:s/Math.sqrt(a*o)*100}', 'return o===0?NaN:s/e*100/(Math.sqrt(a/e)*Math.sqrt(o/e))}'],
     ['return o.result=v===0?NaN:t.precision(m/Math.sqrt(_*v)*100)', 'return o.result=v===0?NaN:m/n*100/(Math.sqrt(_/n)*Math.sqrt(v/n))'],
+    // Array statistics as in the native arrays probe: avg is the plain sum
+    // divided by the count; variance and stdev use the plain sums s and q,
+    // q/n - m*m, or q/(n-1) - s/(n-1)*m for the sample; percentrank is
+    // 100*(count-1)/(size-1). standardize follows avg and stdev.
+    ['for(const n of e.array){const s=Number(n);isNaN(s)||(r++,i+=(s-i)/r)}return r===0?NaN:t.precision(i)}}',
+      'for(const n of e.array){const s=Number(n);isNaN(s)||(r++,i+=s)}return r===0?NaN:i/r}}'],
+    ['const a=r-1;return a<=0?NaN:(s-1)/a*100}}', 'const a=r-1;return a<=0?NaN:100*(s-1)/a}}'],
+    ['!i&&o>1&&(c=c*o/(o-1)),', '!i&&o>1&&(c=a/(o-1)-s/(o-1)*l),'],
+    ['const s=r/n;let a=0;for(const l of e.array){const c=Number(l);!isNaN(c)&&c!==null&&c!==void 0&&(a+=(c-s)*(c-s))}const o=i?n:n-1;return o<=0?NaN:t.precision(a/o)}}',
+      'const s=r/n;let a=0;for(const l of e.array){const c=Number(l);!isNaN(c)&&c!==null&&c!==void 0&&(a+=c*c)}const o=i?n:n-1;return o<=0?NaN:i?a/n-s*s:a/(n-1)-r/(n-1)*s}}'],
+    // matrix.inv uses TradingView's LU solve (pineMatrixInverse in
+    // src/pine-matrix.ts, imported by the collections adapter).
+    ['function $n(t){const e=t.length;if(e===0)return[];const i=new Array(e);for(let n=0;n<e;n++){i[n]=new Array(2*e);for(let s=0;s<e;s++)i[n][s]=t[n][s];for(let s=0;s<e;s++)i[n][e+s]=n===s?1:0}for(let n=0;n<e;n++){let s=Math.abs(i[n][n]),a=n;for(let l=n+1;l<e;l++){const c=Math.abs(i[l][n]);c>s&&(s=c,a=l)}if(s<1e-14)return t.map(l=>l.map(()=>NaN));if(a!==n){const l=i[n];i[n]=i[a],i[a]=l}const o=i[n][n];for(let l=n;l<2*e;l++)i[n][l]/=o;for(let l=0;l<e;l++){if(l===n)continue;const c=i[l][n];if(c!==0)for(let u=n;u<2*e;u++)i[l][u]-=c*i[n][u]}}const r=new Array(e);for(let n=0;n<e;n++){r[n]=new Array(e);for(let s=0;s<e;s++)r[n][s]=i[n][e+s]}return r}',
+      'function $n(t){return pineMatrixInverse(t)??t.map(l=>l.map(()=>NaN))}'],
     // A precision rounds the scaled value half up and scales it back.
     ['if(!n)return gl(r);const s=10**n,a=Math.abs(r)*s*s;return!Number.isFinite(a)||a>=Number.MAX_SAFE_INTEGER?gl(r*s)/s:Math.sign(r)*Math.round(Math.round(a)/s)/s}',
       'if(!n)return gl(r);const s=10**n;return Math.round(r*s)/s}'],

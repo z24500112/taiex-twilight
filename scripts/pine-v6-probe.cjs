@@ -21,6 +21,8 @@ const read = (name, digest) => {
   assert.equal(sha(bytes), digest, name)
   return bytes
 }
+// The native metadata escapes plot titles as HTML text, as in "new&lt;type&gt;".
+const plotTitle = title => (title ?? '').replace(/&(lt|gt|quot|#39|amp);/g, (_, e) => ({lt: '<', gt: '>', quot: '"', '#39': "'", amp: '&'})[e])
 const inputs = ['P:open', 'P:high', 'P:low', 'P:close', 'P:volume', 'P:time_close']
 
 // The exchange calendar the engine asks for, by year. Up to the last captured
@@ -78,7 +80,7 @@ async function main() {
     for (const ref of index.captures) {
       const capture = JSON.parse(gunzipSync(read(ref.file, ref.packed_sha256)))
       assert.equal(capture.source, source)
-      const titles = capture.study.plots.map(p => p.title)
+      const titles = capture.study.plots.map(p => plotTitle(p.title))
       const at = Object.fromEntries(inputs.map(t => [t, titles.indexOf(t) + 1]))
       assert.ok(Object.values(at).every(i => i > 0), 'the probe must plot its bar inputs')
       const bars = capture.rows.map(row => ({time: row[0] * 1000, open: row[at['P:open']], high: row[at['P:high']],

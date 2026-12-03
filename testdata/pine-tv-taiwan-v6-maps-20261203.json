@@ -1,0 +1,188 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-maps-20261203.pine",
+  "source_sha256": "a3fe12ef7ef06a2e9135709ea03cccc6ed3403867c70aeae7a9426519cd6766d",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-maps-20261203-1D.json.gz",
+      "packed_sha256": "1ef270e764ecb88765ce90f71b3a11288ffe7e8ccea265a290f5363c28bf00b3",
+      "json_sha256": "e66fe44ee6a3f0357de70bfa6375f109cc276fc07a4a57ad564ba760b4612b7f",
+      "captured": "2026-12-03T11:43:12.431Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 29,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "map.put",
+      "columns": [
+        "M:put"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "map.size",
+      "columns": [
+        "M:size"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "map.get",
+      "columns": [
+        "M:get"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "map.contains",
+      "columns": [
+        "M:contains"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "map.remove",
+      "columns": [
+        "M:remove"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "map.copy",
+      "columns": [
+        "M:copy"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "map.keys",
+      "columns": [
+        "M:keys"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "map.values",
+      "columns": [
+        "M:values"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "map.put_all",
+      "columns": [
+        "M:put_all"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "map.clear",
+      "columns": [
+        "M:clear"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "map.new<type,type>",
+      "columns": [
+        "M:new<type,type>"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.push",
+      "columns": [
+        "A:push"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.copy",
+      "columns": [
+        "A:copy"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.pop",
+      "columns": [
+        "A:pop"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.set",
+      "columns": [
+        "A:set"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.shift",
+      "columns": [
+        "A:shift"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.unshift",
+      "columns": [
+        "A:unshift"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_float",
+      "columns": [
+        "A:new_float"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new<type>",
+      "columns": [
+        "A:new<type>"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_label",
+      "columns": [
+        "A:new_label"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_line",
+      "columns": [
+        "A:new_line"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_linefill",
+      "columns": [
+        "A:new_linefill"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_table",
+      "columns": [
+        "A:new_table"
+      ]
+    }
+  ]
+}

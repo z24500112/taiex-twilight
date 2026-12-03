@@ -1,0 +1,358 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-matrices-20261203.pine",
+  "source_sha256": "8c939a8a0a8f9b3c79293abbae41769df7e0e5a145e758a58092568393226ba3",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-matrices-20261203-1D.json.gz",
+      "packed_sha256": "659cfa353dc74111107f536c359ee7ec26571c526e96247c210c27bc2c4d41ad",
+      "json_sha256": "76268756b687b47190782d067ea555446447aee1891ba9d00151e8fc8d422fa4",
+      "captured": "2026-12-03T11:47:36.183Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 55,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "matrix.get",
+      "columns": [
+        "X:get"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.rows",
+      "columns": [
+        "X:rows"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.columns",
+      "columns": [
+        "X:columns"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.elements_count",
+      "columns": [
+        "X:elements_count"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.sum",
+      "columns": [
+        "X:sum",
+        "X:sum matrices"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.avg",
+      "columns": [
+        "X:avg"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.min",
+      "columns": [
+        "X:min"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.max",
+      "columns": [
+        "X:max"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.median",
+      "columns": [
+        "X:median"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.mode",
+      "columns": [
+        "X:mode"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.det",
+      "columns": [
+        "X:det"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.inv",
+      "columns": [
+        "X:inv first",
+        "X:inv middle"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.pinv",
+      "columns": [
+        "X:pinv"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.rank",
+      "columns": [
+        "X:rank"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.trace",
+      "columns": [
+        "X:trace"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.transpose",
+      "columns": [
+        "X:transpose"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.mult",
+      "columns": [
+        "X:mult"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.pow",
+      "columns": [
+        "X:pow"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.kron",
+      "columns": [
+        "X:kron"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.diff",
+      "columns": [
+        "X:diff"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.add_row",
+      "columns": [
+        "X:add_row"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.add_col",
+      "columns": [
+        "X:add_col"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.remove_row",
+      "columns": [
+        "X:remove_row"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.remove_col",
+      "columns": [
+        "X:remove_col"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.row",
+      "columns": [
+        "X:row"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.col",
+      "columns": [
+        "X:col"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.reshape",
+      "columns": [
+        "X:reshape"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.reverse",
+      "columns": [
+        "X:reverse"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.sort",
+      "columns": [
+        "X:sort"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.swap_columns",
+      "columns": [
+        "X:swap_columns"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.swap_rows",
+      "columns": [
+        "X:swap_rows"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.concat",
+      "columns": [
+        "X:concat"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.copy",
+      "columns": [
+        "X:copy"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.fill",
+      "columns": [
+        "X:fill"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.eigenvalues",
+      "columns": [
+        "X:eigenvalues"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.eigenvectors",
+      "columns": [
+        "X:eigenvectors"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.is_identity",
+      "columns": [
+        "X:is_identity"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.is_diagonal",
+      "columns": [
+        "X:is_diagonal"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.is_antidiagonal",
+      "columns": [
+        "X:is_antidiagonal"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.is_antisymmetric",
+      "columns": [
+        "X:is_antisymmetric"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.is_binary",
+      "columns": [
+        "X:is_binary"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.is_square",
+      "columns": [
+        "X:is_square"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.is_stochastic",
+      "columns": [
+        "X:is_stochastic"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.is_symmetric",
+      "columns": [
+        "X:is_symmetric"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.is_triangular",
+      "columns": [
+        "X:is_triangular"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.is_zero",
+      "columns": [
+        "X:is_zero"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.new<type>",
+      "columns": [
+        "X:new<type>"
+      ]
+    }
+  ]
+}
