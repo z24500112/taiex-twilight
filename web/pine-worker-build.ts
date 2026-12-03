@@ -65,6 +65,20 @@ export async function workerBundle() {
           ['getFootprintData: (symbol, timeframe, limit, sDate, eDate) => source(plainSymbol(symbol ?? chartSymbol()), timeframe ?? chartTimeframe(), { from: sDate, to: eDate, limit })',
            'getFootprintData: (symbol, timeframe, limit, sDate, eDate, ticksPerRow) => source(plainSymbol(symbol ?? chartSymbol()), timeframe ?? chartTimeframe(), { from: sDate, to: eDate, limit, ticksPerRow })'],
           ['function toStrategyTrades(raw) {','function toStrategyTrades(raw, context) {'],
+          // The settings dialog's property names in Traditional Chinese, as
+          // TradingView's Chinese interface names them; others keep the
+          // humanized declaration argument.
+          ['function labelOf(name) {\n  const words = name.replace(/_/g, " ");',`function labelOf(name) {
+  const named = ${JSON.stringify({overlay:'疊加於主圖',format:'格式',precision:'精確度',scale:'價格座標',max_bars_back:'最大回溯 K 棒數',
+    max_lines_count:'線條上限',max_labels_count:'標籤上限',max_boxes_count:'方框上限',max_polylines_count:'多段線上限',
+    explicit_plot_zorder:'依程式順序繪圖',dynamic_requests:'動態資料請求',behind_chart:'繪於主圖之後',title:'標題',shorttitle:'短標題',
+    pyramiding:'金字塔加碼次數',calc_on_order_fills:'成交後重新計算',calc_on_every_tick:'每次價格變動重新計算',
+    backtest_fill_limits_assumption:'限價單驗證跳動點',default_qty_type:'訂單大小類型',default_qty_value:'訂單大小',initial_capital:'初始資金',
+    currency:'基準貨幣',slippage:'滑價',commission_type:'手續費類型',commission_value:'手續費',process_orders_on_close:'於 K 棒收盤時成交',
+    close_entries_rule:'平倉規則',margin_long:'多單保證金',margin_short:'空單保證金',risk_free_rate:'無風險利率',use_bar_magnifier:'使用 K 棒放大鏡',
+    fill_orders_on_standard_ohlc:'以標準 OHLC 成交',max_drawdown:'最大回撤'})}[name];
+  if (named) return named;
+  const words = name.replace(/_/g, " ");`],
           ['toStrategyTrades(root.strategy) : void 0','toStrategyTrades(root.strategy, root) : void 0'],
           ['...Array.isArray(s.opentrades) ? s.opentrades : []]', '...stockOpenTradeRows(context)]'],
           ['...optNum("pnl", t.profit),',`...optNum("pnl", t.status === "closed" ? t.profit :
