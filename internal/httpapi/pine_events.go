@@ -353,10 +353,10 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 		args = append(args, pineTWSEDividendNoticesJSON, string(pineVerifiedPayoutJSON), pineDividendRevisionsJSON)
 		dataSQL, dataset, unit = pineDividendRows, "TaiwanStockDividendResult 與已核對的發行人公告", "TWD/share"
 	case "financial":
-		// The ratios and margins of an issuer without curated statements or
-		// registered publication evidence, whose fields read the provider
-		// statements at the fiscal close.
-		if ratio, ok := pineGenericRatioDefinitions[key.Field]; ok && key.Period != "FH" && !tsmc &&
+		// The fields computed from other fields, for an issuer without curated
+		// statements or registered publication evidence, whose fields read the
+		// provider statements at the fiscal close.
+		if ratio, ok := pineGenericFieldDefinitions[key.Field]; ok && key.Period != "FH" && !tsmc &&
 			len(pineMOPSFinancialSources[key.Symbol]) == 0 && pineBalanceSheetFilings[key.Symbol] == "" {
 			var stock, published bool
 			if err := s.S.DB.QueryRow(r.Context(), `SELECT EXISTS(SELECT 1 FROM instruments WHERE symbol=$1 AND kind='stock'),
@@ -432,6 +432,11 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 			const statements = "TaiwanStockFinancialStatements"
 			args = append(args, statements, component, key.Period, pineTSMCFilingsJSON, "", pineTSMCFinancialEPSJSON, pineTSMCDilutedShareBasesJSON)
 			dataSQL, dataset, unit = pineTSMCFinancialEPS, statements+" 與台積電每股盈餘申報", fieldUnit
+			if key.Field == "NET_INCOME" && key.Period != "FH" {
+				// The provider's net income matches TradingView on every
+				// quarter of TSMC's daily chart from 2019 on.
+				historyFilings, historyLine = pineTSMCFilingsJSON, component
+			}
 			break
 		}
 		if tsmc && key.Field == "EARNINGS_PER_SHARE_DILUTED" && key.Period == "FH" {
@@ -553,7 +558,11 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 			filings = "[]"
 		}
 		args = append(args, metric.dataset, metric.key, key.Period, filings)
-		if tsmc && metric.dataset == "TaiwanStockBalanceSheet" && key.Period != "FH" {
+		// Revenue and net income also read the provider statements for the
+		// quarters before TSMC's curated income filings: on MediaTek's daily
+		// chart the provider's revenue and net income match on every bar.
+		if tsmc && key.Period != "FH" && (metric.dataset == "TaiwanStockBalanceSheet" ||
+			key.Field == "TOTAL_REVENUE" || key.Field == "NET_INCOME") {
 			historyFilings, historyLine = filings, metric.key
 		}
 		dataset, unit = metric.dataset, "TWD"
@@ -876,6 +885,25 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 	if historyLine != "" {
 		items = s.pineWithGenericHistory(r, items, historyFilings, historyLine)
 	}
+	// TSMC's quarters without a curated value of a field computed from other
+	// fields come from those fields, as for an issuer without curated statements.
+	if ratio, ok := pineGenericFieldDefinitions[key.Field]; ok && tsmc && key.Period != "FH" {
+		derived, err := s.pineDerivedItems(r, key, exchange, code, end, ratio)
+		if err != nil {
+			s.dbError(w, err)
+			return
+		}
+		covered := map[string]bool{}
+		for _, point := range items {
+			covered[pineStatementPeriod(point)] = true
+		}
+		for _, point := range derived {
+			if !covered[pineStatementPeriod(point)] {
+				items = append(items, point)
+			}
+		}
+		sort.SliceStable(items, func(i, j int) bool { return items[i].Time < items[j].Time })
+	}
 	if key.Function == "financial" && key.Period == "FH" && !genericOnly {
 		var err error
 		if items, err = s.pineWithoutQuarterlyHalves(r.Context(), code, items); err != nil {
@@ -971,7 +999,7 @@ func pineStatementPeriod(point pineEventPoint) string {
 }
 
 // pineWithGenericHistory adds the provider statements for the quarters whose
-// curated filings do not report this balance sheet line and whose curated
+// curated filings do not report this statement line and whose curated
 // series has no point. TradingView plots
 // those quarters too (TSMC daily probe from 2021), and the provider's balance
 // sheets match them. A quarter the filings do report keeps the curated value,
@@ -980,13 +1008,16 @@ func (s *Server) pineWithGenericHistory(r *http.Request, curated []pineEventPoin
 	var reports []struct {
 		Period  string             `json:"period"`
 		Balance map[string]float64 `json:"balance_thousands_twd"`
+		Income  map[string]float64 `json:"income_thousands_twd"`
 	}
 	if json.Unmarshal([]byte(filings), &reports) != nil {
 		return curated
 	}
 	covered := map[string]bool{}
 	for _, report := range reports {
-		if _, ok := report.Balance[line]; ok {
+		_, balance := report.Balance[line]
+		_, income := report.Income[line]
+		if balance || income {
 			covered[report.Period] = true
 		}
 	}

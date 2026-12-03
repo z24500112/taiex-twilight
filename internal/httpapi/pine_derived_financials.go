@@ -79,21 +79,23 @@ var pineGenericFinancialDefinitions = map[string]pineDerivedFinancial{
 	"PPE_TOTAL_NET": pineSumOf(pineLine(pineBalance, "PropertyPlantAndEquipment"), pineOptionalLine(pineBalance, "RightOfUseAsset")),
 }
 
-// pineGenericRatioDefinitions are the ratios and margins of an issuer without
-// curated statements, computed from the site's own series of their operands
-// as TradingView computes them from its fields: on TSMC's and MediaTek's daily
-// charts each native value is the ratio of the native operands (percent for
-// margins) rounded to 15 significant digits (current ratio on all 104 FQ and
-// FY periods; margins and quick ratio on about 97%, the rest one unit off in
-// the 15th digit).
-var pineGenericRatioDefinitions = map[string]pineDerivedFinancial{
+// pineGenericFieldDefinitions are the financial IDs that TradingView computes
+// from its other fields, for an issuer without curated statements and for
+// TSMC's quarters without curated values. On TSMC's and MediaTek's daily
+// charts, diluted net income is net income on every period, and each ratio or
+// margin is the ratio of the native operands (percent for margins) rounded to
+// 15 significant digits: the current ratio on all 104 FQ and FY periods, the
+// margins and the quick ratio on about 97%, the rest one unit off in the 15th
+// digit.
+var pineGenericFieldDefinitions = map[string]pineDerivedFinancial{
 	"CURRENT_RATIO": pineRatioOf([]pineTerm{pineFieldOf("TOTAL_CURRENT_ASSETS")},
 		[]pineTerm{pineFieldOf("TOTAL_CURRENT_LIABILITIES")}, 1, "ratio"),
 	"QUICK_RATIO": pineRatioOf([]pineTerm{pineFieldOf("TOTAL_CURRENT_ASSETS"), pineNegatedFieldOf("TOTAL_INVENTORY")},
 		[]pineTerm{pineFieldOf("TOTAL_CURRENT_LIABILITIES")}, 1, "ratio"),
-	"GROSS_MARGIN":     pineRatioOf([]pineTerm{pineFieldOf("GROSS_PROFIT")}, []pineTerm{pineFieldOf("TOTAL_REVENUE")}, 100, "percent"),
-	"OPERATING_MARGIN": pineRatioOf([]pineTerm{pineFieldOf("OPER_INCOME")}, []pineTerm{pineFieldOf("TOTAL_REVENUE")}, 100, "percent"),
-	"NET_MARGIN":       pineRatioOf([]pineTerm{pineFieldOf("NET_INCOME")}, []pineTerm{pineFieldOf("TOTAL_REVENUE")}, 100, "percent"),
+	"GROSS_MARGIN":       pineRatioOf([]pineTerm{pineFieldOf("GROSS_PROFIT")}, []pineTerm{pineFieldOf("TOTAL_REVENUE")}, 100, "percent"),
+	"OPERATING_MARGIN":   pineRatioOf([]pineTerm{pineFieldOf("OPER_INCOME")}, []pineTerm{pineFieldOf("TOTAL_REVENUE")}, 100, "percent"),
+	"NET_MARGIN":         pineRatioOf([]pineTerm{pineFieldOf("NET_INCOME")}, []pineTerm{pineFieldOf("TOTAL_REVENUE")}, 100, "percent"),
+	"DILUTED_NET_INCOME": pineSumOf(pineFieldOf("NET_INCOME")),
 }
 
 var pineDerivedFinancials = map[string]pineDerivedFinancial{
@@ -227,6 +229,17 @@ func (s *Server) writePineDerivedFinancial(w http.ResponseWriter, r *http.Reques
 		fail(w, 404, "本站找不到指定交易所與商品")
 		return
 	}
+	items, err := s.pineDerivedItems(r, key, exchange, code, end, derived)
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	write(w, 200, map[string]any{"items": items, "dataset": "本站財報科目推算", "unit": derived.unit})
+}
+
+// pineDerivedItems computes a derived financial series, without half years of
+// a quarterly reporter.
+func (s *Server) pineDerivedItems(r *http.Request, key pineSeriesKey, exchange, code, end string, derived pineDerivedFinancial) ([]pineEventPoint, error) {
 	components := map[pineTerm]map[string]float64{}
 	dates := map[string]bool{}
 	for _, term := range append(append([]pineTerm{}, derived.numerator...), derived.denominator...) {
@@ -238,8 +251,7 @@ func (s *Server) writePineDerivedFinancial(w http.ResponseWriter, r *http.Reques
 			values, err = s.pineFieldComponent(r, term.key)
 		}
 		if err != nil {
-			s.dbError(w, err)
-			return
+			return nil, err
 		}
 		components[term] = values
 		for date := range values {
@@ -294,13 +306,9 @@ func (s *Server) writePineDerivedFinancial(w http.ResponseWriter, r *http.Reques
 		items = append(items, pineEventPoint{Time: day.UnixMilli(), Value: &v})
 	}
 	if key.Period == "FH" {
-		var err error
-		if items, err = s.pineWithoutQuarterlyHalves(r.Context(), code, items); err != nil {
-			s.dbError(w, err)
-			return
-		}
+		return s.pineWithoutQuarterlyHalves(r.Context(), code, items)
 	}
-	write(w, 200, map[string]any{"items": items, "dataset": "本站財報科目推算", "unit": derived.unit})
+	return items, nil
 }
 
 // pineFieldComponent is the site's series for a supported financial ID in the
