@@ -113,7 +113,11 @@ window.__pineCapture = {
       layout: document.title, chart: {symbol: this.chart().symbol(), resolution: this.chart().resolution(), ...series, bars: undefined},
       seriesBars: series.bars.length, study: {title, id: study._study.id?.(), inputs: study.getInputValues(), plots,
         pine: meta.pine ?? null, shortDescription: meta.shortDescription ?? null,
-        ...(meta.palettes && {palettes: meta.palettes, paletteColors: meta.defaults?.palettes ?? null})},
+        ...(meta.palettes && {palettes: meta.palettes, paletteColors: meta.defaults?.palettes ?? null}),
+        // hline() and fill() have no values by bar: their settings are the
+        // study's bands and filled areas with their default styles.
+        ...(meta.bands?.length && {bands: meta.bands, bandStyles: meta.defaults?.bands ?? null}),
+        ...(meta.filledAreas?.length && {filledAreas: meta.filledAreas, filledAreaStyles: meta.defaults?.filledAreasStyle ?? null})},
       source, console: this.consoleLines().slice(before), rows}
     if (Object.keys(meta.graphics ?? {}).some(kind => kind.startsWith('dwg'))) capture.drawings = this.drawings(study)
     const blob = new Blob([JSON.stringify(capture)], {type: 'application/json'})

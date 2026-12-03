@@ -148,6 +148,25 @@ export async function workerBundle() {
         }
         break;
       }`],
+          // fill(hline1, hline2) spans the two prices; the model only fills
+          // between series, so each hline a fill names gets a series of its
+          // price that no surface shows (TradingView fills between hlines).
+          ['  const pendingFills = [];', '  const pendingFills = [];\n  const stockHlines = new Map();'],
+          ['      case "hline": {\n        const line = toPriceLine(plot, title, instanceId, ids);',
+           '      case "hline": {\n        stockHlines.set(plot.key, {plot, title});\n        const line = toPriceLine(plot, title, instanceId, ids);'],
+          ['  for (const fill of pendingFills) {\n    const fromId', `  for (const fill of pendingFills) for (const key of [fill.plot1, fill.plot2]) {
+    const hline = key && !keyToSeriesId.has(key) ? stockHlines.get(key) : undefined;
+    if (!hline) continue;
+    const id = ids.next(instanceId, "hline-fill", hline.title);
+    const level = toSeries("line", hline.plot, id, hline.title);
+    level.visible = false;
+    level.display = {pane: false, priceScale: false, legend: false, dataWindow: false};
+    level.pineFillEndpoint = true;
+    keyToSeriesId.set(key, id);
+    series.push(level);
+  }
+  for (const fill of pendingFills) {
+    const fromId`],
           ['    if (isArrow && (!isNum || v === 0)) continue;',
            '    if (isArrow && (!isNum || v === 0)) continue;\n    if (plot.style === "shape" && v === 0 && markerYLoc(asString(plot.options.location)) !== "price") continue;'],
           ['    const v = d.value;\n    const isNum = typeof v === "number" && Number.isFinite(v);',

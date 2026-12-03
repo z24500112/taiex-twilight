@@ -50,6 +50,8 @@ export function withStyleSettings(model: IndicatorModel, settings: Record<string
   const unit = timeframeUnit(timeframe)
   const shown = unit === undefined || settings[unitKey(unit)] !== false
   const series = model.series.map((spec, index) => {
+    // The price of an hline that a fill spans is no plot of its own.
+    if ((spec as { pineFillEndpoint?: boolean }).pineFillEndpoint) return spec
     // An untitled plot is "#<n>" to the engine; TradingView names it 繪圖.
     const named = String(spec.displayTitle ?? spec.title ?? '')
     const title = named === '' || /^#\d+$/.test(named) ? '繪圖' : named

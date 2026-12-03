@@ -79,6 +79,13 @@ for (const p of plots) {
     : /^(bg|bar)_colorer$/.test(p.type) ? p.title : undefined
   if (target) titles.add(plotTitle(target) + '#color')
 }
+// "<title>@hline" and "<title>@fill" name an hline's or a fill's settings, and
+// "<fill title>#color" a fill's colors by bar.
+for (const band of capture.study.bands ?? []) titles.add(band.name + '@hline')
+for (const area of capture.study.filledAreas ?? []) {
+  titles.add(area.title + '@fill')
+  if (area.palette) titles.add(area.title + '#color')
+}
 for (const line of source.split('\n')) {
   const match = /^\/\/ @check (?:(\w+)\/)?(\S+) (.+)$/.exec(line.trim())
   if (!match) continue

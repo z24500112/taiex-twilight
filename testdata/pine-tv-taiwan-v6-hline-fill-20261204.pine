@@ -1,0 +1,19 @@
+//@version=6
+indicator("P v6 hline fill", overlay=true, precision=16, calc_bars_count=10000)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+h1 = hline(2000, "H_solid", color = color.red, linestyle = hline.style_solid, linewidth = 2)
+h2 = hline(1800, "H_dashed", color = color.new(color.blue, 50), linestyle = hline.style_dashed)
+h3 = hline(1600, "H_dotted", linestyle = hline.style_dotted, linewidth = 3)
+h4 = hline(1400, "H_hidden", display = display.none)
+fill(h1, h2, color = color.new(color.green, 80), title = "F_hlines")
+fast = plot(ta.sma(close, 10), "F_fast")
+slow = plot(ta.sma(close, 30), "F_slow")
+fill(fast, slow, color = ta.sma(close, 10) > ta.sma(close, 30) ? color.new(color.teal, 70) : color.new(color.red, 70), title = "F_cross")
+fill(fast, slow, color = color.new(color.purple, 90), title = "F_flat", display = display.none)
+// @check hline H_solid@hline H_dashed@hline H_dotted@hline H_hidden@hline
+// @check fill F_hlines@fill F_cross@fill F_cross#color F_flat@fill

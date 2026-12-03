@@ -55,7 +55,14 @@ function compareColors(capture, run, offsets, from) {
   const columns = {}
   plots.forEach((plot, index) => {
     let name, offset = 0, siteAt
-    if (plot.type === 'colorer') {
+    if (plot.type === 'colorer' && plot.target?.startsWith('fill_')) {
+      const area = capture.study.filledAreas?.find(a => a.id === plot.target), fill = siteFills(capture, run)[plot.target]
+      if (!area) return
+      name = area.title + '#color'
+      const anchor = Object.entries(run.rendering?.ids ?? {}).find(([, id]) => id === fill?.fromSeriesId)?.[0]
+      const times = new Map((run.plots?.[anchor] ?? []).map((p, i) => [p.time, i]))
+      siteAt = time => times.has(time) ? fill.colors?.[times.get(time)] ?? fill.color ?? null : null
+    } else if (plot.type === 'colorer') {
       const target = plots.find(p => p.id === plot.target)?.title
       if (!target) return
       name = target + '#color'
@@ -98,6 +105,58 @@ function compareColors(capture, run, offsets, from) {
     }
     columns[name] = stats
   })
+  return columns
+}
+
+// The site fill that draws a native filled area: the visible one between the
+// same two plots or hlines, in declaration order.
+function siteFills(capture, run) {
+  const plots = capture.study.plots, bands = capture.study.bands ?? [], styles = capture.study.filledAreaStyles ?? {}
+  const nameOf = id => plots.find(p => p.id === id)?.title ?? bands.find(b => b.id === id)?.name
+  const idToTitle = Object.fromEntries(Object.entries(run.rendering?.ids ?? {}).map(([title, id]) => [id, title]))
+  const remaining = [...(run.rendering?.fills ?? [])]
+  const matched = {}
+  for (const area of capture.study.filledAreas ?? []) {
+    if (styles[area.id]?.visible === false) continue
+    const ends = [nameOf(area.objAId), nameOf(area.objBId)]
+    const at = remaining.findIndex(f => idToTitle[f.fromSeriesId] === ends[0] && idToTitle[f.toSeriesId] === ends[1])
+    if (at >= 0) matched[area.id] = remaining.splice(at, 1)[0]
+  }
+  return matched
+}
+
+// hline() and fill() settings: each hline's price, color, style, width and
+// visibility against the site's price line, and each fill's ends, flat color
+// and visibility against the site's fill. A setting is one comparison.
+function compareBandsAndFills(capture, run) {
+  const columns = {}, plots = capture.study.plots, bands = capture.study.bands ?? []
+  const styleName = ['solid', 'dotted', 'dashed']
+  const setting = (name, pairs) => {
+    const stats = {compared: 0, differences: 0, valid: 0, before: {compared: 0, differences: 0}}
+    for (const [field, native, site] of pairs) {
+      stats.compared++
+      stats.valid++
+      if (JSON.stringify(native) !== JSON.stringify(site)) {
+        stats.differences++
+        stats.first ??= {field, native, site}
+      }
+    }
+    columns[name] = stats
+  }
+  bands.forEach((band, i) => {
+    const style = capture.study.bandStyles?.[i] ?? {}
+    const line = (run.levels ?? []).find(l => l.title === band.name)
+    // An unset color is the hline default on both sides.
+    setting(band.name + '@hline', [['visible', style.visible !== false, !!line],
+      ...(line && style.visible !== false ? [['price', style.value, line.price], ['color', rgba(style.color ?? 'default'), rgba(line.color ?? 'default')],
+        ['style', styleName[style.linestyle], line.lineStyle], ['width', style.linewidth ?? 1, line.width ?? 1]] : [])])
+  })
+  const fills = siteFills(capture, run), styles = capture.study.filledAreaStyles ?? {}
+  for (const area of capture.study.filledAreas ?? []) {
+    const style = styles[area.id] ?? {}, fill = fills[area.id]
+    setting(area.title + '@fill', [['visible', style.visible !== false, !!fill],
+      ...(fill && !area.palette ? [['color', rgba(style.color), rgba(fill.color ?? null)]] : [])])
+  }
   return columns
 }
 
@@ -223,6 +282,7 @@ async function main() {
       const days = /^\d*[WM]$/.test(market.timeframe) && daily ? daily.bars : bars
       const drawn = capture.drawings ? {drawings: true, tables: true, polylines: true, rendering: true} : {}
       if (capture.study.paletteColors) drawn.colors = true
+      if (capture.study.bands || capture.study.filledAreas) Object.assign(drawn, {priceLevels: true, rendering: true})
       const run = await executeChart(page, source, bars, market, false, compared, feeds.filter(f => f.symbol === market.symbol), events, 'static', {}, [], {fullDiagnostic: true, calendars: tradingCalendars(days), ...drawn})
       const summary = {file: ref.file, symbol: market.symbol, resolution: market.timeframe, bars: bars.length,
         status: run.status, ...(run.message && {message: run.message}), columns: {}}
@@ -259,6 +319,7 @@ async function main() {
           summary.columns[title] = stats
         }
         if (capture.study.paletteColors) Object.assign(summary.columns, compareColors(capture, run, offsets, from))
+        if (capture.study.bands || capture.study.filledAreas) Object.assign(summary.columns, compareBandsAndFills(capture, run))
         // The drawings left after the last bar, one column per field.
         if (capture.drawings) Object.assign(summary.columns, compareDrawings(nativeDrawings(capture), siteDrawings(run, bars)))
       }

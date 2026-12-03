@@ -1,0 +1,64 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-hline-fill-20261204.pine",
+  "source_sha256": "c2aa8b78f74ab5f646b0a795fa7401f9870f04e8f79cad5827ccaf069249f2a5",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-hline-fill-20261204-2330-1D.json.gz",
+      "packed_sha256": "39ca89714810269bdb6cd6195a134058c806d1013684e2b08ccd4a5971092270",
+      "json_sha256": "6b955c7fe4125cede0805df1385836e8b6cbf020fd2ca8d29dc22012822cfe0b",
+      "captured": "2026-12-03T23:39:15.435Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 9,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-hline-fill-20261204-2454-1D.json.gz",
+      "packed_sha256": "a4d9d36fa5b20f43d1ce2b52efce0c4a2a61d26dd47a4b4ef67476b3ce0c0f2b",
+      "json_sha256": "39a82deff27fc420d216987c9b18ada8cea61454546f4d10652c08f7429a51a4",
+      "captured": "2026-12-03T23:39:31.671Z",
+      "symbol": "TWSE_DLY:2454",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 6219,
+      "plots": 9,
+      "first": "2001-07-23",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "hline",
+      "columns": [
+        "H_solid@hline",
+        "H_dashed@hline",
+        "H_dotted@hline",
+        "H_hidden@hline"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "fill",
+      "columns": [
+        "F_hlines@fill",
+        "F_cross@fill",
+        "F_cross#color",
+        "F_flat@fill"
+      ]
+    }
+  ]
+}
