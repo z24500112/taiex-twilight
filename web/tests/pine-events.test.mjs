@@ -31,7 +31,13 @@ test('invalid Pine tickers and unsupported financial sources have different stat
   for (const symbol of ['2330', 'BAD EXCHANGE:X']) {
     await assert.rejects(loadPineEventSeries('financial', symbol, 'TOTAL_ASSETS', 'FQ', '2020-06-04', fetchMissingSource), { status: 404 })
   }
-  await assert.rejects(loadPineEventSeries('financial', 'TWSE:2330', 'TOTAL_ASSETS', 'TTM', '2020-06-04', fetchMissingSource), error => error === unsupported)
+  // A valid financial ID and period without a usable site value plots na, as
+  // TradingView does for a symbol without that value; an invalid one still
+  // stops the script.
+  assert.deepEqual(await loadPineEventSeries('financial', 'TWSE:2330', 'TOTAL_ASSETS', 'FQ', '2020-06-04', fetchMissingSource), [])
+  const invalid = Object.assign(new Error('無效的財報欄位或期間'), { status: 422 })
+  await assert.rejects(loadPineEventSeries('financial', 'TWSE:2330', 'TOTAL_ASSETS', 'TTM', '2020-06-04', async () => { throw invalid }), error => error === invalid)
+  await assert.rejects(loadPineEventSeries('earnings', 'TWSE:2330', 'actual', undefined, '2020-06-04', fetchMissingSource), error => error === unsupported)
 })
 
 test('quarterly share precision retains dates, missing values, integral counts and other source series',async()=>{

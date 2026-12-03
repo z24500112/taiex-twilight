@@ -20,6 +20,23 @@
       "first": "1994-09-05",
       "last": "2026-12-03",
       "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-financial1-20261203-2454-1D.json.gz",
+      "packed_sha256": "ef407c9fcb3e38e000cde9dde1c655b367d2c1be8327c2f046b1b26be46d2eae",
+      "json_sha256": "eb053b25cb6a6425c1ae86acddb25b479aecabfb47b6560a286e52cb4654d159",
+      "captured": "2026-12-03T16:40:14.117Z",
+      "symbol": "TWSE_DLY:2454",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 6219,
+      "plots": 43,
+      "first": "2001-07-23",
+      "last": "2026-12-03",
+      "console": []
     }
   ],
   "rows": [
@@ -285,6 +302,6 @@
   ],
   "site": {
     "file": "pine-site-taiwan-v6-financial-20261203-api.json",
-    "sha256": "ed1dcd95f5b0947a51c73aa499fa9a5ceb60cc41090a437df05b054d8c53672f"
+    "sha256": "f050bfd907abbd1fa6b606c789f9e62755d597dd8709cb32e5806d5e13882242"
   }
 }

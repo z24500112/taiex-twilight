@@ -15,8 +15,9 @@ export interface PineEventDataset { items: PineEventPoint[]; unit: string; forec
 // Native subtraction of whole shares confirms these are input decimals.
 const quarterlyWeightedShareDecimals: Readonly<Record<string, number>> = { 'TWSE:2317': 4, 'TPEX:6488': 5 }
 
-// The API's answer to a valid financial ID and period without a site source.
-const pineUnmappedFinancial = '此財報欄位或會計期間尚未對應本站資料'
+// The API's answer to an invalid financial ID or period. Its other 422
+// answers to a financial request mean that the site has no usable value.
+const pineInvalidFinancial = '無效的財報欄位或期間'
 
 /** Source timestamps use Unix milliseconds and retain the data provider's session. */
 export async function loadPineEventDataset(
@@ -38,11 +39,12 @@ export async function loadPineEventDataset(
   try {
     data = await read<PineEventDataset>('/pine-data/' + encodeURIComponent(key) + '?' + query, { signal })
   } catch (error) {
-    // A valid v6 financial ID that the site has no source for plots na, as
-    // TradingView does when a symbol has no value for it (a quarterly
-    // reporter's FH fields). The API still reports the gap.
+    // A valid v6 financial ID and period without a usable site value plots
+    // na, as TradingView does when a symbol has no value for it (a quarterly
+    // reporter's FH fields), instead of stopping the script. The API still
+    // reports why: no source, no matching filing, or conflicting lines.
     if (kind === 'financial' && (error as {status?: number}).status === 422 &&
-        (error as Error).message === pineUnmappedFinancial) return { items: [], unit: '' }
+        (error as Error).message !== pineInvalidFinancial) return { items: [], unit: '' }
     throw error
   }
   if (kind !== 'financial' || period !== 'FQ' || data.unit !== 'shares' ||
