@@ -220,6 +220,14 @@ func (w *Worker) prepareDatasets(ctx context.Context, j job) error {
 				}
 				continue
 			}
+			if d.Frequency == "event" {
+				// An event dataset (dividend policies and results, disposition
+				// and short-sale notices) has a few records a year: one request
+				// covers a symbol's whole range, where quarterly windows would
+				// spend a request on every empty quarter since 1990.
+				add(symbol, id, dsStart.Format("2006-01-02"), end.Format("2006-01-02"))
+				continue
+			}
 			for to := end; !to.Before(dsStart); {
 				from := to.AddDate(0, -3, 1)
 				if from.Before(dsStart) {

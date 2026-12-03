@@ -189,3 +189,37 @@ func TestSponsorStorageAndCollector(t *testing.T) {
 		t.Fatal("official history removed")
 	}
 }
+
+// An event dataset asks once per symbol for the whole range; a daily dataset
+// still asks by quarter.
+func TestEventDatasetsAskOncePerSymbol(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	w := Worker{S: s}
+	if _, err := s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('2330','台積電','twse','stock') ON CONFLICT DO NOTHING`); err != nil {
+		t.Fatal(err)
+	}
+	p := Params{Start: "1990-01-01", End: "2021-12-21", Symbols: []string{"2330"}, Datasets: []string{"TaiwanStockDividend", "TaiwanStockDividendResult", "TaiwanStockShareholding"}}
+	id, err := QueueDatasets(ctx, s, p, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.DB.Exec(ctx, "UPDATE jobs SET state='running' WHERE id=$1", id)
+	if err = w.prepareDatasets(ctx, job{ID: id, Params: p}); err != nil {
+		t.Fatal(err)
+	}
+	// Each starts on the dataset's first date (TaiwanStockDividend: 2005-05-01).
+	for dataset, first := range map[string]string{"TaiwanStockDividend": "2005-05-01", "TaiwanStockDividendResult": ""} {
+		var count int
+		var start, end string
+		if err = s.DB.QueryRow(ctx, `SELECT count(*),min(start_date)::text,max(end_date)::text FROM job_items WHERE job_id=$1 AND dataset=$2 AND symbol='2330'`,
+			id, dataset).Scan(&count, &start, &end); err != nil || count != 1 || first != "" && start != first || end != "2021-12-21" {
+			t.Fatalf("%s: %d items %s..%s, want one from %s (%v)", dataset, count, start, end, first, err)
+		}
+	}
+	var quarters int
+	s.DB.QueryRow(ctx, `SELECT count(*) FROM job_items WHERE job_id=$1 AND dataset='TaiwanStockShareholding'`, id).Scan(&quarters)
+	if quarters < 4 {
+		t.Fatalf("shareholding asked in %d windows, want quarterly windows", quarters)
+	}
+}
