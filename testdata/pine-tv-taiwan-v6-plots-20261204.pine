@@ -28,9 +28,11 @@ plotbar(open, math.max(open, close), math.min(open, close), close, "PB_bar")
 hline(2000, "H_level")
 bgcolor(up ? color.new(color.green, 90) : na, title = "BG_up")
 barcolor(close > avg ? color.blue : na, title = "BC_above")
-// @check plot PL_offset_forward PL_offset_back PL_display_none PL_display_data_window PL_linebr PL_histogram PL_stepline PL_circles
+// @check plot PL_offset_forward PL_offset_back PL_display_none PL_display_data_window PL_linebr PL_histogram PL_stepline PL_circles PL_stepline#color
 // @check plotshape PS_bool PS_absolute PS_offset
 // @check plotchar PC_bool PC_absolute
 // @check plotarrow PA_diff PA_gaps
-// @check plotcandle PCD_candle.open PCD_candle.high PCD_candle.low PCD_candle.close
+// @check plotcandle PCD_candle.open PCD_candle.high PCD_candle.low PCD_candle.close PCD_candle#color
 // @check plotbar PB_bar.open PB_bar.high PB_bar.low PB_bar.close
+// @check bgcolor BG_up#color
+// @check barcolor BC_above#color

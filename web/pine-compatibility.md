@@ -27,13 +27,15 @@
 
 106 列中 100 列在兩個週期都一致。
 
-plot 探針（`pine-tv-taiwan-v6-plots-20261204`）在台積電與聯發科日 K 執行 `plot`（前後偏移、`display.none`、`display.data_window`、斷線、柱狀、階梯、圓點）、`plotshape`、`plotchar`、`plotarrow`、`plotcandle` 與 `plotbar`。2021 年起兩檔六列逐棒一致。比對找出並修正了：
+plot 探針（`pine-tv-taiwan-v6-plots-20261204`）在台積電與聯發科日 K 執行 `plot`（前後偏移、`display.none`、`display.data_window`、斷線、柱狀、階梯、圓點）、`plotshape`、`plotchar`、`plotarrow`、`plotcandle`、`plotbar`、`bgcolor` 與 `barcolor`。2021 年起兩檔八列逐棒一致，包括逐棒的 plot 顏色、K 線顏色、帶透明度的背景色與 K 棒著色。比對找出並修正了：
 
 - **偏移：** 原生資料把值存在算出它的 K 棒，繪圖時才移 `offset` 根；站內序列存在畫出它的 K 棒。重播依原稿的 `offset` 對位後比對，移出資料兩端的 K 棒不比。
 - **plotchar 的值：** `plotchar(cond, location = location.top)` 原生記 1／0，常用來在資料視窗看數值；站內原本只替 plotshape 與絕對位置的 plotchar 建數值序列，現在比照 plotshape，布林值記為 1／0。
 - **K 線與美國線：** 擷取把 `plotcandle`、`plotbar` 的四個價位存成「標題.open」等欄位，重播讀站內同名序列的開高低收。
 
-顏色（逐棒的 plot 顏色、`bgcolor`、`barcolor`）在原生資料是調色盤索引，擷取已另存調色盤，比對待補；`hline` 與 `fill` 沒有逐棒資料。
+- **顏色：** 原生資料逐棒存的是值，經調色盤的 `valToIndex` 對到顏色；擷取另存調色盤，重播把兩邊換成 RGBA（透明度取兩位小數）後比對，欄位寫成「標題#color」。
+
+`hline` 與 `fill` 沒有逐棒資料，待以原生的 `bands`、`filledAreas` 設定比對。
 
 input 探針在台積電日 K 與 60 分 K 用預設值執行全部 13 種 `input.*` 與泛型 `input()` 的多載，含 `options`、列舉標題、時段、時間戳、週期與商品請求。數值逐棒 plot，字串在最後一根寫入表格。14 列都一致。
 

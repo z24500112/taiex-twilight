@@ -29,6 +29,78 @@ const inputs = ['P:open', 'P:high', 'P:low', 'P:close', 'P:volume', 'P:time_clos
 // the bar that computed it and draws it `offset` bars away, while the site's
 // series holds it on the bar it is drawn on. Bars whose value is drawn past
 // either end of the data are not compared.
+// A color as [red, green, blue, alpha to two decimals], whether written
+// "#RRGGBB[AA]" (the site) or "rgba(r,g,b,a)" (TradingView's palettes).
+function rgba(color) {
+  if (typeof color !== 'string') return null
+  let match = /^#([0-9a-f]{6})([0-9a-f]{2})?$/i.exec(color)
+  if (match) {
+    const n = parseInt(match[1], 16)
+    return [n >> 16, (n >> 8) & 255, n & 255, match[2] ? Math.round(parseInt(match[2], 16) / 255 * 100) / 100 : 1]
+  }
+  match = /^rgba?\(([^)]+)\)$/.exec(color)
+  if (!match) return color
+  const [r, g, b, a = 1] = match[1].split(',').map(Number)
+  return [r, g, b, Math.round(a * 100) / 100]
+}
+
+// Each colorer plot's color by bar. TradingView stores an index into the
+// study's palette; the site the color itself: a plot's point color (else its
+// default), a plotcandle or plotbar bar color, a bgcolor range or a barcolor
+// bar. A column is "<plot title>#color" (bgcolor and barcolor use their own
+// title).
+function compareColors(capture, run, offsets, from) {
+  const plots = capture.study.plots, palettes = capture.study.paletteColors ?? {}, colors = run.colors ?? {}, rows = capture.rows
+  const groupTitle = target => plots.find(p => p.type === 'ohlc_open' && p.target === target)?.title?.replace(/\.open$/, '')
+  const columns = {}
+  plots.forEach((plot, index) => {
+    let name, offset = 0, siteAt
+    if (plot.type === 'colorer') {
+      const target = plots.find(p => p.id === plot.target)?.title
+      if (!target) return
+      name = target + '#color'
+      offset = offsets[target] ?? 0
+      const points = new Map((run.plots?.[target] ?? []).map(p => [p.time, p]))
+      const fallback = colors.styles?.[target] ?? null
+      siteAt = time => points.has(time) ? points.get(time).color ?? fallback : null
+    } else if (plot.type === 'ohlc_colorer') {
+      const target = groupTitle(plot.target)
+      if (!target) return
+      name = target + '#color'
+      const bars = new Map((colors.candles?.[target] ?? []).map(b => [b.time, b.color]))
+      siteAt = time => bars.get(time) ?? null
+    } else if (plot.type === 'bg_colorer') {
+      name = (plot.title ?? 'bgcolor') + '#color'
+      const ranges = colors.backgrounds ?? []
+      siteAt = time => ranges.find(b => b.from <= time && time < b.to)?.color ?? null
+    } else if (plot.type === 'bar_colorer') {
+      name = (plot.title ?? 'barcolor') + '#color'
+      const bars = new Map((colors.barColors ?? []).map(b => [b.time, b.color]))
+      siteAt = time => bars.get(time) ?? null
+    } else return
+    // A stored value names a palette entry through the palette's valToIndex.
+    const palette = palettes[plot.palette]?.colors ?? {}, entry = capture.study.palettes?.[plot.palette]?.valToIndex
+    const stats = {compared: 0, differences: 0, valid: 0, before: {compared: 0, differences: 0}}
+    if (offset) stats.offset = offset
+    for (const [i, row] of rows.entries()) {
+      const drawn = rows[i + offset]
+      if (!drawn) continue
+      const time = row[0] * 1000, slot = row[index + 1]
+      const native = slot === null || slot === undefined ? null : palette[entry ? entry[slot] : slot]?.color ?? null
+      const site = siteAt(drawn[0] * 1000)
+      const bucket = time >= from ? stats : stats.before
+      bucket.compared++
+      if (time >= from && native !== null) stats.valid++
+      if (JSON.stringify(rgba(native)) !== JSON.stringify(rgba(site))) {
+        bucket.differences++
+        if (time >= from && !stats.first) stats.first = {time: new Date(time).toISOString(), native, site}
+      }
+    }
+    columns[name] = stats
+  })
+  return columns
+}
+
 function plotOffsets(source) {
   const offsets = {}
   for (const line of source.split('\n')) {
@@ -150,6 +222,7 @@ async function main() {
       // A weekly or monthly chart takes its trading days from the daily capture.
       const days = /^\d*[WM]$/.test(market.timeframe) && daily ? daily.bars : bars
       const drawn = capture.drawings ? {drawings: true, tables: true, polylines: true, rendering: true} : {}
+      if (capture.study.paletteColors) drawn.colors = true
       const run = await executeChart(page, source, bars, market, false, compared, feeds.filter(f => f.symbol === market.symbol), events, 'static', {}, [], {fullDiagnostic: true, calendars: tradingCalendars(days), ...drawn})
       const summary = {file: ref.file, symbol: market.symbol, resolution: market.timeframe, bars: bars.length,
         status: run.status, ...(run.message && {message: run.message}), columns: {}}
@@ -185,6 +258,7 @@ async function main() {
           }
           summary.columns[title] = stats
         }
+        if (capture.study.paletteColors) Object.assign(summary.columns, compareColors(capture, run, offsets, from))
         // The drawings left after the last bar, one column per field.
         if (capture.drawings) Object.assign(summary.columns, compareDrawings(nativeDrawings(capture), siteDrawings(run, bars)))
       }

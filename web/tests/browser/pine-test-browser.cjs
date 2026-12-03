@@ -130,7 +130,7 @@ const replayClock = `{
 }\n`
 
 function executeChart(page, source, bars, market, trades = false, plotTitles = [], feeds = [], events = [], mode = 'static', props = {}, updates = [],
-  {drawings: captureDrawings = false, polylines: capturePolylines = false, tables: captureTables = false, series: captureSeries = false, rendering: captureRendering = false, inputs: captureInputs = false, reads: captureReads = false,
+  {drawings: captureDrawings = false, polylines: capturePolylines = false, tables: captureTables = false, series: captureSeries = false, rendering: captureRendering = false, colors: captureColors = false, inputs: captureInputs = false, reads: captureReads = false,
     seriesTitles: captureSeriesTitles = false, plotStyles = false, priceLevels = false, frames: captureFrames = false, drawingFrames: captureDrawingFrames = false, logs: captureLogs = false, fullDiagnostic = false,
     queuedUpdates = false, replayStartAt, requestLimit, libraries = [], calendars = {}, initialInputs, inputUpdates = [], hostData = false, plotRange} = {}) {
   assert.ok(!inputUpdates.length || mode === 'static' && !trades, 'Input updates require a static indicator replay')
@@ -140,7 +140,7 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
   }
   const clockPrelude=replayStartAt===undefined?undefined:replayClock
   return page.evaluate(({source, bars, market, trades, plotTitles, feeds, events, mode, props, updates, captureDrawings,capturePolylines,
-    captureTables,captureSeries,captureSeriesTitles,plotStyles,priceLevels,captureRendering,captureInputs,captureReads,captureFrames,captureDrawingFrames,captureLogs,fullDiagnostic,queuedUpdates,replayStartAt,clockPrelude,requestLimit,libraries,calendars,initialInputs,inputUpdates,hostData,plotRange}) => new Promise(resolve => {
+    captureTables,captureSeries,captureSeriesTitles,plotStyles,priceLevels,captureRendering,captureColors,captureInputs,captureReads,captureFrames,captureDrawingFrames,captureLogs,fullDiagnostic,queuedUpdates,replayStartAt,clockPrelude,requestLimit,libraries,calendars,initialInputs,inputUpdates,hostData,plotRange}) => new Promise(resolve => {
     const iframe = document.createElement('iframe')
     iframe.sandbox = 'allow-scripts'
     iframe.src = '/pine-sandbox.html'
@@ -152,7 +152,7 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
     let model, firstLog = 0, firstRead = 0
     const expectedLiveModels=updates.length+1
     let liveModels=0
-    let drawings, polylines, tables, series, seriesTitles, rendering, inputs, styles, levels
+    let drawings, polylines, tables, series, seriesTitles, rendering, colors, inputs, styles, levels
     const send = msg => channel.port1.postMessage(msg)
     // The site's delayed TWSE ticker serves the same stored company and
     // candles. Prefer an exact fixture if both ticker IDs were captured.
@@ -165,7 +165,7 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
       channel.port1.close(); iframe.remove()
       resolve({prepared, rendered, warnings, status, ...(message && {message:fullDiagnostic?message:message.slice(0,240)}),
         ...(fills && {fills}), ...(plotTitles.length && {plots}), ...(drawings && {drawings}), ...(capturePolylines && {polylines}),
-        ...(tables && {tables}), ...(series && {series}), ...(seriesTitles && {seriesTitles}), ...(rendering && {rendering}), ...(inputs && {inputs}), ...(captureReads && {reads}), ...(captureFrames && {frames}),
+        ...(tables && {tables}), ...(series && {series}), ...(seriesTitles && {seriesTitles}), ...(rendering && {rendering}), ...(colors && {colors}), ...(inputs && {inputs}), ...(captureReads && {reads}), ...(captureFrames && {frames}),
         ...(captureDrawingFrames && {drawingFrames}), ...(plotStyles && {styles}), ...(priceLevels && {levels}),
         ...(captureLogs && {logs,logFrames}), ...(captureInputFrames && {inputFrames})})
     }
@@ -261,6 +261,12 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
         if (captureDrawings) drawings = {lines:m.value.lines,boxes:m.value.boxes,linefills:m.value.linefills??[]}
         if (capturePolylines) polylines = m.value.polylines ?? []
         if (captureTables) tables = m.value.tables??[]
+        // The colors the chart paints: each plot's default color, plotcandle and
+        // plotbar colors by bar, bgcolor ranges and barcolor bars.
+        if (captureColors) colors = {styles:Object.fromEntries(m.value.series.map(s=>[s.title,s.style?.color??null])),
+          candles:Object.fromEntries(m.value.series.filter(s=>Array.isArray(s.bars)).map(s=>[s.title,
+            s.bars.flatMap((b,i)=>b?[{time:b.time,color:s.barColors?.[i]?.color??null}]:[])])),
+          backgrounds:(m.value.backgrounds??[]).map(({from,to,color})=>({from,to,color})), barColors:m.value.barColors??[]}
         if (captureRendering) rendering = {labels:m.value.labels??[], fills:m.value.fills, anchorTime:m.value.anchorTime,
           ids:Object.fromEntries(m.value.series.map(s=>[s.title,s.id])),
           styles:Object.fromEntries(m.value.series.map(s=>[s.title,{color:s.style?.color,display:s.display}]))}
@@ -322,7 +328,7 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
     const worker=clockPrelude?new Blob([clockPrelude,window.pineWorkerSource],{type:'application/javascript'}):window.pineWorkerSource
     iframe.onload = () => iframe.contentWindow.postMessage(worker, '*', [channel.port2])
     document.body.append(iframe)
-  }),{source,bars,market,trades,plotTitles,feeds,events,mode,props,updates,captureDrawings,capturePolylines,captureTables,captureSeries,captureSeriesTitles,plotStyles,priceLevels,captureRendering,captureInputs,captureReads,captureFrames,captureDrawingFrames,captureLogs,fullDiagnostic,queuedUpdates,replayStartAt,clockPrelude,requestLimit,libraries,calendars,initialInputs,inputUpdates,hostData,plotRange})
+  }),{source,bars,market,trades,plotTitles,feeds,events,mode,props,updates,captureDrawings,capturePolylines,captureTables,captureSeries,captureSeriesTitles,plotStyles,priceLevels,captureRendering,captureColors,captureInputs,captureReads,captureFrames,captureDrawingFrames,captureLogs,fullDiagnostic,queuedUpdates,replayStartAt,clockPrelude,requestLimit,libraries,calendars,initialInputs,inputUpdates,hostData,plotRange})
 }
 
 // Replays can run from the workspace or the downloadable client source.

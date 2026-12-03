@@ -2,13 +2,13 @@
   "layout": "https://www.tradingview.com/chart/G09bibgs/",
   "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
   "program": "pine-tv-taiwan-v6-plots-20261204.pine",
-  "source_sha256": "9c1510e4c86b1d10ba74a34ee86704f511e0490308e37a1979a4c846ccd71c32",
+  "source_sha256": "dac5ba198b853e8b675ced51dde3ca66c1c9682e1be469b0c901bcfce665bfb6",
   "captures": [
     {
       "file": "pine-tv-taiwan-v6-plots-20261204-2330-1D.json.gz",
-      "packed_sha256": "24a52134ffc339ac377eb5da0ef4bc64a180feb81771a48e11489a530fd36127",
-      "json_sha256": "4b68b86e690004b7b357e7c5c410f3139827904dff0ddef38fbdd360ea761c50",
-      "captured": "2026-12-03T23:13:47.392Z",
+      "packed_sha256": "cc6ed8011fe682c38794a01b546a0cfc75dc94e6c5fbf8128a32e6930e9c8383",
+      "json_sha256": "0e9e3b6c2db47feb8cc1043818bfb8f2c3b6122bcb56f1275d7cb4716faaeffc",
+      "captured": "2026-12-03T23:29:17.071Z",
       "symbol": "TWSE_DLY:2330",
       "resolution": "1D",
       "session": "regular",
@@ -23,9 +23,9 @@
     },
     {
       "file": "pine-tv-taiwan-v6-plots-20261204-2454-1D.json.gz",
-      "packed_sha256": "384feb9b8c7f7b32e3517b342d3291fe3cee5566dfaa89fb09dd9aaa4f67fac5",
-      "json_sha256": "43034a1ebbb3421feb057a2f5dafc12e9dca83a7b936bb6c6d60662c765a18ba",
-      "captured": "2026-12-03T23:14:12.283Z",
+      "packed_sha256": "94cffb10a3a6e784f04f25b8cf1255673a197504dd0703fe94bcb68d9e2df452",
+      "json_sha256": "311247ba1897edf8b6ae8fef863c9a037f95aaed22208a4be297246b08ad433d",
+      "captured": "2026-12-03T23:29:36.876Z",
       "symbol": "TWSE_DLY:2454",
       "resolution": "1D",
       "session": "regular",
@@ -51,7 +51,8 @@
         "PL_linebr",
         "PL_histogram",
         "PL_stepline",
-        "PL_circles"
+        "PL_circles",
+        "PL_stepline#color"
       ]
     },
     {
@@ -86,7 +87,8 @@
         "PCD_candle.open",
         "PCD_candle.high",
         "PCD_candle.low",
-        "PCD_candle.close"
+        "PCD_candle.close",
+        "PCD_candle#color"
       ]
     },
     {
@@ -97,6 +99,20 @@
         "PB_bar.high",
         "PB_bar.low",
         "PB_bar.close"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "bgcolor",
+      "columns": [
+        "BG_up#color"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "barcolor",
+      "columns": [
+        "BC_above#color"
       ]
     }
   ]

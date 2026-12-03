@@ -69,8 +69,16 @@ for (const {title: escaped} of capture.study.plots) {
 // A probe can name further columns of a row in its source, one comment line
 // per row: "// @check [Kind/]name column ...". A column is a plot title or a
 // field of the drawings the probe leaves after its last bar, as "@lines.color"
-// (see scripts/pine-v6-drawings.cjs).
+// (see scripts/pine-v6-drawings.cjs), or "<title>#color", the colors by bar of
+// a plot, plotcandle or plotbar (its colorer) or of a titled bgcolor or barcolor.
 const titles = new Set(capture.study.plots.map(p => plotTitle(p.title)))
+const plots = capture.study.plots
+for (const p of plots) {
+  const target = p.type === 'colorer' ? plots.find(t => t.id === p.target)?.title
+    : p.type === 'ohlc_colorer' ? plots.find(t => t.type === 'ohlc_open' && t.target === p.target)?.title?.replace(/\.open$/, '')
+    : /^(bg|bar)_colorer$/.test(p.type) ? p.title : undefined
+  if (target) titles.add(plotTitle(target) + '#color')
+}
 for (const line of source.split('\n')) {
   const match = /^\/\/ @check (?:(\w+)\/)?(\S+) (.+)$/.exec(line.trim())
   if (!match) continue
