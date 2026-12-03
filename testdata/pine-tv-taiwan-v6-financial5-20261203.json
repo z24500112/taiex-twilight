@@ -1,0 +1,276 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-financial5-20261203.pine",
+  "source_sha256": "e4f890849e060ecd3df8f5837fdb2e6e2a433f76a3306fc6c3cb8b6be2c21783",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-financial5-20261203-2330-1D.json.gz",
+      "packed_sha256": "39fdc825d515e858318258248a4aefd9ccdd2483bfbac3cfa4825ce9ba042673",
+      "json_sha256": "ad24272370ad032660f45c804e11f099f73f5544bb0ea74f73796329c47370f3",
+      "captured": "2026-12-03T15:35:00.187Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 41,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_CURRENT_LIABILITIES/FY",
+      "columns": [
+        "FIN:TOTAL_CURRENT_LIABILITIES/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_EQUITY/FH",
+      "columns": [
+        "FIN:TOTAL_EQUITY/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_EQUITY/FQ",
+      "columns": [
+        "FIN:TOTAL_EQUITY/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_EQUITY/FY",
+      "columns": [
+        "FIN:TOTAL_EQUITY/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_INVENTORY/FH",
+      "columns": [
+        "FIN:TOTAL_INVENTORY/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_INVENTORY/FQ",
+      "columns": [
+        "FIN:TOTAL_INVENTORY/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_INVENTORY/FY",
+      "columns": [
+        "FIN:TOTAL_INVENTORY/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FH",
+      "columns": [
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FQ",
+      "columns": [
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FY",
+      "columns": [
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_LIABILITIES/FH",
+      "columns": [
+        "FIN:TOTAL_LIABILITIES/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_LIABILITIES/FQ",
+      "columns": [
+        "FIN:TOTAL_LIABILITIES/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_LIABILITIES/FY",
+      "columns": [
+        "FIN:TOTAL_LIABILITIES/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_CURRENT_ASSETS/FH",
+      "columns": [
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_CURRENT_ASSETS/FQ",
+      "columns": [
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_CURRENT_ASSETS/FY",
+      "columns": [
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_CURRENT_LIABILITIES/FH",
+      "columns": [
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_CURRENT_LIABILITIES/FQ",
+      "columns": [
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_CURRENT_LIABILITIES/FY",
+      "columns": [
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_OPER_INCOME/FH",
+      "columns": [
+        "FIN:TOTAL_NON_OPER_INCOME/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_OPER_INCOME/FQ",
+      "columns": [
+        "FIN:TOTAL_NON_OPER_INCOME/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_OPER_INCOME/FY",
+      "columns": [
+        "FIN:TOTAL_NON_OPER_INCOME/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_OPER_INCOME/TTM",
+      "columns": [
+        "FIN:TOTAL_NON_OPER_INCOME/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_OPER_EXPENSE/FH",
+      "columns": [
+        "FIN:TOTAL_OPER_EXPENSE/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_OPER_EXPENSE/FQ",
+      "columns": [
+        "FIN:TOTAL_OPER_EXPENSE/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_OPER_EXPENSE/FY",
+      "columns": [
+        "FIN:TOTAL_OPER_EXPENSE/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_OPER_EXPENSE/TTM",
+      "columns": [
+        "FIN:TOTAL_OPER_EXPENSE/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_REVENUE/FH",
+      "columns": [
+        "FIN:TOTAL_REVENUE/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_REVENUE/FQ",
+      "columns": [
+        "FIN:TOTAL_REVENUE/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_REVENUE/FY",
+      "columns": [
+        "FIN:TOTAL_REVENUE/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_REVENUE/TTM",
+      "columns": [
+        "FIN:TOTAL_REVENUE/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_SHARES_OUTSTANDING/FH",
+      "columns": [
+        "FIN:TOTAL_SHARES_OUTSTANDING/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_SHARES_OUTSTANDING/FQ",
+      "columns": [
+        "FIN:TOTAL_SHARES_OUTSTANDING/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_SHARES_OUTSTANDING/FY",
+      "columns": [
+        "FIN:TOTAL_SHARES_OUTSTANDING/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TREASURY_STOCK_COMMON/FH",
+      "columns": [
+        "FIN:TREASURY_STOCK_COMMON/FH"
+      ]
+    }
+  ],
+  "site": {
+    "file": "pine-site-taiwan-v6-financial-20261203-api.json",
+    "sha256": "d6334a5b50e4db2f10e4435d09a70018af39d95b61fdd13ca027bd24123db0e1"
+  }
+}

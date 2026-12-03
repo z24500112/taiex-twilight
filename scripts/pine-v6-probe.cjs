@@ -63,17 +63,31 @@ function symbolInfo(chart) {
 // The site's own symbol information, from a snapshot of its API responses:
 // the stock page's feed (web/src/pine-feed.ts) turns /instruments/<code> into
 // syminfo exactly as it does for a chart.
-async function siteSymbols(index) {
+async function siteData(index) {
   if (!index.site) return undefined
   const snapshot = JSON.parse(read(index.site.file, index.site.sha256))
   const {createPineFeed} = await import('../web/src/pine-feed.ts')
-  const feed = createPineFeed(snapshot.through, async requestPath => {
+  const {loadPineEventDataset} = await import('../web/src/pine-events.ts')
+  const siteRead = async requestPath => {
     const hit = snapshot.responses[requestPath]
     if (!hit) throw Object.assign(Error('the site snapshot has no ' + requestPath), {status: 404})
     if (hit.status !== 200) throw Object.assign(Error(hit.body?.error ?? 'HTTP ' + hit.status), {status: hit.status})
     return structuredClone(hit.body)
-  })
-  return symbol => feed.lookupSymbolInfo(symbol)
+  }
+  const feed = createPineFeed(snapshot.through, siteRead)
+  return {
+    symbolInfo: symbol => feed.lookupSymbolInfo(symbol),
+    // The data requests the probe makes with literal arguments on its own
+    // symbol, answered as the stock page answers them (web/src/pine-events.ts).
+    async events(source, ticker) {
+      const calls = [...source.matchAll(/request\.financial\(syminfo\.tickerid, "([A-Z0-9_]+)", "([A-Z]+)"/g)]
+      return Promise.all(calls.map(async ([, field, period]) => {
+        const request = {kind: 'financial', ticker, field, period}
+        try { return {...request, dataset: await loadPineEventDataset('financial', ticker, field, period, snapshot.through, siteRead)} }
+        catch (error) { return {...request, error: {message: error.message, status: error.status}} }
+      }))
+    },
+  }
 }
 
 function same(a, b) {
@@ -112,16 +126,17 @@ async function main() {
       return [...new Set([resolution, short])].map(timeframe => ({symbol: capture.chart.symbol, timeframe, bars}))
     })
     const daily = loaded.find(({capture}) => /^1?D$/.test(capture.chart.resolution))
-    const site = await siteSymbols(index)
+    const site = await siteData(index)
     if (site) report.site = index.site
     for (const {ref, capture, titles, bars} of loaded) {
       const market = {symbol: capture.chart.symbol, session: capture.chart.sessionId ?? 'regular',
-        timeframe: capture.chart.resolution, symbolInfo: site ? await site(capture.chart.symbol) : symbolInfo(capture.chart)}
+        timeframe: capture.chart.resolution, symbolInfo: site ? await site.symbolInfo(capture.chart.symbol) : symbolInfo(capture.chart)}
+      const events = site ? await site.events(source, market.symbolInfo.tickerid) : []
       const compared = titles.filter(t => !inputs.includes(t))
       // A weekly or monthly chart takes its trading days from the daily capture.
       const days = /^\d*[WM]$/.test(market.timeframe) && daily ? daily.bars : bars
       const drawn = capture.drawings ? {drawings: true, tables: true, polylines: true, rendering: true} : {}
-      const run = await executeChart(page, source, bars, market, false, compared, feeds.filter(f => f.symbol === market.symbol), [], 'static', {}, [], {fullDiagnostic: true, calendars: tradingCalendars(days), ...drawn})
+      const run = await executeChart(page, source, bars, market, false, compared, feeds.filter(f => f.symbol === market.symbol), events, 'static', {}, [], {fullDiagnostic: true, calendars: tradingCalendars(days), ...drawn})
       const summary = {file: ref.file, symbol: market.symbol, resolution: market.timeframe, bars: bars.length,
         status: run.status, ...(run.message && {message: run.message}), columns: {}}
       if (run.status === 'model' && dump) {

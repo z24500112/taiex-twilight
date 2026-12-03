@@ -1,0 +1,290 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-financial2-20261203.pine",
+  "source_sha256": "72905680fb6753548cbd066e7b5292b336fe89ca8acc0cd8c33df6e1ac4f4f81",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-financial2-20261203-2330-1D.json.gz",
+      "packed_sha256": "2463c6378d74107c95a82b1133a705279b4d8b660f63e0c255cd737fc274852e",
+      "json_sha256": "8c998ce1a42f967f5a2cc1140365f07927d863651b902102304c4f9b02a6ab05",
+      "captured": "2026-12-03T15:34:27.109Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 43,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "財報欄位與期間",
+      "name": "COST_OF_GOODS_EXCL_DEP_AMORT/FQ",
+      "columns": [
+        "FIN:COST_OF_GOODS_EXCL_DEP_AMORT/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "COST_OF_GOODS_EXCL_DEP_AMORT/FY",
+      "columns": [
+        "FIN:COST_OF_GOODS_EXCL_DEP_AMORT/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "COST_OF_GOODS_EXCL_DEP_AMORT/TTM",
+      "columns": [
+        "FIN:COST_OF_GOODS_EXCL_DEP_AMORT/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "COST_OF_GOODS/FH",
+      "columns": [
+        "FIN:COST_OF_GOODS/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "COST_OF_GOODS/FQ",
+      "columns": [
+        "FIN:COST_OF_GOODS/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "COST_OF_GOODS/FY",
+      "columns": [
+        "FIN:COST_OF_GOODS/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "COST_OF_GOODS/TTM",
+      "columns": [
+        "FIN:COST_OF_GOODS/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CURRENT_RATIO/FH",
+      "columns": [
+        "FIN:CURRENT_RATIO/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CURRENT_RATIO/FQ",
+      "columns": [
+        "FIN:CURRENT_RATIO/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CURRENT_RATIO/FY",
+      "columns": [
+        "FIN:CURRENT_RATIO/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "DEFERRED_TAX_ASSESTS/FH",
+      "columns": [
+        "FIN:DEFERRED_TAX_ASSESTS/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "DEFERRED_TAX_ASSESTS/FQ",
+      "columns": [
+        "FIN:DEFERRED_TAX_ASSESTS/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "DEFERRED_TAX_ASSESTS/FY",
+      "columns": [
+        "FIN:DEFERRED_TAX_ASSESTS/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "DEFERRED_TAX_LIABILITIES/FH",
+      "columns": [
+        "FIN:DEFERRED_TAX_LIABILITIES/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "DEP_AMORT_EXP_INCOME_S/FQ",
+      "columns": [
+        "FIN:DEP_AMORT_EXP_INCOME_S/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "DEP_AMORT_EXP_INCOME_S/FY",
+      "columns": [
+        "FIN:DEP_AMORT_EXP_INCOME_S/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "DEP_AMORT_EXP_INCOME_S/TTM",
+      "columns": [
+        "FIN:DEP_AMORT_EXP_INCOME_S/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "DEPRECIATION_DEPLETION/FQ",
+      "columns": [
+        "FIN:DEPRECIATION_DEPLETION/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "DEPRECIATION_DEPLETION/FY",
+      "columns": [
+        "FIN:DEPRECIATION_DEPLETION/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "DEPRECIATION_DEPLETION/TTM",
+      "columns": [
+        "FIN:DEPRECIATION_DEPLETION/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "DILUTED_NET_INCOME/FQ",
+      "columns": [
+        "FIN:DILUTED_NET_INCOME/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "DILUTED_NET_INCOME/FY",
+      "columns": [
+        "FIN:DILUTED_NET_INCOME/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "DILUTED_NET_INCOME/TTM",
+      "columns": [
+        "FIN:DILUTED_NET_INCOME/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "DILUTED_SHARES_OUTSTANDING/FH",
+      "columns": [
+        "FIN:DILUTED_SHARES_OUTSTANDING/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "DILUTED_SHARES_OUTSTANDING/FQ",
+      "columns": [
+        "FIN:DILUTED_SHARES_OUTSTANDING/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "DILUTED_SHARES_OUTSTANDING/FY",
+      "columns": [
+        "FIN:DILUTED_SHARES_OUTSTANDING/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "EARNINGS_PER_SHARE_BASIC_ONE_YEAR_GROWTH/FH",
+      "columns": [
+        "FIN:EARNINGS_PER_SHARE_BASIC_ONE_YEAR_GROWTH/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "EARNINGS_PER_SHARE_BASIC_ONE_YEAR_GROWTH/FQ",
+      "columns": [
+        "FIN:EARNINGS_PER_SHARE_BASIC_ONE_YEAR_GROWTH/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "EARNINGS_PER_SHARE_BASIC_ONE_YEAR_GROWTH/FY",
+      "columns": [
+        "FIN:EARNINGS_PER_SHARE_BASIC_ONE_YEAR_GROWTH/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "EARNINGS_PER_SHARE_BASIC_ONE_YEAR_GROWTH/TTM",
+      "columns": [
+        "FIN:EARNINGS_PER_SHARE_BASIC_ONE_YEAR_GROWTH/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "EARNINGS_PER_SHARE_BASIC/FH",
+      "columns": [
+        "FIN:EARNINGS_PER_SHARE_BASIC/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "EARNINGS_PER_SHARE_BASIC/FQ",
+      "columns": [
+        "FIN:EARNINGS_PER_SHARE_BASIC/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "EARNINGS_PER_SHARE_BASIC/FY",
+      "columns": [
+        "FIN:EARNINGS_PER_SHARE_BASIC/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "EARNINGS_PER_SHARE_BASIC/TTM",
+      "columns": [
+        "FIN:EARNINGS_PER_SHARE_BASIC/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "EARNINGS_PER_SHARE_DILUTED_ONE_YEAR_GROWTH/FH",
+      "columns": [
+        "FIN:EARNINGS_PER_SHARE_DILUTED_ONE_YEAR_GROWTH/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "EARNINGS_PER_SHARE_DILUTED_ONE_YEAR_GROWTH/FQ",
+      "columns": [
+        "FIN:EARNINGS_PER_SHARE_DILUTED_ONE_YEAR_GROWTH/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "EARNINGS_PER_SHARE_DILUTED_ONE_YEAR_GROWTH/FY",
+      "columns": [
+        "FIN:EARNINGS_PER_SHARE_DILUTED_ONE_YEAR_GROWTH/FY"
+      ]
+    }
+  ],
+  "site": {
+    "file": "pine-site-taiwan-v6-financial-20261203-api.json",
+    "sha256": "d6334a5b50e4db2f10e4435d09a70018af39d95b61fdd13ca027bd24123db0e1"
+  }
+}

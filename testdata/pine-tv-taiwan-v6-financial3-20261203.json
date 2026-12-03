@@ -1,0 +1,290 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-financial3-20261203.pine",
+  "source_sha256": "91e07b4b6d72da1c45b67feb8ea46eb93846a502ade02e5c6acd9a4ba48734c8",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-financial3-20261203-2330-1D.json.gz",
+      "packed_sha256": "d5deeaf1ee088ef0f3a6c1edbf3074e4ad9de27126ce725ced97370e38966dec",
+      "json_sha256": "9207cb397bb9c759b0d40db99d9bd535b93a747d9ddab9428e2e9af6077c33ce",
+      "captured": "2026-12-03T15:34:33.883Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 43,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "財報欄位與期間",
+      "name": "EARNINGS_PER_SHARE_DILUTED/FH",
+      "columns": [
+        "FIN:EARNINGS_PER_SHARE_DILUTED/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "EARNINGS_PER_SHARE_DILUTED/FQ",
+      "columns": [
+        "FIN:EARNINGS_PER_SHARE_DILUTED/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "EARNINGS_PER_SHARE_DILUTED/FY",
+      "columns": [
+        "FIN:EARNINGS_PER_SHARE_DILUTED/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "EARNINGS_PER_SHARE_DILUTED/TTM",
+      "columns": [
+        "FIN:EARNINGS_PER_SHARE_DILUTED/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "EQUITY_TO_ASSET/FH",
+      "columns": [
+        "FIN:EQUITY_TO_ASSET/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "EQUITY_TO_ASSET/FQ",
+      "columns": [
+        "FIN:EQUITY_TO_ASSET/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "EQUITY_TO_ASSET/FY",
+      "columns": [
+        "FIN:EQUITY_TO_ASSET/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "GROSS_MARGIN/FH",
+      "columns": [
+        "FIN:GROSS_MARGIN/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "GROSS_MARGIN/FQ",
+      "columns": [
+        "FIN:GROSS_MARGIN/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "GROSS_MARGIN/FY",
+      "columns": [
+        "FIN:GROSS_MARGIN/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "GROSS_MARGIN/TTM",
+      "columns": [
+        "FIN:GROSS_MARGIN/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "GROSS_PROFIT/FH",
+      "columns": [
+        "FIN:GROSS_PROFIT/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "GROSS_PROFIT/FQ",
+      "columns": [
+        "FIN:GROSS_PROFIT/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "GROSS_PROFIT/FY",
+      "columns": [
+        "FIN:GROSS_PROFIT/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "GROSS_PROFIT/TTM",
+      "columns": [
+        "FIN:GROSS_PROFIT/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "INCOME_TAX_PAYABLE/FH",
+      "columns": [
+        "FIN:INCOME_TAX_PAYABLE/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "INCOME_TAX_PAYABLE/FQ",
+      "columns": [
+        "FIN:INCOME_TAX_PAYABLE/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "INCOME_TAX_PAYABLE/FY",
+      "columns": [
+        "FIN:INCOME_TAX_PAYABLE/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "LONG_TERM_DEBT_EXCL_CAPITAL_LEASE/FH",
+      "columns": [
+        "FIN:LONG_TERM_DEBT_EXCL_CAPITAL_LEASE/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "LONG_TERM_DEBT/FH",
+      "columns": [
+        "FIN:LONG_TERM_DEBT/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "MINORITY_INTEREST/FH",
+      "columns": [
+        "FIN:MINORITY_INTEREST/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "MINORITY_INTEREST/FQ",
+      "columns": [
+        "FIN:MINORITY_INTEREST/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "MINORITY_INTEREST/FY",
+      "columns": [
+        "FIN:MINORITY_INTEREST/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "NET_INCOME/FH",
+      "columns": [
+        "FIN:NET_INCOME/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "NET_INCOME/FQ",
+      "columns": [
+        "FIN:NET_INCOME/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "NET_INCOME/FY",
+      "columns": [
+        "FIN:NET_INCOME/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "NET_INCOME/TTM",
+      "columns": [
+        "FIN:NET_INCOME/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "NET_MARGIN/FH",
+      "columns": [
+        "FIN:NET_MARGIN/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "NET_MARGIN/FQ",
+      "columns": [
+        "FIN:NET_MARGIN/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "NET_MARGIN/FY",
+      "columns": [
+        "FIN:NET_MARGIN/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "NET_MARGIN/TTM",
+      "columns": [
+        "FIN:NET_MARGIN/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "OPER_INCOME/FH",
+      "columns": [
+        "FIN:OPER_INCOME/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "OPER_INCOME/FQ",
+      "columns": [
+        "FIN:OPER_INCOME/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "OPER_INCOME/FY",
+      "columns": [
+        "FIN:OPER_INCOME/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "OPER_INCOME/TTM",
+      "columns": [
+        "FIN:OPER_INCOME/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "OPERATING_EXPENSES/FQ",
+      "columns": [
+        "FIN:OPERATING_EXPENSES/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "OPERATING_MARGIN/FH",
+      "columns": [
+        "FIN:OPERATING_MARGIN/FH"
+      ]
+    }
+  ],
+  "site": {
+    "file": "pine-site-taiwan-v6-financial-20261203-api.json",
+    "sha256": "d6334a5b50e4db2f10e4435d09a70018af39d95b61fdd13ca027bd24123db0e1"
+  }
+}

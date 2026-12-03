@@ -3,7 +3,7 @@
 // the chart page, and writes each one to the directory (tmp/pine-captures by
 // default) under the name given in the query string. It listens on the
 // loopback interface only and answers the browser's CORS and private network
-// preflight for the TradingView origin.
+// preflight for the TradingView origin and the local site.
 import {createServer} from 'node:http'
 import {createHash} from 'node:crypto'
 import {mkdirSync, writeFileSync} from 'node:fs'
@@ -14,7 +14,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const port = Number(process.argv[2] ?? 47321)
 const directory = resolve(root, process.argv[3] ?? 'tmp/pine-captures')
 mkdirSync(directory, {recursive: true})
-const allowed = /^https:\/\/([a-z]+\.)?tradingview\.com$/
+// TradingView chart pages, and the local site for snapshots of its own API.
+const allowed = /^(https:\/\/([a-z]+\.)?tradingview\.com|http:\/\/localhost:8080)$/
 
 createServer((req, res) => {
   const origin = req.headers.origin ?? ''

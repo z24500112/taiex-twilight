@@ -262,6 +262,9 @@ reports/*
 !reports/pine-tsmc-fiscal-periods.json
 bin
 web/node_modules
+# Local scratch output: probe runs, captures and replay stages.
+tmp
+.probe-check
 web/dist
 *.xlsx
 !testdata/sop.xlsx

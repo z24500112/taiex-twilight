@@ -41,7 +41,11 @@ writeFileSync(resolve(root, 'testdata', target), packed)
 // A plot title may append a count to the name, as in "M:max5": resolve it
 // against the official v6 reference.
 const reference = JSON.parse(readFileSync(resolve(root, 'web/pine-reference.json'), 'utf8')).versions['6'].groups
-const known = kind => new Set(reference[kind] ?? [])
+// Financial rows are "<financial_id>/<period>" pairs of the official v6 list.
+const financial = JSON.parse(readFileSync(resolve(root, 'web/pine-data-reference.json'), 'utf8')).versions['6'].financial
+const known = kind => kind === '財報欄位與期間'
+  ? new Set(Object.entries(financial).flatMap(([id, periods]) => periods.map(period => id + '/' + period)))
+  : new Set(reference[kind] ?? [])
 const namespaces = Object.fromEntries((option('--rows') ?? '').split(',').filter(Boolean).map(pair => pair.split('=')))
 const rows = new Map()
 // The native metadata escapes plot titles as HTML text, as in "new&lt;type&gt;".

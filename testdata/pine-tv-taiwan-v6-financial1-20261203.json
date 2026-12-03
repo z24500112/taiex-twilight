@@ -1,0 +1,290 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-financial1-20261203.pine",
+  "source_sha256": "593578f7bb5b81ed1bc001e9c47b1f18c679ca6559ff124580612bf3d2f4f88d",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-financial1-20261203-2330-1D.json.gz",
+      "packed_sha256": "e7d7b95c5286d004912da8d281506567c51c75491a246f6c18bfb2e385dbfe0a",
+      "json_sha256": "0e4315ee14ec4921c410f2328192cff30d01998209eed385a88a941a3f47687c",
+      "captured": "2026-12-03T15:34:22.168Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 43,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "財報欄位與期間",
+      "name": "ADDITIONAL_PAID_IN_CAPITAL/FH",
+      "columns": [
+        "FIN:ADDITIONAL_PAID_IN_CAPITAL/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "ADDITIONAL_PAID_IN_CAPITAL/FQ",
+      "columns": [
+        "FIN:ADDITIONAL_PAID_IN_CAPITAL/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "ADDITIONAL_PAID_IN_CAPITAL/FY",
+      "columns": [
+        "FIN:ADDITIONAL_PAID_IN_CAPITAL/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "AMORTIZATION/FQ",
+      "columns": [
+        "FIN:AMORTIZATION/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "AMORTIZATION/FY",
+      "columns": [
+        "FIN:AMORTIZATION/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "AMORTIZATION/TTM",
+      "columns": [
+        "FIN:AMORTIZATION/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "BASIC_SHARES_OUTSTANDING/FH",
+      "columns": [
+        "FIN:BASIC_SHARES_OUTSTANDING/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "BASIC_SHARES_OUTSTANDING/FQ",
+      "columns": [
+        "FIN:BASIC_SHARES_OUTSTANDING/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "BASIC_SHARES_OUTSTANDING/FY",
+      "columns": [
+        "FIN:BASIC_SHARES_OUTSTANDING/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "BOOK_VALUE_PER_SHARE/FH",
+      "columns": [
+        "FIN:BOOK_VALUE_PER_SHARE/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "BOOK_VALUE_PER_SHARE/FQ",
+      "columns": [
+        "FIN:BOOK_VALUE_PER_SHARE/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "BOOK_VALUE_PER_SHARE/FY",
+      "columns": [
+        "FIN:BOOK_VALUE_PER_SHARE/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_F_FINANCING_ACTIVITIES/FH",
+      "columns": [
+        "FIN:CASH_F_FINANCING_ACTIVITIES/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_F_FINANCING_ACTIVITIES/FQ",
+      "columns": [
+        "FIN:CASH_F_FINANCING_ACTIVITIES/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_F_FINANCING_ACTIVITIES/FY",
+      "columns": [
+        "FIN:CASH_F_FINANCING_ACTIVITIES/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_F_FINANCING_ACTIVITIES/TTM",
+      "columns": [
+        "FIN:CASH_F_FINANCING_ACTIVITIES/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_F_INVESTING_ACTIVITIES/FH",
+      "columns": [
+        "FIN:CASH_F_INVESTING_ACTIVITIES/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_F_INVESTING_ACTIVITIES/FQ",
+      "columns": [
+        "FIN:CASH_F_INVESTING_ACTIVITIES/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_F_INVESTING_ACTIVITIES/FY",
+      "columns": [
+        "FIN:CASH_F_INVESTING_ACTIVITIES/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_F_INVESTING_ACTIVITIES/TTM",
+      "columns": [
+        "FIN:CASH_F_INVESTING_ACTIVITIES/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_F_OPERATING_ACTIVITIES/FH",
+      "columns": [
+        "FIN:CASH_F_OPERATING_ACTIVITIES/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_F_OPERATING_ACTIVITIES/FQ",
+      "columns": [
+        "FIN:CASH_F_OPERATING_ACTIVITIES/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_F_OPERATING_ACTIVITIES/FY",
+      "columns": [
+        "FIN:CASH_F_OPERATING_ACTIVITIES/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_F_OPERATING_ACTIVITIES/TTM",
+      "columns": [
+        "FIN:CASH_F_OPERATING_ACTIVITIES/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_FLOW_DEPRECATION_N_AMORTIZATION/FQ",
+      "columns": [
+        "FIN:CASH_FLOW_DEPRECATION_N_AMORTIZATION/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_FLOW_DEPRECATION_N_AMORTIZATION/FY",
+      "columns": [
+        "FIN:CASH_FLOW_DEPRECATION_N_AMORTIZATION/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_FLOW_DEPRECATION_N_AMORTIZATION/TTM",
+      "columns": [
+        "FIN:CASH_FLOW_DEPRECATION_N_AMORTIZATION/TTM"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_N_EQUIVALENTS/FH",
+      "columns": [
+        "FIN:CASH_N_EQUIVALENTS/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_N_EQUIVALENTS/FQ",
+      "columns": [
+        "FIN:CASH_N_EQUIVALENTS/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_N_EQUIVALENTS/FY",
+      "columns": [
+        "FIN:CASH_N_EQUIVALENTS/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_N_SHORT_TERM_INVEST/FQ",
+      "columns": [
+        "FIN:CASH_N_SHORT_TERM_INVEST/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "CASH_N_SHORT_TERM_INVEST/FY",
+      "columns": [
+        "FIN:CASH_N_SHORT_TERM_INVEST/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "COGS_TO_REVENUE/FQ",
+      "columns": [
+        "FIN:COGS_TO_REVENUE/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "COMMON_EQUITY_TOTAL/FH",
+      "columns": [
+        "FIN:COMMON_EQUITY_TOTAL/FH"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "COMMON_EQUITY_TOTAL/FQ",
+      "columns": [
+        "FIN:COMMON_EQUITY_TOTAL/FQ"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "COMMON_EQUITY_TOTAL/FY",
+      "columns": [
+        "FIN:COMMON_EQUITY_TOTAL/FY"
+      ]
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "COMMON_STOCK_PAR/FH",
+      "columns": [
+        "FIN:COMMON_STOCK_PAR/FH"
+      ]
+    }
+  ],
+  "site": {
+    "file": "pine-site-taiwan-v6-financial-20261203-api.json",
+    "sha256": "d6334a5b50e4db2f10e4435d09a70018af39d95b61fdd13ca027bd24123db0e1"
+  }
+}
