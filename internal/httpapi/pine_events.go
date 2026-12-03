@@ -472,6 +472,12 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 			dataset, unit = "TaiwanStockBalanceSheet", "TWD"
 			break
 		}
+		// Other financial IDs are computed from the provider's statement lines
+		// unless a filed half-year archive covers the request.
+		if derived, ok := pineDerivedFinancials[key.Field]; !supported && ok && len(pineHalfYearBalanceSource(key)) == 0 {
+			s.writePineDerivedFinancial(w, r, key, exchange, code, end, derived)
+			return
+		}
 		if !supported || (key.Period == "TTM" && (metric.dataset == "TaiwanStockBalanceSheet" || metric.key == "EPS")) ||
 			(key.Period != "FQ" && key.Period != "TTM" && key.Period != "FH" && key.Period != "FY") {
 			fail(w, 422, "此財報欄位或會計期間尚未對應本站資料")

@@ -2047,6 +2047,19 @@ TradingView v4 的函式直接把 `security()` 寫成回傳元組的一項時，
 
 本站財報沒有這些附註科目，因此其他股票的這幾個欄位預期與 TradingView 不同。金融控股公司沒有毛利、營業利益與流動資產負債科目，回傳空序列。
 
+**推算的財報欄位。** 下列 36 個財報 ID 由本站財報科目組合而成，適用於所有股票，期間依 TradingView 目錄允許的範圍。資產負債表科目在 TTM 比率中取季末金額；選填科目缺漏時以 0 計，必要科目或分母缺漏時該期不輸出。
+
+| 類別 | 欄位與公式 |
+|---|---|
+| 應收應付 | `ACCOUNTS_RECEIVABLES_NET`、`TOTAL_RECEIVABLES_NET`、`OTHER_RECEIVABLES`、`ACCOUNTS_PAYABLE`：含關係人科目 |
+| 其他資產負債 | `PREPAID_EXPENSES`、`OTHER_CURRENT_ASSETS_TOTAL`、`OTHER_CURRENT_LIABILITIES`、`INTANGIBLES_NET`、`INVESTMENTS_IN_UNCONCSOLIDATE`、`DEFERRED_INCOME_CURRENT`（合約負債）、`PROVISION_F_RISKS`（流動負債準備） |
+| 負債 | `SHORT_TERM_DEBT` = 短期借款 + 一年內到期長期負債；`LONG_TERM_DEBT` = 長期借款 + 應付公司債；`TOTAL_DEBT` 為兩者合計；`NET_DEBT` = 總負債 − 現金 |
+| 損益 | `INCOME_TAX`、`MINORITY_INTEREST_EXP`、`NET_INCOME_BEF_DISC_OPER`、`DISCONTINUED_OPERATIONS`；`EBIT` = 稅前淨利 + 利息費用；`EBITDA` = EBIT + 折舊 + 攤銷 |
+| 現金流 | `CAPITAL_EXPENDITURES`（取得不動產廠房設備，負值）、`FREE_CASH_FLOW` = 營業現金流 + 資本支出、`DEPRECIATION`、`AMORTIZATION`、`CASH_FLOW_DEPRECATION_N_AMORTIZATION`、`ISSUANCE_OF_LONG_TERM_DEBT`、`REDUCTION_OF_LONG_TERM_DEBT` |
+| 比率 | `DEBT_TO_EQUITY`、`DEBT_TO_ASSET`、`LONG_TERM_DEBT_TO_EQUITY`、`LONG_TERM_DEBT_TO_ASSETS`、`CASH_TO_DEBT`；`EBITDA_MARGIN`、`FREE_CASH_FLOW_MARGIN` 以百分比表示 |
+
+鴻海長期負債的半年報、環球晶的攤銷與折舊仍沿用各自已核對的附註路徑。TradingView 的總負債含租賃負債，本站財報沒有該科目；本站財報的股本溢價與未分配盈餘科目也與 TradingView 不一致，例如台積電 2024 年底分別為 337 億與 246 億，因此資本公積與保留盈餘維持財報總額。資產報酬率、權益報酬率、企業價值及其他需要期間平均或市值的欄位尚未推算。
+
 **換股比例。** `request.splits()` 先用已登錄的交易所公告；同一天沒有登錄公告時，改由本站交易所紀錄推算：
 
 - 分割與面額變更取變更前後參考價的整數比，例如國巨 2025 年 8 月 25 日為 4:1。

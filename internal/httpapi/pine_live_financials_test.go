@@ -64,9 +64,15 @@ func livePineEnd() string {
 }
 
 func livePineFields() []string {
-	fields := make([]string, 0, len(pineQuarterlyMetrics))
+	fields := make([]string, 0, len(pineQuarterlyMetrics)+len(pineDerivedFinancials))
 	for field := range pineQuarterlyMetrics {
 		fields = append(fields, field)
+	}
+	if os.Getenv("PINE_LIVE_DERIVED") != "" {
+		fields = fields[:0]
+		for field := range pineDerivedFinancials {
+			fields = append(fields, field)
+		}
 	}
 	sort.Strings(fields)
 	return fields
