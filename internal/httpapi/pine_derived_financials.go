@@ -18,6 +18,17 @@ const (
 	// pineField terms read the site's own series for a supported Pine
 	// financial ID, the same values a script requesting it receives.
 	pineField = "pine-field"
+	// pineIssuedShares terms read the exchange's daily count of issued shares.
+	pineIssuedShares = "TaiwanStockShareholding"
+)
+
+// pineRounding is how TradingView stores a derived ratio.
+type pineRounding int
+
+const (
+	pineSignificant15 pineRounding = iota // 15 significant digits
+	pineMillionsRatio                     // the ratio of the amounts in millions, unrounded
+	pineFixed5                            // 5 decimal places
 )
 
 // pineTerm is one provider line of a derived financial: its statement, its
@@ -37,6 +48,10 @@ type pineDerivedFinancial struct {
 	numerator, denominator []pineTerm
 	scale                  float64
 	unit                   string
+	rounding               pineRounding
+	// periods, when set, is the term whose dates are the reported periods;
+	// otherwise every date of a term is one.
+	periods *pineTerm
 }
 
 func pineLine(dataset, key string) pineTerm         { return pineTerm{dataset, key, 1, false} }
@@ -67,7 +82,7 @@ func pineSumOf(terms ...pineTerm) pineDerivedFinancial {
 }
 
 func pineRatioOf(numerator, denominator []pineTerm, scale float64, unit string) pineDerivedFinancial {
-	return pineDerivedFinancial{numerator, denominator, scale, unit}
+	return pineDerivedFinancial{numerator: numerator, denominator: denominator, scale: scale, unit: unit}
 }
 
 // pineGenericFinancialDefinitions are supported financial IDs whose
@@ -96,7 +111,39 @@ var pineGenericFieldDefinitions = map[string]pineDerivedFinancial{
 	"OPERATING_MARGIN":   pineRatioOf([]pineTerm{pineFieldOf("OPER_INCOME")}, []pineTerm{pineFieldOf("TOTAL_REVENUE")}, 100, "percent"),
 	"NET_MARGIN":         pineRatioOf([]pineTerm{pineFieldOf("NET_INCOME")}, []pineTerm{pineFieldOf("TOTAL_REVENUE")}, 100, "percent"),
 	"DILUTED_NET_INCOME": pineSumOf(pineFieldOf("NET_INCOME")),
+	// Common equity is the equity of the parent's owners, and its ratio to
+	// total assets divides the two amounts in millions: both hold on all 32
+	// quarters of TSMC and MediaTek from 2018 to 2026.
+	"COMMON_EQUITY_TOTAL": pineSumOf(pineCommonEquity...),
+	"EQUITY_TO_ASSET": {numerator: pineCommonEquity, denominator: []pineTerm{pineLine(pineBalance, "TotalAssets")},
+		scale: 1, unit: "ratio", rounding: pineMillionsRatio},
+	// Shares outstanding are the exchange's issued shares on the fiscal close
+	// less the shares the issuer's subsidiaries hold: MediaTek's native count
+	// on every quarter from 2021 Q4 to 2025 Q2 except 2024 Q3 and Q4, where
+	// TradingView repeats the year-earlier count. From 2025 Q3 its count uses
+	// the issued shares in thousands. The exchange's counts start in November
+	// 2021.
+	"TOTAL_SHARES_OUTSTANDING": {numerator: []pineTerm{pineIssued,
+		pineNegatedOptionalLine(pineBalance, "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries")},
+		scale: 1, unit: "shares", periods: &pineEquityPeriods},
+	// Book value per share is common equity per outstanding share to 5 decimal
+	// places, on all 32 quarters of both issuers.
+	"BOOK_VALUE_PER_SHARE": {numerator: []pineTerm{pineFieldOf("COMMON_EQUITY_TOTAL")},
+		denominator: []pineTerm{pineFieldOf("TOTAL_SHARES_OUTSTANDING")}, scale: 1, unit: "TWD/share", rounding: pineFixed5},
 }
+
+var (
+	pineCommonEquity = []pineTerm{pineLine(pineBalance, "Equity"),
+		pineNegatedOptionalLine(pineBalance, "NoncontrollingInterests")}
+	pineIssued        = pineTerm{pineIssuedShares, "NumberOfSharesIssued", 1, false}
+	pineEquityPeriods = pineLine(pineBalance, "Equity")
+)
+
+// pineTSMCDerivedHistory are the fields computed from other fields that also
+// fill TSMC's quarters without a curated value. Its native share count is in
+// thousands, so the share count and book value per share do not.
+var pineTSMCDerivedHistory = map[string]bool{"CURRENT_RATIO": true, "QUICK_RATIO": true, "GROSS_MARGIN": true,
+	"OPERATING_MARGIN": true, "NET_MARGIN": true, "DILUTED_NET_INCOME": true, "COMMON_EQUITY_TOTAL": true, "EQUITY_TO_ASSET": true}
 
 var pineDerivedFinancials = map[string]pineDerivedFinancial{
 	// Balance sheet lines and sums.
@@ -164,8 +211,26 @@ var pineDerivedFinancials = map[string]pineDerivedFinancial{
 // in a trailing-year request takes its quarter-end value.
 func (s *Server) pineDerivedComponent(ctx context.Context, code, end, exchange string, term pineTerm, period string) (map[string]float64, error) {
 	var query string
-	if term.dataset == pineField {
+	switch term.dataset {
+	case pineField:
 		return nil, nil // read by pineFieldComponent
+	case pineIssuedShares:
+		rows, err := s.S.DB.Query(ctx, `SELECT date::text,(payload->>$3)::float8 FROM dataset_records
+			WHERE dataset=$1 AND symbol=$2 AND date<=$4::date AND jsonb_typeof(payload->$3)='number'`, term.dataset, code, term.key, end)
+		if err != nil {
+			return nil, err
+		}
+		defer rows.Close()
+		values := map[string]float64{}
+		for rows.Next() {
+			var date string
+			var value float64
+			if err := rows.Scan(&date, &value); err != nil {
+				return nil, err
+			}
+			values[date] = value
+		}
+		return values, rows.Err()
 	}
 	args := []any{code, end, exchange, term.dataset, term.key}
 	switch {
@@ -242,7 +307,11 @@ func (s *Server) writePineDerivedFinancial(w http.ResponseWriter, r *http.Reques
 func (s *Server) pineDerivedItems(r *http.Request, key pineSeriesKey, exchange, code, end string, derived pineDerivedFinancial) ([]pineEventPoint, error) {
 	components := map[pineTerm]map[string]float64{}
 	dates := map[string]bool{}
-	for _, term := range append(append([]pineTerm{}, derived.numerator...), derived.denominator...) {
+	terms := append(append([]pineTerm{}, derived.numerator...), derived.denominator...)
+	if derived.periods != nil {
+		terms = append([]pineTerm{*derived.periods}, terms...)
+	}
+	for _, term := range terms {
 		if _, done := components[term]; done {
 			continue
 		}
@@ -254,6 +323,9 @@ func (s *Server) pineDerivedItems(r *http.Request, key pineSeriesKey, exchange, 
 			return nil, err
 		}
 		components[term] = values
+		if derived.periods != nil && term != *derived.periods {
+			continue
+		}
 		for date := range values {
 			dates[date] = true
 		}
@@ -282,15 +354,24 @@ func (s *Server) pineDerivedItems(r *http.Request, key pineSeriesKey, exchange, 
 				}
 				continue
 			}
-			// TradingView stores a ratio to 15 significant digits.
-			value, _ = strconv.ParseFloat(strconv.FormatFloat(value/divisor*derived.scale, 'g', 15, 64), 64)
-		} else {
+			switch derived.rounding {
+			case pineMillionsRatio:
+				value = value / 1_000_000 / (divisor / 1_000_000) * derived.scale
+			case pineFixed5:
+				value, _ = strconv.ParseFloat(strconv.FormatFloat(value/divisor*derived.scale, 'f', 5, 64), 64)
+			default:
+				// TradingView stores most ratios to 15 significant digits.
+				value, _ = strconv.ParseFloat(strconv.FormatFloat(value/divisor*derived.scale, 'g', 15, 64), 64)
+			}
+		} else if derived.unit == "TWD" {
 			// TradingView's standardized statements keep each period's amount
 			// in millions: a quarter, a year or a trailing year plots as the
 			// double nearest its exact amount in millions, times a million
 			// (TSMC amortization: 2094.758 million plots as 2094757999.9999998,
 			// a trailing 8416.092 million as 8416092000.000001).
 			value = value / 1_000_000 * 1_000_000 * derived.scale
+		} else {
+			value *= derived.scale
 		}
 		// The anchors of the statement queries: the fiscal close in New York for
 		// quarters, years and trailing years, the next Taipei session for halves.

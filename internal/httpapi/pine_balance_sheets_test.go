@@ -117,6 +117,16 @@ func withoutQuarterlyHalves(result, prior pineBalanceQuery) bool {
 	return next == len(current)
 }
 
+// withNewlyMappedField reports whether a request the archive answered as an
+// unmapped field now reads a field computed from other fields
+// (pineGenericFieldDefinitions).
+func withNewlyMappedField(result, prior pineBalanceQuery) bool {
+	_, computed := pineGenericFieldDefinitions[result.Field]
+	message, _ := prior.Body["error"].(string)
+	return computed && result.Status == 200 && prior.Status == 422 &&
+		(message == "此財報欄位或會計期間尚未對應本站資料" || message == "此商品的普通股權益與期末股本尚未對應本站財報")
+}
+
 func writeBalanceQueries(t *testing.T, path string, queries []pineBalanceQuery) {
 	t.Helper()
 	raw, err := json.Marshal(queries)
@@ -150,7 +160,7 @@ func assertBalanceQuerySnapshot(t *testing.T, name string, queries []pineBalance
 			prior = withReviewedQuarterlyEquity(t, prior, review)
 		}
 		if !reflect.DeepEqual(result, prior) && !reflect.DeepEqual(withMillionsPrecision(result), withMillionsPrecision(prior)) &&
-			!withGenericHistory(result, prior) && !withoutQuarterlyHalves(result, prior) {
+			!withGenericHistory(result, prior) && !withoutQuarterlyHalves(result, prior) && !withNewlyMappedField(result, prior) {
 			// Report every changed request, not only the first.
 			t.Errorf("API differs for %s/%s/%s at %s", result.Ticker, result.Field, result.Period, result.End)
 		}

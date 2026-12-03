@@ -887,7 +887,7 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 	}
 	// TSMC's quarters without a curated value of a field computed from other
 	// fields come from those fields, as for an issuer without curated statements.
-	if ratio, ok := pineGenericFieldDefinitions[key.Field]; ok && tsmc && key.Period != "FH" {
+	if ratio, ok := pineGenericFieldDefinitions[key.Field]; ok && tsmc && key.Period != "FH" && pineTSMCDerivedHistory[key.Field] {
 		derived, err := s.pineDerivedItems(r, key, exchange, code, end, ratio)
 		if err != nil {
 			s.dbError(w, err)

@@ -51,7 +51,8 @@ func TestPineTaiwanBookValue(t *testing.T) {
 			q.Status, q.Body = current.Status, current.Body
 		}
 		status, body := read(q.Ticker, q.Field, q.Period, q.End)
-		if status != q.Status || !reflect.DeepEqual(body, q.Body) {
+		current := pineBalanceQuery{q.Ticker, q.Field, q.Period, q.End, status, body}
+		if (status != q.Status || !reflect.DeepEqual(body, q.Body)) && !withGenericHistory(current, q) && !withNewlyMappedField(current, q) {
 			t.Fatalf("%s %s/%s through %s: %d %+v, want %d %+v", q.Ticker, q.Field, q.Period, q.End, status, body, q.Status, q.Body)
 		}
 		checked++
