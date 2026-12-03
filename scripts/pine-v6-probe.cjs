@@ -13,6 +13,7 @@ const {readFileSync, writeFileSync} = require('node:fs')
 const path = require('node:path')
 const {gunzipSync} = require('node:zlib')
 const {executeChart, withPineBrowser} = require('../web/tests/browser/pine-test-browser.cjs')
+const {nativeDrawings, siteDrawings, compareDrawings} = require('./pine-v6-drawings.cjs')
 
 const testdata = path.resolve(__dirname, '..', 'testdata')
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -78,7 +79,7 @@ async function main() {
     source_sha256: index.source_sha256, window_start: new Date(from).toISOString(), captures: [], rows: []}
   await withPineBrowser(preview, async (page, hash) => {
     report.runtime_sha256 = hash
-    for (const ref of index.captures) {
+    const loaded = index.captures.map(ref => {
       const capture = JSON.parse(gunzipSync(read(ref.file, ref.packed_sha256)))
       assert.equal(capture.source, source)
       const titles = capture.study.plots.map(p => plotTitle(p.title))
@@ -86,10 +87,23 @@ async function main() {
       assert.ok(Object.values(at).every(i => i > 0), 'the probe must plot its bar inputs')
       const bars = capture.rows.map(row => ({time: row[0] * 1000, open: row[at['P:open']], high: row[at['P:high']],
         low: row[at['P:low']], close: row[at['P:close']], volume: row[at['P:volume']], closeTime: row[at['P:time_close']]}))
+      return {ref, capture, titles, bars}
+    })
+    // A request for another timeframe of the chart's symbol reads the native
+    // bars of the probe's capture at that timeframe ("1D" is requested as "D").
+    const feeds = loaded.flatMap(({capture, bars}) => {
+      const resolution = capture.chart.resolution, short = resolution.replace(/^1(?=[DWM]$)/, '')
+      return [...new Set([resolution, short])].map(timeframe => ({symbol: capture.chart.symbol, timeframe, bars}))
+    })
+    const daily = loaded.find(({capture}) => /^1?D$/.test(capture.chart.resolution))
+    for (const {ref, capture, titles, bars} of loaded) {
       const market = {symbol: capture.chart.symbol, session: capture.chart.sessionId ?? 'regular',
         timeframe: capture.chart.resolution, symbolInfo: symbolInfo(capture.chart)}
       const compared = titles.filter(t => !inputs.includes(t))
-      const run = await executeChart(page, source, bars, market, false, compared, [], [], 'static', {}, [], {fullDiagnostic: true, calendars: tradingCalendars(bars)})
+      // A weekly or monthly chart takes its trading days from the daily capture.
+      const days = /^\d*[WM]$/.test(market.timeframe) && daily ? daily.bars : bars
+      const drawn = capture.drawings ? {drawings: true, tables: true, polylines: true, rendering: true} : {}
+      const run = await executeChart(page, source, bars, market, false, compared, feeds.filter(f => f.symbol === market.symbol), [], 'static', {}, [], {fullDiagnostic: true, calendars: tradingCalendars(days), ...drawn})
       const summary = {file: ref.file, symbol: market.symbol, resolution: market.timeframe, bars: bars.length,
         status: run.status, ...(run.message && {message: run.message}), columns: {}}
       if (run.status === 'model' && dump) {
@@ -120,6 +134,8 @@ async function main() {
           }
           summary.columns[title] = stats
         }
+        // The drawings left after the last bar, one column per field.
+        if (capture.drawings) Object.assign(summary.columns, compareDrawings(nativeDrawings(capture), siteDrawings(run, bars)))
       }
       report.captures.push(summary)
       process.stdout.write(`${ref.file}\t${run.status}\t${Object.values(summary.columns).filter(c => c.differences).length} differing columns\n`)
@@ -136,7 +152,7 @@ async function main() {
   process.stdout.write(JSON.stringify({rows: report.rows.length, passed: report.rows.filter(r => r.passed).length}) + '\n')
   for (const row of report.rows.filter(r => !r.passed)) {
     const firsts = report.captures.flatMap(c => row.columns.map(t => [t, c.columns[t]?.first, c.columns[t]?.maxRelative]))
-      .filter(([, f]) => f).map(([t, f, m]) => `${t} @${f.time.slice(0, 10)} native=${f.native} site=${f.site}${m ? ' rel=' + m.toExponential(2) : ''}`)
+      .filter(([, f]) => f).map(([t, f, m]) => `${t}${f.time ? ' @' + f.time.slice(0, 10) : ''} native=${JSON.stringify(f.native)} site=${JSON.stringify(f.site)}${m ? ' rel=' + m.toExponential(2) : ''}`)
     process.stdout.write(`FAIL ${row.name}: ${firsts.join(' | ')}\n`)
   }
 }

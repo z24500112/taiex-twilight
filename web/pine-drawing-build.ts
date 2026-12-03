@@ -59,6 +59,22 @@ export function adaptLegacyDrawingValues(source:string) {
 
 export function adaptPineDrawingValues(source:string) {
   source=adaptBoxCoordinates(source)
+  // TradingView v6 keeps up to five linefills over max_lines_count, like its
+  // lines (see the collection threshold in pine-worker-build.ts). Measured on
+  // every bar of the native v6 drawings probe
+  // (testdata/pine-tv-taiwan-v6-drawings-20261203).
+  source=replace(source,'let i=this._linefills.filter(r=>!r._deleted).length-e;',
+    'let i=this._linefills.filter(r=>!r._deleted).length-e;if(this.context.pineVersion===6&&e>0&&i<=5)return;')
+  // A linefill outlives a line that the collector deletes (linefill.all still
+  // lists it), but the chart has no line to fill from and draws nothing.
+  source=replace(source,'const i=this._linefills.map(s=>s.toPlotData())',
+    'const i=this._linefills.filter(s=>this.context.pineVersion!==6||!s.line1?._deleted&&!s.line2?._deleted).map(s=>s.toPlotData())')
+  // v6 defaults of the native drawings: box text is white, and a table cell
+  // without text_color or text_size uses color.black (#363A45) at size.auto.
+  source=replace(source,'_createBox(e,i,r,n,s="bi",a="none",o="#2962ff",l="style_solid",c=1,u="#2962ff",h="",p="#000000"',
+    '_createBox(e,i,r,n,s="bi",a="none",o="#2962ff",l="style_solid",c=1,u="#2962ff",h="",p=this.context.pineVersion===6?"#ffffff":"#000000"')
+  source=replace(source,',l=e[6]??l,c=e[7]??c,u=e[8]??u,h=e[9]??h,p=e[10]??p,',
+    ',l=e[6]??(this.context.pineVersion===6?"#363a45":l),c=e[7]??c,u=e[8]??u,h=e[9]??(this.context.pineVersion===6?"auto":h),p=e[10]??p,')
   for(const [members,first,last] of [
     [values.line,'solid','arrow_both'],[values.label,'label_down','text_outline'],
   ] as const) {
@@ -216,6 +232,14 @@ function adaptBoxCoordinates(source:string) {
 }
 
 export function adaptVelaDrawingValues(source:string) {
+  // label.set_text_formatting reaches the chart like a box's or a cell's.
+  source=replace(source,`      tooltip: tip && tip.length > 0 ? tip : void 0,
+      fontFamily: normFont(o.text_font_family),
+      overlay: o.force_overlay === true`,`      tooltip: tip && tip.length > 0 ? tip : void 0,
+      fontFamily: normFont(o.text_font_family),
+      bold: (asString(o.text_formatting) ?? "").toLowerCase().includes("bold"),
+      italic: (asString(o.text_formatting) ?? "").toLowerCase().includes("italic"),
+      overlay: o.force_overlay === true`)
   const raw='(asString(raw) ?? "").toLowerCase()'
   const named=(group:string,expression:string)=>'stockDrawingValue("'+group+'",'+expression+')'
   source=replace(source,'function lineStyleOf(raw) {\n  const s = '+raw,'function lineStyleOf(raw) {\n  const s = '+named('line',raw))

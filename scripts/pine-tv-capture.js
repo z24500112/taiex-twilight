@@ -45,6 +45,39 @@ window.__pineCapture = {
       dividendsAdjustment: props.dividendsAdjustment.value(), backAdjustment: props.backAdjustment.value(),
       settlementAsClose: props.settlementAsClose?.value(), sessionId: props.sessionId?.value()}
   },
+  // The script's drawings after its last bar, as the chart holds them: every
+  // line, label, box, table, table cell, linefill and polyline with its raw
+  // fields. Colors are indexes into the study palette (or ARGB integers when the
+  // study is isRGB); x coordinates are indexes into graphics._indexes, which
+  // hold time scale positions of the main series (firstIndex is bar 0 when the
+  // chart shows the full history).
+  drawings(study) {
+    const so = study._study, graphics = so.graphics(), collection = graphics._primitivesCollection
+    const plain = value => JSON.parse(JSON.stringify(value, (k, v) => v instanceof Map ? Object.fromEntries(v) : v))
+    const collect = (node, path, list) => {
+      if (!node || typeof node !== 'object') return
+      if (node._primitivesDataById) {
+        const byId = node._primitivesDataById
+        for (const data of byId instanceof Map ? byId.values() : Object.values(byId)) list.push({...plain(data), path})
+        return
+      }
+      if (node instanceof Map) for (const [key, value] of node) collect(value, path + '/' + key, list)
+    }
+    const kinds = {}
+    for (const kind of ['dwglines', 'dwglabels', 'dwgboxes', 'dwgtables', 'dwgtablecells', 'dwglinefills', 'dwgpolylines']) {
+      const list = []
+      collect(collection[kind], '', list)
+      kinds[kind] = list
+    }
+    const palette = []
+    try {
+      const colors = so.properties().childs().palettes.childs().palette_common.childs().colors.childs()
+      for (const key of Object.keys(colors).filter(k => /^\d+$/.test(k))) palette[Number(key)] = colors[key].childs().color.value()
+    } catch { /* a study without drawings has no palette */ }
+    const bars = this.chart()._chartWidget.model().mainSeries().bars()
+    return {isRGB: so.metaInfo().isRGB ?? false, palette, indexes: Array.from(graphics._indexes ?? []),
+      firstIndex: bars.firstIndex(), lastIndex: bars.lastIndex(), ...kinds}
+  },
   async run({name, source, resume = false}) {
     // A resumed or repeated save may omit the source of the previous run.
     if (!source && resume) source = this.lastSource, name = name ?? this.lastName
@@ -77,6 +110,7 @@ window.__pineCapture = {
       seriesBars: series.bars.length, study: {title, id: study._study.id?.(), inputs: study.getInputValues(), plots,
         pine: meta.pine ?? null, shortDescription: meta.shortDescription ?? null},
       source, console: this.consoleLines().slice(before), rows}
+    if (Object.keys(meta.graphics ?? {}).some(kind => kind.startsWith('dwg'))) capture.drawings = this.drawings(study)
     const blob = new Blob([JSON.stringify(capture)], {type: 'application/json'})
     const link = document.createElement('a')
     link.href = URL.createObjectURL(blob)

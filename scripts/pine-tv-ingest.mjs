@@ -24,7 +24,7 @@ if (!file) { process.stderr.write('Usage: node scripts/pine-tv-ingest.mjs <captu
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const raw = readFileSync(file)
 const capture = JSON.parse(raw.toString('utf8'))
-if (capture.tool !== 'pine-tv-capture' || !/^[\w.-]+\.json$/.test(capture.name)) throw Error('not a Pine capture')
+if (capture.tool !== 'pine-tv-capture' || !/^[\w.-]+$/.test(capture.name)) throw Error('not a Pine capture')
 const base = capture.name.replace(/\.json$/, '')
 const program = `${base}.pine`
 const programPath = resolve(root, 'testdata', program)
@@ -58,6 +58,25 @@ for (const {title: escaped} of capture.study.plots) {
   const key = `${kind}|${name}`
   if (!rows.has(key)) rows.set(key, {kind, name, columns: []})
   rows.get(key).columns.push(title)
+}
+
+// A probe can name further columns of a row in its source, one comment line
+// per row: "// @check [Kind/]name column ...". A column is a plot title or a
+// field of the drawings the probe leaves after its last bar, as "@lines.color"
+// (see scripts/pine-v6-drawings.cjs).
+const titles = new Set(capture.study.plots.map(p => plotTitle(p.title)))
+for (const line of source.split('\n')) {
+  const match = /^\/\/ @check (?:(\w+)\/)?(\S+) (.+)$/.exec(line.trim())
+  if (!match) continue
+  const kind = match[1] ?? 'Functions', name = match[2]
+  if (!known(kind).has(name)) throw Error(`@check names no v6 ${kind} entry: ${name}`)
+  const key = `${kind}|${name}`
+  if (!rows.has(key)) rows.set(key, {kind, name, columns: []})
+  for (const column of match[3].trim().split(/\s+/)) {
+    if (!column.startsWith('@') && !titles.has(column)) throw Error(`@check ${name}: no plot titled ${column}`)
+    if (column.startsWith('@') && !capture.drawings) throw Error(`@check ${name}: the capture holds no drawings`)
+    if (!rows.get(key).columns.includes(column)) rows.get(key).columns.push(column)
+  }
 }
 
 const indexPath = resolve(root, 'testdata', `${base}.json`)

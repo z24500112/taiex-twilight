@@ -565,10 +565,13 @@ export async function workerBundle() {
         contents=contents.replace(enumNames,'"barmerge","scale","settlement_as_close","earnings","dividends","splits"])')
         // The v5 drawing probe collects in batches. Only move the collection
         // threshold; PineTS still marks the oldest active IDs up to the limit.
-        for (const kind of ['lines','labels']) {
+        // The native v6 drawings probe keeps the same five-drawing allowance
+        // for lines, labels and boxes on every historical bar.
+        for (const kind of ['lines','labels','boxes']) {
           const liveCount='i=this._'+kind+'.filter(r=>!r._deleted);if(i.length>e)'
           if(contents.split(liveCount).length!==2)throw Error('Revalidate PineTS '+kind+' drawing collection')
-          const threshold='e+(this.context.pineVersion===5&&e>0?5:0)'
+          const versions=kind==='boxes'?'this.context.pineVersion===6':'(this.context.pineVersion===5||this.context.pineVersion===6)'
+          const threshold='e+('+versions+'&&e>0?5:0)'
           contents=contents.replace(liveCount,liveCount.replace('i.length>e','i.length>'+threshold))
         }
         const timeCall='const i=wu(e),r=ye(i,ny,sy),n=r.bars_back??0'

@@ -1,0 +1,280 @@
+//@version=6
+indicator("P v6 drawings", overlay=true, precision=16, calc_bars_count=10000, max_lines_count=60, max_labels_count=30, max_boxes_count=30, max_polylines_count=4)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+k = bar_index % 6
+pt(int offset, float price) => chart.point.from_index(bar_index + offset, price)
+
+ln = line.new(bar_index - 4, low, bar_index, high, color = color.red, width = 1)
+switch k
+    1 =>
+        line.set_x1(ln, bar_index - 7)
+        line.set_y1(ln, open)
+        line.set_color(ln, color.new(color.blue, 30))
+        line.set_style(ln, line.style_dotted)
+    2 =>
+        line.set_x2(ln, bar_index + 2)
+        line.set_y2(ln, close)
+        line.set_width(ln, 3)
+        line.set_extend(ln, extend.left)
+    3 =>
+        line.set_xy1(ln, bar_index - 2, hl2)
+        line.set_xy2(ln, bar_index + 1, ohlc4)
+        line.set_style(ln, line.style_arrow_both)
+    4 =>
+        line.set_first_point(ln, pt(-6, low))
+        line.set_second_point(ln, pt(-1, high))
+        line.set_extend(ln, extend.both)
+    5 =>
+        line.set_xloc(ln, time[3], time, xloc.bar_time)
+        line.set_color(ln, #FF9800)
+        line.set_style(ln, line.style_arrow_right)
+plot(line.get_x1(ln), "L:get_x1")
+plot(line.get_y1(ln), "L:get_y1")
+plot(line.get_x2(ln), "L:get_x2")
+plot(line.get_y2(ln), "L:get_y2")
+plot(k == 5 ? na : line.get_price(ln, bar_index - 1), "L:get_price")
+lineCopy = line.copy(ln)
+line.set_y1(lineCopy, low - 1)
+plot(line.get_y1(lineCopy), "L:copy")
+if k % 2 == 0
+    line.delete(lineCopy)
+float lineSum = 0.0
+for l in line.all
+    lineSum += line.get_y1(l)
+plot(lineSum, "L:delete")
+plot(array.size(line.all), "LV:all")
+
+lb = label.new(bar_index, high, str.tostring(close), color = color.blue, textcolor = color.white, style = label.style_label_down, size = size.small)
+switch k
+    0 =>
+        label.set_xy(lb, bar_index - 1, low)
+        label.set_style(lb, label.style_label_up)
+        label.set_textalign(lb, text.align_left)
+    1 =>
+        label.set_x(lb, bar_index - 2)
+        label.set_y(lb, open)
+        label.set_color(lb, color.new(color.purple, 40))
+        label.set_size(lb, size.large)
+    2 =>
+        label.set_text(lb, "k2 " + str.tostring(volume))
+        label.set_textcolor(lb, color.yellow)
+        label.set_tooltip(lb, "tip " + str.tostring(bar_index))
+    3 =>
+        label.set_point(lb, pt(-3, hl2))
+        label.set_text_font_family(lb, font.family_monospace)
+        label.set_text_formatting(lb, text.format_bold)
+    4 =>
+        label.set_yloc(lb, yloc.abovebar)
+        label.set_style(lb, label.style_circle)
+    5 =>
+        label.set_xloc(lb, time[2], xloc.bar_time)
+        label.set_yloc(lb, yloc.belowbar)
+        label.set_style(lb, label.style_triangleup)
+plot(label.get_x(lb), "LB:get_x")
+plot(label.get_y(lb), "LB:get_y")
+plot(str.length(label.get_text(lb)), "LB:get_text")
+labelCopy = label.copy(lb)
+label.set_y(labelCopy, low - 2)
+plot(label.get_y(labelCopy), "LB:copy")
+if k % 2 == 1
+    label.delete(labelCopy)
+float labelSum = 0.0
+for l in label.all
+    labelSum += label.get_x(l)
+plot(labelSum, "LB:delete")
+plot(array.size(label.all), "LBV:all")
+
+bx = box.new(bar_index - 3, high, bar_index, low, border_color = color.green, bgcolor = color.new(color.green, 80), text = "B" + str.tostring(bar_index))
+switch k
+    0 =>
+        box.set_left(bx, bar_index - 5)
+        box.set_top(bx, high + 1)
+        box.set_bgcolor(bx, color.new(color.red, 70))
+        box.set_text_halign(bx, text.align_left)
+    1 =>
+        box.set_right(bx, bar_index + 2)
+        box.set_bottom(bx, low - 1)
+        box.set_border_color(bx, color.navy)
+        box.set_border_style(bx, line.style_dashed)
+        box.set_text_valign(bx, text.align_top)
+    2 =>
+        box.set_lefttop(bx, bar_index - 4, open)
+        box.set_rightbottom(bx, bar_index + 1, close)
+        box.set_border_width(bx, 3)
+        box.set_extend(bx, extend.right)
+        box.set_text_size(bx, size.large)
+    3 =>
+        box.set_top_left_point(bx, pt(-6, high))
+        box.set_bottom_right_point(bx, pt(-2, low))
+        box.set_text(bx, "T" + str.tostring(close))
+        box.set_text_color(bx, color.orange)
+        box.set_text_wrap(bx, text.wrap_auto)
+    4 =>
+        box.set_text_font_family(bx, font.family_monospace)
+        box.set_text_formatting(bx, text.format_italic)
+        box.set_border_style(bx, line.style_dotted)
+    5 =>
+        box.set_xloc(bx, time[4], time, xloc.bar_time)
+        box.set_extend(bx, extend.both)
+plot(box.get_left(bx), "BX:get_left")
+plot(box.get_top(bx), "BX:get_top")
+plot(box.get_right(bx), "BX:get_right")
+plot(box.get_bottom(bx), "BX:get_bottom")
+boxCopy = box.copy(bx)
+box.set_top(boxCopy, high + 2)
+plot(box.get_top(boxCopy), "BX:copy")
+if k % 3 == 0
+    box.delete(boxCopy)
+float boxSum = 0.0
+for b in box.all
+    boxSum += box.get_top(b)
+plot(boxSum, "BX:delete")
+plot(array.size(box.all), "BXV:all")
+
+upper = line.new(bar_index - 2, high, bar_index, high, color = color.lime)
+lower = line.new(bar_index - 2, low, bar_index, low, color = color.fuchsia)
+lf = linefill.new(upper, lower, color.new(color.aqua, 70))
+if k % 2 == 0
+    linefill.set_color(lf, color.new(color.olive, 60))
+plot(line.get_y1(linefill.get_line1(lf)), "LF:get_line1")
+plot(line.get_y1(linefill.get_line2(lf)), "LF:get_line2")
+if k == 3
+    linefill.delete(lf)
+plot(array.size(linefill.all), "LFV:all")
+
+if bar_index >= 20 and bar_index % 20 == 0
+    points = array.new<chart.point>()
+    for i = 0 to 4
+        points.push(chart.point.from_index(bar_index - i * 2, i % 2 == 0 ? high[i * 2] : low[i * 2]))
+    shape = polyline.new(points, curved = bar_index % 60 == 20, closed = bar_index % 40 == 0, line_color = color.purple, fill_color = color.new(color.purple, 85), line_style = line.style_dashed, line_width = 2)
+    if bar_index % 100 == 0
+        polyline.delete(shape)
+plot(array.size(polyline.all), "PLV:all")
+
+var tb = table.new(position.top_right, 3, 3, bgcolor = color.silver, frame_color = color.black, frame_width = 1, border_color = color.gray, border_width = 1)
+var td = table.new(position.bottom_left, 2, 2)
+var te = table.new(position.top_left, 1, 1)
+if barstate.islast
+    table.cell(tb, 0, 0, "close", text_color = color.red, bgcolor = color.yellow, text_size = size.small, tooltip = "c")
+    table.cell(tb, 1, 0, str.tostring(close), width = 10, height = 5)
+    table.cell(tb, 0, 1, "x")
+    table.cell_set_text(tb, 0, 1, "volume")
+    table.cell_set_text_color(tb, 0, 1, color.blue)
+    table.cell_set_bgcolor(tb, 0, 1, color.new(color.green, 50))
+    table.cell_set_width(tb, 0, 1, 8)
+    table.cell_set_height(tb, 0, 1, 4)
+    table.cell_set_text_halign(tb, 0, 1, text.align_left)
+    table.cell_set_text_valign(tb, 0, 1, text.align_bottom)
+    table.cell_set_text_size(tb, 0, 1, size.large)
+    table.cell_set_tooltip(tb, 0, 1, "vol")
+    table.cell_set_text_font_family(tb, 0, 1, font.family_monospace)
+    table.cell_set_text_formatting(tb, 0, 1, text.format_bold)
+    table.cell(tb, 1, 1, str.tostring(volume))
+    table.cell(tb, 0, 2, "merged")
+    table.merge_cells(tb, 0, 2, 2, 2)
+    table.set_bgcolor(tb, color.new(color.white, 10))
+    table.set_border_color(tb, color.maroon)
+    table.set_border_width(tb, 2)
+    table.set_frame_color(tb, color.teal)
+    table.set_frame_width(tb, 3)
+    table.set_position(tb, position.middle_right)
+    table.cell(td, 0, 0, "gone")
+    table.cell(td, 1, 1, "kept")
+    table.clear(td, 0, 0, 0, 0)
+    table.cell(te, 0, 0, "deleted")
+    table.delete(te)
+plot(array.size(table.all), "TBV:all")
+// The rows each final drawing field also checks (scripts/pine-tv-ingest.mjs).
+// @check line.new @lines.x1 @lines.y1 @lines.x2 @lines.y2 @lines.color @lines.width
+// @check line.set_x1 L:get_x1 @lines.x1
+// @check line.set_y1 L:get_y1 @lines.y1
+// @check line.set_x2 L:get_x2 @lines.x2
+// @check line.set_y2 L:get_y2 @lines.y2
+// @check line.set_xy1 L:get_x1 L:get_y1 @lines.x1 @lines.y1
+// @check line.set_xy2 L:get_x2 L:get_y2 @lines.x2 @lines.y2
+// @check line.set_first_point L:get_x1 L:get_y1 @lines.x1 @lines.y1
+// @check line.set_second_point L:get_x2 L:get_y2 @lines.x2 @lines.y2
+// @check line.set_xloc L:get_x1 L:get_x2 @lines.x1 @lines.x2
+// @check line.set_color @lines.color
+// @check line.set_style @lines.style
+// @check line.set_width @lines.width
+// @check line.set_extend @lines.extend
+// @check line.copy @lines.y1
+// @check Variables/line.all @lines.count
+// @check label.new @labels.x @labels.y @labels.text @labels.color @labels.textcolor @labels.style @labels.size
+// @check label.set_x LB:get_x @labels.x
+// @check label.set_y LB:get_y @labels.y
+// @check label.set_xy LB:get_x LB:get_y @labels.x @labels.y
+// @check label.set_point LB:get_x LB:get_y @labels.x @labels.y
+// @check label.set_xloc LB:get_x @labels.x
+// @check label.set_yloc @labels.yloc
+// @check label.set_text LB:get_text @labels.text
+// @check label.set_color @labels.color
+// @check label.set_textcolor @labels.textcolor
+// @check label.set_style @labels.style
+// @check label.set_size @labels.size
+// @check label.set_textalign @labels.textalign
+// @check label.set_tooltip @labels.tooltip
+// @check label.set_text_font_family @labels.font
+// @check label.set_text_formatting @labels.format
+// @check label.copy @labels.y
+// @check Variables/label.all @labels.count
+// @check box.new @boxes.left @boxes.top @boxes.right @boxes.bottom @boxes.borderColor @boxes.bgColor @boxes.text @boxes.textColor
+// @check box.set_left BX:get_left @boxes.left
+// @check box.set_top BX:get_top @boxes.top
+// @check box.set_right BX:get_right @boxes.right
+// @check box.set_bottom BX:get_bottom @boxes.bottom
+// @check box.set_lefttop BX:get_left BX:get_top @boxes.left @boxes.top
+// @check box.set_rightbottom BX:get_right BX:get_bottom @boxes.right @boxes.bottom
+// @check box.set_top_left_point BX:get_left BX:get_top @boxes.left @boxes.top
+// @check box.set_bottom_right_point BX:get_right BX:get_bottom @boxes.right @boxes.bottom
+// @check box.set_xloc BX:get_left BX:get_right @boxes.left @boxes.right
+// @check box.set_bgcolor @boxes.bgColor
+// @check box.set_border_color @boxes.borderColor
+// @check box.set_border_style @boxes.borderStyle
+// @check box.set_border_width @boxes.borderWidth
+// @check box.set_extend @boxes.extend
+// @check box.set_text @boxes.text
+// @check box.set_text_color @boxes.textColor
+// @check box.set_text_size @boxes.textSize
+// @check box.set_text_halign @boxes.hAlign
+// @check box.set_text_valign @boxes.vAlign
+// @check box.set_text_wrap @boxes.wrap
+// @check box.set_text_font_family @boxes.font
+// @check box.set_text_formatting @boxes.format
+// @check box.copy @boxes.top
+// @check Variables/box.all @boxes.count
+// @check linefill.new @linefills.color @linefills.line1 @linefills.line2
+// @check linefill.set_color @linefills.color
+// @check linefill.delete LFV:all
+// @check Variables/linefill.all @linefills.count
+// @check polyline.new @polylines.points @polylines.curved @polylines.closed @polylines.lineColor @polylines.fillColor @polylines.lineWidth @polylines.lineStyle
+// @check polyline.delete PLV:all @polylines.count
+// @check Variables/polyline.all @polylines.count
+// @check table.new @tables.count @tables.position @tables.rows @tables.columns
+// @check table.cell @cells.text @cells.width @cells.height @cells.textColor @cells.bgColor @cells.textSize @cells.tooltip
+// @check table.cell_set_text @cells.text
+// @check table.cell_set_text_color @cells.textColor
+// @check table.cell_set_bgcolor @cells.bgColor
+// @check table.cell_set_width @cells.width
+// @check table.cell_set_height @cells.height
+// @check table.cell_set_text_halign @cells.hAlign
+// @check table.cell_set_text_valign @cells.vAlign
+// @check table.cell_set_text_size @cells.textSize
+// @check table.cell_set_tooltip @cells.tooltip
+// @check table.cell_set_text_font_family @cells.font
+// @check table.cell_set_text_formatting @cells.format
+// @check table.merge_cells @cells.count @cells.colspan @cells.rowspan
+// @check table.clear @cells.count @cells.text
+// @check table.delete @tables.count TBV:all
+// @check table.set_position @tables.position
+// @check table.set_bgcolor @tables.bgColor
+// @check table.set_border_color @tables.borderColor
+// @check table.set_border_width @tables.borderWidth
+// @check table.set_frame_color @tables.frameColor
+// @check table.set_frame_width @tables.frameWidth

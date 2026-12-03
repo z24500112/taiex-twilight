@@ -258,7 +258,7 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
         if (captureInputs && m.value.inputs.some(i=>i.pineActiveId !== undefined)) inputs = m.value.inputs
         if(captureInputFrames)model=m.value
         if(captureLogs)logFrames.push(logs.length)
-        if (captureDrawings) drawings = {lines:m.value.lines,boxes:m.value.boxes}
+        if (captureDrawings) drawings = {lines:m.value.lines,boxes:m.value.boxes,linefills:m.value.linefills??[]}
         if (capturePolylines) polylines = m.value.polylines ?? []
         if (captureTables) tables = m.value.tables??[]
         if (captureRendering) rendering = {labels:m.value.labels??[], fills:m.value.fills, anchorTime:m.value.anchorTime,

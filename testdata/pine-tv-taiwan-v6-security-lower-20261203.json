@@ -1,0 +1,67 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-security-lower-20261203.pine",
+  "source_sha256": "5308fd109f05097d485dff6c5af67eafbff133692304e5cc3f11709dc831d7f1",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-security-lower-20261203-1D.json.gz",
+      "packed_sha256": "e0115f6ba7f449817be2a7dfd378d16d1a701512b978f6feeae30fa43bb7f4ff",
+      "json_sha256": "e73f4d93c4e0d6d814ad5b48e763e4e93ac2515c7d08a0a6d361f52672e3a5f2",
+      "captured": "2026-12-03T14:13:48.559Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 17,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-security-lower-20261203-60.json.gz",
+      "packed_sha256": "932c4beb0cc1fcec1c9e45beaa756ee7021f869e063d4b4cf1986353dc9620aa",
+      "json_sha256": "663ceaebb550b73da3ba74a0b3298e4a5f0a7320a5cc050909804c7ebd673ee9",
+      "captured": "2026-12-03T14:14:02.811Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 10000,
+      "plots": 17,
+      "first": "2018-09-11",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "request.security_lower_tf",
+      "columns": [
+        "R:security_lower_tf size",
+        "R:security_lower_tf first",
+        "R:security_lower_tf last",
+        "R:security_lower_tf volume",
+        "R:security_lower_tf first time",
+        "R:security_lower_tf last time",
+        "R:security_lower_tf ignore",
+        "R:security_lower_tf hl2"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "request.security",
+      "columns": [
+        "R:security lower close",
+        "R:security lower highest",
+        "R:security lower time"
+      ]
+    }
+  ]
+}

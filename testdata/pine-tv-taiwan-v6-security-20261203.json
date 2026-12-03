@@ -1,0 +1,101 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-security-20261203.pine",
+  "source_sha256": "7e5ebf6501f79e04eae8bca781964df8af59f10b585595655d2ca4a1ea511509",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-security-20261203-1D.json.gz",
+      "packed_sha256": "3b8eae7b946b9a44b01a0f66c3a75bb8fb558a66a630e486fca7dc8da27ad710",
+      "json_sha256": "a8376d2c3a553ca8f5e17a38305254fa8e4665f9af00ae696983b417f160310a",
+      "captured": "2026-12-03T14:10:16.537Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 23,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-security-20261203-1W.json.gz",
+      "packed_sha256": "316b78e22b4fab06e6a76afa7ff1329a13622ab881c77e340f9da83401b0e973",
+      "json_sha256": "32558ca390bab44599f0101a960ce6c66d5147496f46f9ea3f96cddba3a159f6",
+      "captured": "2026-12-03T14:10:31.476Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1W",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 1661,
+      "plots": 23,
+      "first": "1994-09-05",
+      "last": "2026-11-30",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-security-20261203-1M.json.gz",
+      "packed_sha256": "d15ca6e612122b3cd91045a1f92007b427510d1d7e54aae84f7d7f0dcf91dcae",
+      "json_sha256": "ce39b2608365d634c5bb1cb58a4a45585e03ea08bff2c93a68a3988b1a95b9c3",
+      "captured": "2026-12-03T14:10:44.610Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1M",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 388,
+      "plots": 23,
+      "first": "1994-09-01",
+      "last": "2026-12-01",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-security-20261203-60.json.gz",
+      "packed_sha256": "8a7abc1f9c2df9b5b7d9163bc2e92dccda78efcc874f192ebbe01887275f2b22",
+      "json_sha256": "eacd13775c80072f5077aa074f1ca2471d18fc08c81076e4dab2d69e1102a391",
+      "captured": "2026-12-03T14:11:02.288Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 10000,
+      "plots": 23,
+      "first": "2018-09-11",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "request.security",
+      "columns": [
+        "R:security weekly close",
+        "R:security weekly lookahead",
+        "R:security weekly gaps",
+        "R:security weekly confirmed",
+        "R:security weekly sma",
+        "R:security weekly time",
+        "R:security weekly time_close",
+        "R:security weekly bar_index",
+        "R:security weekly tuple open",
+        "R:security weekly tuple high",
+        "R:security monthly high",
+        "R:security monthly rsi",
+        "R:security monthly gaps",
+        "R:security daily close",
+        "R:security daily change",
+        "R:security daily gaps",
+        "R:security chart close"
+      ]
+    }
+  ]
+}

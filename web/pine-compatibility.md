@@ -12,6 +12,23 @@
 
 逐棒數值驗收以被核對 K 棒的台灣交易日為準，從 **2021 年 1 月 1 日（含）至選定分析日（含）**。個股、週期或資料源較晚開始收錄時，從實際收錄日起核對。2021 年以前的 K 棒保留作歷史參考。若區間內的輸出依賴前收、均線暖機或上期財報，須確認兩邊有相同的前期輸入。缺少時將受影響的日期和輸出列為待驗證。
 
+#### v6 原生探針
+
+每個主題一份 v6 原稿（`testdata/pine-tv-taiwan-v6-<主題>-20261203.pine`），逐棒 plot 自己的開高低收量與收盤時間，以及受測函式的輸出。`scripts/pine-tv-capture.js` 在「Pine 相容性驗證」版面原樣執行原稿，存下每根 K 棒的原生輸出；有繪圖物件時，另存最後一根之後圖上的線、標籤、方框、表格、linefill 與 polyline。`scripts/pine-tv-ingest.mjs` 把擷取檔與索引存進 testdata，原稿中的 `// @check` 註解可為一列另指定 plot 或繪圖欄位。`scripts/pine-v6-probe.cjs` 以相同 K 棒在本站引擎重播：同一索引其他週期的擷取當作 `request.security` 的來源行情，最後的繪圖狀態依 `scripts/pine-v6-drawings.cjs` 換成相同表示（bar_index 座標、RRGGBBAA 顏色、Pine 常數名稱）後逐欄比對。報告綁定建置的 runtime 雜湊，由 `web/scripts/pine-probe-certificates.mjs` 換算成逐項證書。
+
+跨週期探針在台積電日、週、月與 60 分 K 執行 `request.security` 的週、月、日請求（含 `lookahead`、`gaps`、元組、`bar_index`、`time_close` 與指標運算），17 欄逐棒一致。`request.security_lower_tf` 與日 K 請求 60 分資料另成一支探針，日 K 與 60 分 K 的 11 欄逐棒一致。同一圖表只載入近期 K 棒時，原生腳本也只從圖上第一根開始計算，所以擷取前須先載入完整歷史。
+
+繪圖探針在日 K 與 60 分 K 每根建立並修改線、標籤、方框與 linefill，逐棒 plot 各 getter，並在最後一根設定表格與 polyline。比對找出並修正了：
+
+- **物件上限：** 原生的線、標籤、方框與 linefill（上限取 `max_lines_count`）最多保留上限加 5 個；第六個多出的物件建立時，刪除最舊的存活物件直到回到上限。7,859 根日 K 的每根數量都吻合。
+- **linefill：** 線被回收後，linefill 仍留在 `linefill.all`，但圖上不再畫出。
+- **預設值：** 方框文字預設為白色；表格儲存格文字預設為 `color.black`（#363A45）、字級 `size.auto`。
+- **標籤格式：** `label.set_text_formatting` 的粗體與斜體會帶到圖上。
+
+106 列中 100 列在兩個週期都一致。
+
+**待驗證：最後一根的回收。** 最後一根若接在定期 `*.delete()` 之後，原生回收的門檻與回收後的數量會一起提高。在最後一根連續建立 14 條線實測，每 2 根刪一次時兩者都提高 4（上限 20 與 60 皆同）；每 6 根刪一到兩次時不變；前一根多刪一次時提高 1。歷史 K 棒不受影響，規則尚未確定，所以 `line.all`、`label.all`、`linefill.all`、`line.delete`、`label.delete` 與 `linefill.delete` 仍待驗證。影響範圍是最後一根仍保留的舊物件數量，最新的物件與其屬性一致。
+
 #### 跨股 60 分鐘陣列與暖機
 
 2026 年 12 月 3 日在 TradingView 的「Pine 相容性驗證」版面原樣執行一份 v6 腳本，讀回編輯器原稿，並匯出台積電（2330）、富邦 NASDAQ ETF（00662）及同泰（3321）各九種週期的 Pine Logs。三檔各重取一次日線，共保留 30 個 CSV。三組日線重測共有 4,291 根已收 K 棒，兩次的逐棒行情與腳本輸出均一致。盤中更新另存於原始日誌。[原稿、圖表設定及原生檔案索引](../testdata/pine-tv-taiwan-hourly-arrays-20261203.json) · [原生 Pine Logs](../testdata/pine-tv-taiwan-hourly-arrays-20261203-logs.json.gz)
