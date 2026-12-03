@@ -1,0 +1,25 @@
+//@version=6
+indicator("P legend inputs", shorttitle="LEG", overlay=true)
+enum Side
+    up = "向上"
+    down = "向下"
+i_int = input.int(20, "整數")
+i_float = input.float(1.5, "小數")
+i_bool = input.bool(true, "布林")
+i_str = input.string("abc", "字串")
+i_opt = input.string("B", "選項", options=["A", "B"])
+i_color = input.color(color.red, "顏色")
+i_src = input.source(close, "來源")
+i_tf = input.timeframe("60", "週期")
+i_sym = input.symbol("TWSE:2317", "商品")
+i_sess = input.session("0900-1330", "時段")
+i_price = input.price(1000, "價格")
+i_time = input.time(timestamp("2026-01-05"), "時間")
+i_text = input.text_area("多行", "文字區")
+i_enum = input.enum(Side.down, "列舉")
+i_none = input.int(7, "不顯示", display=display.none)
+i_dw = input.int(8, "資料視窗", display=display.data_window)
+i_sl = input.int(9, "狀態列", display=display.status_line)
+i_plain = input(5, "通用")
+i_plainsrc = input(hl2, "通用來源")
+plot(close + i_int + i_float + i_none + i_dw + i_sl + i_plain + i_plainsrc * 0 + i_src * 0 + i_price * 0 + (i_bool ? 0 : 1) + str.length(i_str + i_opt + i_tf + i_sym + i_sess + i_text + str.tostring(i_enum)) * 0 + i_time * 0, "值", color=i_color)

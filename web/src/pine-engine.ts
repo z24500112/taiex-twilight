@@ -4,6 +4,7 @@ import type {SessionDate} from './pine-periods'
 import type { PineEventPoint } from './pine-events'
 import type { WatchPineSeries } from './pine-feed'
 import { scriptInputs, styleInputs, withStyleSettings } from './pine-style-settings'
+import { withLegendPricescale } from './pine-legend-args'
 
 export type LibraryLookup = (author:string,name:string,version:number)=>Promise<string|null>
 export type PineEventSample = PineEventPoint
@@ -180,7 +181,8 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       // changing only them re-dresses the last model instead of a new run.
       let styles=styleInputs(execution.inputs), lastModel:Parameters<ExecutionHandlers['onModel']>[0]|undefined
       let ownInputs=JSON.stringify(scriptInputs(execution.inputs)??{}), ownProps=JSON.stringify(execution.props??{})
-      const styled:ExecutionHandlers={...handlers,onModel(model){lastModel=model;handlers.onModel(withStyleSettings(model,styles,execution.market.timeframe))}}
+      const dress=(model:Parameters<ExecutionHandlers['onModel']>[0])=>withLegendPricescale(withStyleSettings(model,styles,execution.market.timeframe),Number(execution.market.symbolInfo?.pricescale) || undefined)
+      const styled:ExecutionHandlers={...handlers,onModel(model){lastModel=model;handlers.onModel(dress(model))}}
       const worker = spawn(styled,tracked?.fetch??seriesLookup??fetchSeries,()=>initialCalculation)
       // The stock page opens a chart by its local code (e.g. 2330). Pine
       // identifies that same chart by the exchange ID returned by the feed.
@@ -195,7 +197,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         update:(inputs,props)=>{
           styles=styleInputs(inputs)
           const own=JSON.stringify(scriptInputs(inputs)??{}), declared=JSON.stringify(props??{})
-          if(own===ownInputs&&declared===ownProps){if(lastModel)handlers.onModel(withStyleSettings(lastModel,styles,execution.market.timeframe));return}
+          if(own===ownInputs&&declared===ownProps){if(lastModel)handlers.onModel(dress(lastModel));return}
           ownInputs=own;ownProps=declared
           initialCalculation=Date.now();worker.arm();worker.send({kind:'update',inputs:scriptInputs(inputs),props:scriptProps(props)})
         },

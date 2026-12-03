@@ -95,7 +95,9 @@ export async function workerBundle() {
     try { fixedCount = scanned.prepare().fn._stockFixedRequestCount; } catch {}
     if (fixedCount > 40) throw Error("Script requests too many securities: " + fixedCount + ". The limit is 40");
   }`],
-          ['      min: r.minval,', '      ...(r.stockInitialActive === undefined ? {} : {pineActiveId:r.id, pineActive:r.stockInitialActive}),\n      min: r.minval,'],
+          // The legend shows an input's value when its Pine display includes
+          // the status line; pinets resolves the default for the input type.
+          ['      min: r.minval,', '      ...(r.stockInitialActive === undefined ? {} : {pineActiveId:r.id, pineActive:r.stockInitialActive}),\n      pineDisplay: r.display ?? "all",\n      min: r.minval,'],
           ['  model.inputs = prepared.inputs;', `  model.inputs = ctx.stockInputActivity
     ? prepared.inputs.map(input => ctx.stockInputActivity.has(input.pineActiveId)
         ? {...input, pineActive:ctx.stockInputActivity.get(input.pineActiveId)} : input)
