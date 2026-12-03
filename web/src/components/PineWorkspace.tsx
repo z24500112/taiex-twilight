@@ -3,6 +3,8 @@ import { registerLocale, Vela, type IndicatorHandle, type ScriptRun, type Strate
 import zhHant from '@luxalgo/vela/locales/zh-Hant'
 import { applyTheme, createTheme, ensureUIHost } from '@luxalgo/vela/ui'
 import { DataWindow, ObjectTree } from '@luxalgo/vela/widget'
+import PineCodeEditor from './PineCodeEditor'
+import { diagnosticLine } from '../pine-highlight'
 import { api, fmt, today } from '../api'
 import { createPineEngine, type PineLog, type PineRequestLimit } from '../pine-engine'
 import { createPineFeed } from '../pine-feed'
@@ -331,8 +333,8 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
       <aside className="pine-editor">
         <h3>Pine 編輯器</h3>
         <small id="pine-version-hint">請貼上含 <code>//@version=6</code> 的原稿。Pine v1 至 v5 暫緩支援。</small>
-        <textarea aria-label="Pine Script 原始碼" aria-describedby="pine-version-hint" placeholder="貼上台股 TradingView Pine Script v6 原始碼" spellCheck={false} value={draft.source}
-          onChange={e => setDraft({ ...draft, source: e.target.value })} />
+        <PineCodeEditor label="Pine Script 原始碼" describedBy="pine-version-hint" placeholder="貼上台股 TradingView Pine Script v6 原始碼"
+          value={draft.source} onChange={source => setDraft({ ...draft, source })} errorLine={error ? diagnosticLine(error, draft.source) : undefined} />
         {handles.length > 0 && <label>套用位置<select value={target} onChange={e => setTarget(e.target.value)}>
           <option value="">新增至圖表</option>{handles.map(item => <option key={item.id} value={item.id}>取代 {runs[item.id]?.title ?? item.title}</option>)}
         </select></label>}

@@ -45,7 +45,22 @@
 .pine-log-warn span { color:var(--accent); }
 .pine-log-error span,.pine-log-error pre { color:#f4a7ab; }
 .pine-editor { display:flex; flex-direction:column; gap:10px; align-items:stretch; padding:16px; border-left:1px solid var(--line); background:var(--panel); }
-.pine-editor textarea { font:13px/1.6 'Courier Prime',Consolas,monospace; color:#dce7f4; border:1px solid #3d4c61; background:#0b121d; border-radius:6px; resize:vertical; min-height:190px; height:32vh; padding:10px; tab-size:4; white-space:pre; }
+.pine-code { display:grid; grid-template-columns:auto 1fr; border:1px solid #3d4c61; background:#0b121d; border-radius:6px; resize:vertical; overflow:hidden; min-height:190px; height:32vh; font:13px/1.6 'Courier Prime',Consolas,monospace; }
+.pine-code-gutter { overflow:hidden; padding:10px 6px 10px 8px; color:#5d6b80; text-align:right; user-select:none; border-right:1px solid #1e2a3a; }
+.pine-code-gutter span { display:block; height:1.6em; }
+.pine-code-gutter span.error { color:#ff6b6b; font-weight:700; }
+.pine-code-body { position:relative; overflow:hidden; }
+.pine-code-view, .pine-code-body textarea { position:absolute; inset:0; margin:0; padding:10px; font:inherit; tab-size:4; white-space:pre; }
+.pine-code-view { overflow:hidden; color:#dce7f4; pointer-events:none; }
+.pine-code-view > div { min-height:1.6em; }
+.pine-code-view > div.error { background:rgba(242,54,69,.18); text-decoration:underline wavy #f23645; text-underline-offset:3px; }
+.pine-code-body textarea { overflow:auto; color:transparent; caret-color:#dce7f4; background:transparent; border:0; resize:none; outline:none; }
+.pine-code-body textarea::placeholder { color:#5d6b80; }
+.pine-code:focus-within { border-color:var(--accent); }
+.tok-comment { color:#6a7b91; } .tok-annotation { color:#8fa3bd; font-style:italic; }
+.tok-string { color:#5fbf75; } .tok-number { color:#f2a65a; } .tok-keyword { color:#c792ea; }
+.tok-literal { color:#f78c6c; } .tok-type { color:#4fc1ff; } .tok-namespace { color:#82aaff; } .tok-function { color:#7fdbca; }
+.tok-operator { color:#89ddff; }
 .pine-editor label,.pine-library { display:grid; gap:5px; }
 .pine-library { margin:6px 0 0; padding:12px 0 0; border:0; border-top:1px solid var(--line); gap:10px; min-width:0; }
 .pine-library legend { padding:0 8px 0 0; }
