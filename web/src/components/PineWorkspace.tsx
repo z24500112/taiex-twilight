@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { registerLocale, Vela, type IndicatorHandle, type ScriptRun, type StrategyTrade } from '@luxalgo/vela'
 import zhHant from '@luxalgo/vela/locales/zh-Hant'
 import { applyTheme, createTheme, ensureUIHost } from '@luxalgo/vela/ui'
-import { DataWindow } from '@luxalgo/vela/widget'
+import { DataWindow, ObjectTree } from '@luxalgo/vela/widget'
 import { api, fmt, today } from '../api'
 import { createPineEngine, type PineLog, type PineRequestLimit } from '../pine-engine'
 import { createPineFeed } from '../pine-feed'
@@ -116,6 +116,10 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   const chart = useRef<Vela | null>(null)
   const readout = useRef<DataWindow | null>(null)
   const [readoutOpen,setReadoutOpen] = useState(false)
+  // TradingView's object tree: the chart's indicators and drawings, to show,
+  // hide, lock, reorder or remove. One side panel is open at a time.
+  const objectTree = useRef<ObjectTree | null>(null)
+  const [treeOpen, setTreeOpen] = useState(false)
   const [priceStyle, setPriceStyle] = useState('candles')
   const [logScale, setLogScale] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
@@ -189,10 +193,20 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     panel.el.id = 'pine-data-window'
     panel.el.setAttribute('role','region')
     panel.el.setAttribute('aria-label','資料視窗')
-    panel.onOpenChange = setReadoutOpen
     panel.onChart(instance)
     readout.current = panel
     setReadoutOpen(false)
+    const tree = new ObjectTree(chartFrame.current!, undefined, instance.i18n)
+    applyTheme(tree.el, pineTheme)
+    tree.el.id = 'pine-object-tree'
+    tree.el.setAttribute('role','region')
+    tree.el.setAttribute('aria-label','物件樹')
+    tree.onOpenChange = open => { setTreeOpen(open); if (open) panel.toggle(false) }
+    panel.onOpenChange = open => { setReadoutOpen(open); if (open) tree.toggle(false) }
+    tree.setSymbol(symbol)
+    tree.onChart(instance)
+    objectTree.current = tree
+    setTreeOpen(false)
     const scripts = () => setHandles(instance.indicators().filter(item => item.language === 'pine'))
     instance.on('load:start', () => { setDataStatus('載入行情…'); setRuns({}); setLogs([]) })
     instance.on('load:end', ({ bars }) => setDataStatus(bars ? '' : '此商品與週期尚無可用行情。'))
@@ -218,6 +232,8 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     })
     return () => {
       readout.current = null
+      objectTree.current = null
+      tree.destroy()
       panel.destroy()
       chart.current = null
       ++serial.current
@@ -285,6 +301,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
           <div className="pine-chart-actions">
             <button aria-pressed={logScale} title="對數座標" onClick={() => { chart.current?.renderer.set('logScale', !logScale); setLogScale(!logScale) }}>對數</button>
             <button aria-expanded={replayOpen} aria-controls="pine-replay" onClick={() => setReplayOpen(!replayOpen)}>回放</button>
+            <button aria-expanded={treeOpen} aria-controls="pine-object-tree" onClick={() => objectTree.current?.toggle()}>物件樹</button>
             <button aria-expanded={readoutOpen} aria-controls="pine-data-window" onClick={() => readout.current?.toggle()}>資料視窗</button>
             <button aria-pressed={fullscreen} onClick={() => document.fullscreenElement ? void document.exitFullscreen()
               : void chartFrame.current?.closest('.pine-market')?.requestFullscreen()}>{fullscreen ? '結束全螢幕' : '全螢幕'}</button>
