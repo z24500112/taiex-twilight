@@ -1,0 +1,356 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-strategy-orders-20261203.pine",
+  "source_sha256": "7d2d5d7d98b1f6436ba2609e7f22d5269760a3ca6a8affa557e71b4ea3a70f2a",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-strategy-orders-20261203-1D.json.gz",
+      "packed_sha256": "449bed4f8f7cc5c18e223489a9711c565e1557ebbbf9ecc3ad3469b7d3419235",
+      "json_sha256": "a9123fca19790dc64cf5a76d79ea666c9c01badad04d5597197412c03dc4ff7a",
+      "captured": "2026-12-03T12:07:24.082Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 53,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.commission",
+      "columns": [
+        "F:closedtrades.commission"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.entry_bar_index",
+      "columns": [
+        "F:closedtrades.entry_bar_index"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.entry_comment",
+      "columns": [
+        "F:closedtrades.entry_comment"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.entry_id",
+      "columns": [
+        "F:closedtrades.entry_id"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.entry_price",
+      "columns": [
+        "F:closedtrades.entry_price"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.entry_time",
+      "columns": [
+        "F:closedtrades.entry_time"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.exit_bar_index",
+      "columns": [
+        "F:closedtrades.exit_bar_index"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.exit_comment",
+      "columns": [
+        "F:closedtrades.exit_comment"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.exit_id",
+      "columns": [
+        "F:closedtrades.exit_id"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.exit_price",
+      "columns": [
+        "F:closedtrades.exit_price"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.exit_time",
+      "columns": [
+        "F:closedtrades.exit_time"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.max_drawdown",
+      "columns": [
+        "F:closedtrades.max_drawdown"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.max_drawdown_percent",
+      "columns": [
+        "F:closedtrades.max_drawdown_percent"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.max_runup",
+      "columns": [
+        "F:closedtrades.max_runup"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.max_runup_percent",
+      "columns": [
+        "F:closedtrades.max_runup_percent"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.profit",
+      "columns": [
+        "F:closedtrades.profit"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.profit_percent",
+      "columns": [
+        "F:closedtrades.profit_percent"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.size",
+      "columns": [
+        "F:closedtrades.size"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.commission",
+      "columns": [
+        "F:opentrades.commission"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.entry_bar_index",
+      "columns": [
+        "F:opentrades.entry_bar_index"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.entry_comment",
+      "columns": [
+        "F:opentrades.entry_comment"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.entry_id",
+      "columns": [
+        "F:opentrades.entry_id"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.entry_price",
+      "columns": [
+        "F:opentrades.entry_price"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.entry_time",
+      "columns": [
+        "F:opentrades.entry_time"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.max_drawdown",
+      "columns": [
+        "F:opentrades.max_drawdown"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.max_drawdown_percent",
+      "columns": [
+        "F:opentrades.max_drawdown_percent"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.max_runup",
+      "columns": [
+        "F:opentrades.max_runup"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.max_runup_percent",
+      "columns": [
+        "F:opentrades.max_runup_percent"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.profit",
+      "columns": [
+        "F:opentrades.profit"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.profit_percent",
+      "columns": [
+        "F:opentrades.profit_percent"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.size",
+      "columns": [
+        "F:opentrades.size"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.convert_to_account",
+      "columns": [
+        "F:convert_to_account"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.convert_to_symbol",
+      "columns": [
+        "F:convert_to_symbol"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.default_entry_qty",
+      "columns": [
+        "F:default_entry_qty"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.entry",
+      "columns": [
+        "F:entry"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.close",
+      "columns": [
+        "F:close"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.close_all",
+      "columns": [
+        "F:close_all"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.exit",
+      "columns": [
+        "F:exit"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.order",
+      "columns": [
+        "F:order"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.cancel",
+      "columns": [
+        "F:cancel"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.cancel_all",
+      "columns": [
+        "F:cancel_all"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.risk.allow_entry_in",
+      "columns": [
+        "F:risk.allow_entry_in"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.risk.max_position_size",
+      "columns": [
+        "F:risk.max_position_size"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.risk.max_drawdown",
+      "columns": [
+        "F:risk.max_drawdown"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.risk.max_cons_loss_days",
+      "columns": [
+        "F:risk.max_cons_loss_days"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.risk.max_intraday_filled_orders",
+      "columns": [
+        "F:risk.max_intraday_filled_orders"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.risk.max_intraday_loss",
+      "columns": [
+        "F:risk.max_intraday_loss"
+      ]
+    }
+  ]
+}

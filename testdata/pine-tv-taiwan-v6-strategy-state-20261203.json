@@ -1,0 +1,272 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-strategy-state-20261203.pine",
+  "source_sha256": "4e7ce6a3ce7a72488877ea81056c471c16db5db5b32c1f67f404d8bb10166518",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-strategy-state-20261203-1D.json.gz",
+      "packed_sha256": "ac39996084390b610b55e29d1c5335a4c199b3e904b55bf359078b893211b456",
+      "json_sha256": "5112155402228d642198fe9152c5ef84e0c9ddfb5fbd62ef90943d032f4e4650",
+      "captured": "2026-12-03T11:59:18.569Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 41,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Variables",
+      "name": "strategy.account_currency",
+      "columns": [
+        "V:account_currency"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.avg_losing_trade",
+      "columns": [
+        "V:avg_losing_trade"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.avg_losing_trade_percent",
+      "columns": [
+        "V:avg_losing_trade_percent"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.avg_trade",
+      "columns": [
+        "V:avg_trade"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.avg_trade_percent",
+      "columns": [
+        "V:avg_trade_percent"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.avg_winning_trade",
+      "columns": [
+        "V:avg_winning_trade"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.avg_winning_trade_percent",
+      "columns": [
+        "V:avg_winning_trade_percent"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.closedtrades",
+      "columns": [
+        "V:closedtrades"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.closedtrades.first_index",
+      "columns": [
+        "V:closedtrades.first_index"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.equity",
+      "columns": [
+        "V:equity"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.eventrades",
+      "columns": [
+        "V:eventrades"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.grossloss",
+      "columns": [
+        "V:grossloss"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.grossloss_percent",
+      "columns": [
+        "V:grossloss_percent"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.grossprofit",
+      "columns": [
+        "V:grossprofit"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.grossprofit_percent",
+      "columns": [
+        "V:grossprofit_percent"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.initial_capital",
+      "columns": [
+        "V:initial_capital"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.losstrades",
+      "columns": [
+        "V:losstrades"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.margin_liquidation_price",
+      "columns": [
+        "V:margin_liquidation_price"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.max_contracts_held_all",
+      "columns": [
+        "V:max_contracts_held_all"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.max_contracts_held_long",
+      "columns": [
+        "V:max_contracts_held_long"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.max_contracts_held_short",
+      "columns": [
+        "V:max_contracts_held_short"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.max_drawdown",
+      "columns": [
+        "V:max_drawdown"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.max_drawdown_percent",
+      "columns": [
+        "V:max_drawdown_percent"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.max_runup",
+      "columns": [
+        "V:max_runup"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.max_runup_percent",
+      "columns": [
+        "V:max_runup_percent"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.netprofit",
+      "columns": [
+        "V:netprofit"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.netprofit_percent",
+      "columns": [
+        "V:netprofit_percent"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.openprofit",
+      "columns": [
+        "V:openprofit"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.openprofit_percent",
+      "columns": [
+        "V:openprofit_percent"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.opentrades",
+      "columns": [
+        "V:opentrades"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.opentrades.capital_held",
+      "columns": [
+        "V:opentrades.capital_held"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.position_avg_price",
+      "columns": [
+        "V:position_avg_price"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.position_entry_name",
+      "columns": [
+        "V:position_entry_name"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.position_size",
+      "columns": [
+        "V:position_size"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.wintrades",
+      "columns": [
+        "V:wintrades"
+      ]
+    }
+  ]
+}

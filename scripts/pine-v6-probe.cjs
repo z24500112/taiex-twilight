@@ -1,4 +1,4 @@
-// Usage: node --experimental-strip-types scripts/pine-v6-probe.cjs <preview> <index> <report> [--from YYYY-MM-DD]
+// Usage: node --experimental-strip-types scripts/pine-v6-probe.cjs <preview> <index> <report> [--from YYYY-MM-DD] [--dump <site.json.gz>]
 // Replays a native TradingView v6 probe on the site's Pine engine with the same
 // bars. <index> is a testdata/pine-tv-taiwan-v6-*.json index written by
 // scripts/pine-tv-ingest.mjs. Each capture holds every bar the native script
@@ -67,6 +67,7 @@ function same(a, b) {
 async function main() {
   const [preview, indexName, output] = process.argv.slice(2)
   assert.ok(preview && indexName && output)
+  const dumpIndex = process.argv.indexOf('--dump'), dump = dumpIndex < 0 ? undefined : process.argv[dumpIndex + 1]
   const fromIndex = process.argv.indexOf('--from')
   const from = Date.parse((fromIndex < 0 ? '2021-01-01' : process.argv[fromIndex + 1]) + 'T00:00:00+08:00')
   const indexBytes = readFileSync(path.join(testdata, path.basename(indexName)))
@@ -91,6 +92,13 @@ async function main() {
       const run = await executeChart(page, source, bars, market, false, compared, [], [], 'static', {}, [], {fullDiagnostic: true, calendars: tradingCalendars(bars)})
       const summary = {file: ref.file, symbol: market.symbol, resolution: market.timeframe, bars: bars.length,
         status: run.status, ...(run.message && {message: run.message}), columns: {}}
+      if (run.status === 'model' && dump) {
+        // Every compared column of the site run, for investigating a difference.
+        const zlib = require('node:zlib')
+        const series = compared.map(t => new Map((run.plots[t] ?? []).map(p => [p.time, p.value])))
+        writeFileSync(dump, zlib.gzipSync(JSON.stringify({file: ref.file, titles: compared,
+          rows: bars.map(bar => [bar.time / 1000, ...series.map(points => points.get(bar.time) ?? null)])})))
+      }
       if (run.status === 'model') {
         for (const title of compared) {
           const column = titles.indexOf(title) + 1

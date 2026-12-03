@@ -67,6 +67,29 @@ export function adaptPineMath(source: string) {
     // src/pine-matrix.ts, imported by the collections adapter).
     ['function $n(t){const e=t.length;if(e===0)return[];const i=new Array(e);for(let n=0;n<e;n++){i[n]=new Array(2*e);for(let s=0;s<e;s++)i[n][s]=t[n][s];for(let s=0;s<e;s++)i[n][e+s]=n===s?1:0}for(let n=0;n<e;n++){let s=Math.abs(i[n][n]),a=n;for(let l=n+1;l<e;l++){const c=Math.abs(i[l][n]);c>s&&(s=c,a=l)}if(s<1e-14)return t.map(l=>l.map(()=>NaN));if(a!==n){const l=i[n];i[n]=i[a],i[a]=l}const o=i[n][n];for(let l=n;l<2*e;l++)i[n][l]/=o;for(let l=0;l<e;l++){if(l===n)continue;const c=i[l][n];if(c!==0)for(let u=n;u<2*e;u++)i[l][u]-=c*i[n][u]}}const r=new Array(e);for(let n=0;n<e;n++){r[n]=new Array(e);for(let s=0;s<e;s++)r[n][s]=i[n][e+s]}return r}',
       'function $n(t){return pineMatrixInverse(t)??t.map(l=>l.map(()=>NaN))}'],
+    // Market buys fill before sells at the open. An entry that reverses a
+    // position still pending on the bar keeps the quantity fixed when it was
+    // placed, and fills without a second pyramiding check: the native probe
+    // buys 700 for "Add" ahead of the 1,700-share "Short" reversal.
+    ['if(e.category==="entry"&&Math.sign(s.position_size)===$e(e.direction)&&Xu(s,$e(e.direction))){e.status="cancelled";return}',
+      'if(e.category==="entry"&&!e._reversesPending&&Math.sign(s.position_size)===$e(e.direction)&&Xu(s,$e(e.direction))){e.status="cancelled";return}'],
+    // Strategy summary values as in the native strategy probe: percentages
+    // divide first and then multiply by 100; the average trade percentages
+    // average each trade's profit over its entry cost before multiplying by
+    // 100; the average trade values keep ten significant digits.
+    ['return!e||!e.initial_capital?0:100*e.netprofit/e.initial_capital}}', 'return!e||!e.initial_capital?0:e.netprofit/e.initial_capital*100}}'],
+    ['return!e||!e.initial_capital?0:100*e.grossprofit/e.initial_capital}}', 'return!e||!e.initial_capital?0:e.grossprofit/e.initial_capital*100}}'],
+    ['return!e||!e.initial_capital?0:100*e.grossloss/e.initial_capital}}', 'return!e||!e.initial_capital?0:e.grossloss/e.initial_capital*100}}'],
+    ['return i?100*e.openprofit/i:0}}', 'return i?e.openprofit/i*100:0}}'],
+    ['const i=t.pine?.syminfo?.pointvalue??1;let r=0;for(const n of e.closedtrades){const s=ws(n,i);s!==0&&(r+=100*(n.profit??0)/s)}return r/e.closedtrades.length}}',
+      'const i=t.pine?.syminfo?.pointvalue??1;let r=0;for(const n of e.closedtrades){const s=ws(n,i);s!==0&&(r+=(n.profit??0)/s)}return r/e.closedtrades.length*100}}'],
+    ['const i=t.pine?.syminfo?.pointvalue??1;let r=0;for(const n of e.closedtrades)if((n.profit??0)>0){const s=ws(n,i);s!==0&&(r+=100*(n.profit??0)/s)}return r/e.wintrades}}',
+      'const i=t.pine?.syminfo?.pointvalue??1;let r=0;for(const n of e.closedtrades)if((n.profit??0)>0){const s=ws(n,i);s!==0&&(r+=(n.profit??0)/s)}return r/e.wintrades*100}}'],
+    ['const i=t.pine?.syminfo?.pointvalue??1;let r=0;for(const n of e.closedtrades)if((n.profit??0)<0){const s=ws(n,i);s!==0&&(r+=100*(n.profit??0)/s)}return r/e.losstrades}}',
+      'const i=t.pine?.syminfo?.pointvalue??1;let r=0;for(const n of e.closedtrades)if((n.profit??0)<0){const s=ws(n,i);s!==0&&(r+=(n.profit??0)/s)}return r/e.losstrades*100}}'],
+    ['e.closedtrades.length===0?NaN:e.netprofit/e.closedtrades.length}}', 'e.closedtrades.length===0?NaN:pineSignificant(e.netprofit/e.closedtrades.length,10)}}'],
+    ['return!e||e.wintrades===0?NaN:e.wintrades_total_profit/e.wintrades}}', 'return!e||e.wintrades===0?NaN:pineSignificant(e.wintrades_total_profit/e.wintrades,10)}}'],
+    ['return!e||e.losstrades===0?NaN:e.grossloss/e.losstrades}}', 'return!e||e.losstrades===0?NaN:pineSignificant(e.grossloss/e.losstrades,10)}}'],
     // A precision rounds the scaled value half up and scales it back.
     ['if(!n)return gl(r);const s=10**n,a=Math.abs(r)*s*s;return!Number.isFinite(a)||a>=Number.MAX_SAFE_INTEGER?gl(r*s)/s:Math.sign(r)*Math.round(Math.round(a)/s)/s}',
       'if(!n)return gl(r);const s=10**n;return Math.round(r*s)/s}'],

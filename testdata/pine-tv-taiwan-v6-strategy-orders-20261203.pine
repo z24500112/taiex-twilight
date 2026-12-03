@@ -1,0 +1,160 @@
+//@version=6
+strategy("P v6 strategy orders", precision=16, calc_bars_count=10000, initial_capital=1000000, default_qty_type=strategy.fixed, default_qty_value=100, commission_type=strategy.commission.cash_per_order, commission_value=20, pyramiding=10)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+charset = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+hash(string s) =>
+    float acc = na(s) ? -1 : 0
+    int n = na(s) ? 0 : str.length(s)
+    if n > 0
+        for i = 0 to n - 1
+            p = str.pos(charset, str.substring(s, i, i + 1))
+            acc := (acc * 97 + (na(p) ? 96 : p + 1)) % 1000000007
+    acc
+strategy.risk.allow_entry_in(strategy.direction.all)
+strategy.risk.max_position_size(100000)
+strategy.risk.max_drawdown(90, strategy.percent_of_equity)
+strategy.risk.max_cons_loss_days(1000)
+strategy.risk.max_intraday_filled_orders(1000)
+strategy.risk.max_intraday_loss(90, strategy.percent_of_equity)
+phase = bar_index % 40
+// Two market entries on one bar, to see which one fills first.
+if phase == 0
+    strategy.entry("B", strategy.short, 300)
+    strategy.entry("A", strategy.long, 100)
+if phase == 20
+    strategy.entry("C", strategy.long, 300)
+    strategy.entry("D", strategy.short, 100)
+if phase == 30
+    strategy.entry("Y", strategy.long, 300)
+    strategy.entry("X", strategy.short, 100)
+if phase == 10 or phase == 25
+    strategy.close_all(comment = "flat")
+if phase == 32
+    strategy.exit("XY", from_entry = "Y", profit = 30, loss = 30, comment = "bracket")
+if phase == 34
+    strategy.order("O", strategy.long, 50, limit = close * 0.98, comment = "limit order")
+    strategy.entry("L", strategy.long, 100, limit = close * 0.9)
+if phase == 36
+    strategy.cancel("L")
+if phase == 37
+    strategy.cancel_all()
+if phase == 38
+    strategy.close("O", comment = "close O")
+if phase == 39
+    strategy.close_all()
+float closedtrades_commission = na
+float closedtrades_entry_bar_index = na
+float closedtrades_entry_comment = na
+float closedtrades_entry_id = na
+float closedtrades_entry_price = na
+float closedtrades_entry_time = na
+float closedtrades_exit_bar_index = na
+float closedtrades_exit_comment = na
+float closedtrades_exit_id = na
+float closedtrades_exit_price = na
+float closedtrades_exit_time = na
+float closedtrades_max_drawdown = na
+float closedtrades_max_drawdown_percent = na
+float closedtrades_max_runup = na
+float closedtrades_max_runup_percent = na
+float closedtrades_profit = na
+float closedtrades_profit_percent = na
+float closedtrades_size = na
+if strategy.closedtrades > 0
+    closedtrades_commission := strategy.closedtrades.commission(strategy.closedtrades - 1)
+    closedtrades_entry_bar_index := strategy.closedtrades.entry_bar_index(strategy.closedtrades - 1)
+    closedtrades_entry_comment := hash(strategy.closedtrades.entry_comment(strategy.closedtrades - 1))
+    closedtrades_entry_id := hash(strategy.closedtrades.entry_id(strategy.closedtrades - 1))
+    closedtrades_entry_price := strategy.closedtrades.entry_price(strategy.closedtrades - 1)
+    closedtrades_entry_time := strategy.closedtrades.entry_time(strategy.closedtrades - 1)
+    closedtrades_exit_bar_index := strategy.closedtrades.exit_bar_index(strategy.closedtrades - 1)
+    closedtrades_exit_comment := hash(strategy.closedtrades.exit_comment(strategy.closedtrades - 1))
+    closedtrades_exit_id := hash(strategy.closedtrades.exit_id(strategy.closedtrades - 1))
+    closedtrades_exit_price := strategy.closedtrades.exit_price(strategy.closedtrades - 1)
+    closedtrades_exit_time := strategy.closedtrades.exit_time(strategy.closedtrades - 1)
+    closedtrades_max_drawdown := strategy.closedtrades.max_drawdown(strategy.closedtrades - 1)
+    closedtrades_max_drawdown_percent := strategy.closedtrades.max_drawdown_percent(strategy.closedtrades - 1)
+    closedtrades_max_runup := strategy.closedtrades.max_runup(strategy.closedtrades - 1)
+    closedtrades_max_runup_percent := strategy.closedtrades.max_runup_percent(strategy.closedtrades - 1)
+    closedtrades_profit := strategy.closedtrades.profit(strategy.closedtrades - 1)
+    closedtrades_profit_percent := strategy.closedtrades.profit_percent(strategy.closedtrades - 1)
+    closedtrades_size := strategy.closedtrades.size(strategy.closedtrades - 1)
+plot(closedtrades_commission, "F:closedtrades.commission")
+plot(closedtrades_entry_bar_index, "F:closedtrades.entry_bar_index")
+plot(closedtrades_entry_comment, "F:closedtrades.entry_comment")
+plot(closedtrades_entry_id, "F:closedtrades.entry_id")
+plot(closedtrades_entry_price, "F:closedtrades.entry_price")
+plot(closedtrades_entry_time, "F:closedtrades.entry_time")
+plot(closedtrades_exit_bar_index, "F:closedtrades.exit_bar_index")
+plot(closedtrades_exit_comment, "F:closedtrades.exit_comment")
+plot(closedtrades_exit_id, "F:closedtrades.exit_id")
+plot(closedtrades_exit_price, "F:closedtrades.exit_price")
+plot(closedtrades_exit_time, "F:closedtrades.exit_time")
+plot(closedtrades_max_drawdown, "F:closedtrades.max_drawdown")
+plot(closedtrades_max_drawdown_percent, "F:closedtrades.max_drawdown_percent")
+plot(closedtrades_max_runup, "F:closedtrades.max_runup")
+plot(closedtrades_max_runup_percent, "F:closedtrades.max_runup_percent")
+plot(closedtrades_profit, "F:closedtrades.profit")
+plot(closedtrades_profit_percent, "F:closedtrades.profit_percent")
+plot(closedtrades_size, "F:closedtrades.size")
+float opentrades_commission = na
+float opentrades_entry_bar_index = na
+float opentrades_entry_comment = na
+float opentrades_entry_id = na
+float opentrades_entry_price = na
+float opentrades_entry_time = na
+float opentrades_max_drawdown = na
+float opentrades_max_drawdown_percent = na
+float opentrades_max_runup = na
+float opentrades_max_runup_percent = na
+float opentrades_profit = na
+float opentrades_profit_percent = na
+float opentrades_size = na
+if strategy.opentrades > 0
+    opentrades_commission := strategy.opentrades.commission(0)
+    opentrades_entry_bar_index := strategy.opentrades.entry_bar_index(0)
+    opentrades_entry_comment := hash(strategy.opentrades.entry_comment(0))
+    opentrades_entry_id := hash(strategy.opentrades.entry_id(0))
+    opentrades_entry_price := strategy.opentrades.entry_price(0)
+    opentrades_entry_time := strategy.opentrades.entry_time(0)
+    opentrades_max_drawdown := strategy.opentrades.max_drawdown(0)
+    opentrades_max_drawdown_percent := strategy.opentrades.max_drawdown_percent(0)
+    opentrades_max_runup := strategy.opentrades.max_runup(0)
+    opentrades_max_runup_percent := strategy.opentrades.max_runup_percent(0)
+    opentrades_profit := strategy.opentrades.profit(0)
+    opentrades_profit_percent := strategy.opentrades.profit_percent(0)
+    opentrades_size := strategy.opentrades.size(0)
+plot(opentrades_commission, "F:opentrades.commission")
+plot(opentrades_entry_bar_index, "F:opentrades.entry_bar_index")
+plot(opentrades_entry_comment, "F:opentrades.entry_comment")
+plot(opentrades_entry_id, "F:opentrades.entry_id")
+plot(opentrades_entry_price, "F:opentrades.entry_price")
+plot(opentrades_entry_time, "F:opentrades.entry_time")
+plot(opentrades_max_drawdown, "F:opentrades.max_drawdown")
+plot(opentrades_max_drawdown_percent, "F:opentrades.max_drawdown_percent")
+plot(opentrades_max_runup, "F:opentrades.max_runup")
+plot(opentrades_max_runup_percent, "F:opentrades.max_runup_percent")
+plot(opentrades_profit, "F:opentrades.profit")
+plot(opentrades_profit_percent, "F:opentrades.profit_percent")
+plot(opentrades_size, "F:opentrades.size")
+plot(strategy.convert_to_account(100), "F:convert_to_account")
+plot(strategy.convert_to_symbol(100), "F:convert_to_symbol")
+plot(strategy.default_entry_qty(close), "F:default_entry_qty")
+plot(strategy.position_size, "F:entry")
+plot(strategy.closedtrades, "F:close")
+plot(strategy.netprofit, "F:close_all")
+plot(strategy.equity, "F:exit")
+plot(strategy.opentrades, "F:order")
+plot(strategy.grossprofit, "F:cancel")
+plot(strategy.grossloss, "F:cancel_all")
+plot(strategy.max_contracts_held_all, "F:risk.allow_entry_in")
+plot(strategy.max_contracts_held_long, "F:risk.max_position_size")
+plot(strategy.max_drawdown, "F:risk.max_drawdown")
+plot(strategy.losstrades, "F:risk.max_cons_loss_days")
+plot(strategy.wintrades, "F:risk.max_intraday_filled_orders")
+plot(strategy.max_contracts_held_short, "F:risk.max_intraday_loss")

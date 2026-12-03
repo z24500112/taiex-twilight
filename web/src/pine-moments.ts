@@ -46,3 +46,26 @@ export function pineCorrelation(x:number,y:number,xy:number,xx:number,yy:number)
   const varianceY=Math.max(0,yy-y*y)
   return covariance/Math.sqrt(varianceX*varianceY)
 }
+
+/**
+ * Rounds to `digits` significant digits, half away from zero, on the shortest
+ * decimal form of the value (as Java's BigDecimal.valueOf(x).round(...)).
+ * TradingView reports strategy.avg_trade, avg_winning_trade and
+ * avg_losing_trade this way with ten digits: 14868.044875 becomes 14868.04488.
+ */
+export function pineSignificant(value:number,digits:number){
+  if(!Number.isFinite(value) || value===0)return value
+  const [mantissa,exponent]=Math.abs(value).toExponential().split('e')
+  const figures=mantissa.replace('.','')
+  if(figures.length<=digits)return value
+  let kept=figures.slice(0,digits).split('').map(Number)
+  if(Number(figures[digits])>=5){
+    let i=kept.length-1
+    while(i>=0 && kept[i]===9){kept[i]=0;i--}
+    if(i<0)kept=[1,...kept]
+    else kept[i]++
+  }
+  const shift=kept.length-digits
+  const rounded=Number(kept[0]+'.'+kept.slice(1,digits).join('')+'e'+(Number(exponent)+shift))
+  return value<0?-rounded:rounded
+}
