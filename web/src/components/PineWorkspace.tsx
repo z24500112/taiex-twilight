@@ -102,6 +102,13 @@ function TradeList({ run }: { run: ScriptRun }) {
 
 interface Props { symbol: string; date: string; initialTimeframe: string; live?: boolean; trigger: HTMLButtonElement; onClose: () => void }
 
+// TradingView's chart types that only change how the bars are drawn, with
+// TradingView's Traditional Chinese names. A Heikin Ashi chart would also have
+// to feed its bars to the Pine scripts, as TradingView does; the site's Pine
+// engine still reads the standard bars, so it is not offered yet.
+const chartStyles: readonly (readonly [string, string])[] = [['bars', '美國線'], ['candles', 'K線'], ['columns', '柱狀圖'], ['line', '折線'],
+  ['linemarkers', '帶標記的折線'], ['stepline', '階梯線'], ['area', '面積'], ['baseline', '基準線']]
+
 export default function PineWorkspace({ symbol, date, initialTimeframe, live = false, trigger, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const chartHost = useRef<HTMLDivElement>(null)
@@ -109,6 +116,9 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   const chart = useRef<Vela | null>(null)
   const readout = useRef<DataWindow | null>(null)
   const [readoutOpen,setReadoutOpen] = useState(false)
+  const [priceStyle, setPriceStyle] = useState('candles')
+  const [logScale, setLogScale] = useState(false)
+  const [fullscreen, setFullscreen] = useState(false)
   const requestLimit = useRef<PineRequestLimit>(40)
   const [timeframe, setTimeframe] = useState(initialTimeframe)
   const [chartTicker, setChartTicker] = useState('')
@@ -122,6 +132,11 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   const [running, setRunning] = useState(false)
   const [logs, setLogs] = useState<PineLog[]>([])
   const noteDirty = useCallback((value: boolean) => setDirty(value), [])
+  useEffect(() => {
+    const change = () => { setFullscreen(!!document.fullscreenElement); chart.current?.resize() }
+    document.addEventListener('fullscreenchange', change)
+    return () => document.removeEventListener('fullscreenchange', change)
+  }, [])
   const serial = useRef(0)
   const close = () => { if (!dirty || window.confirm('捨棄尚未儲存的編輯並返回個股？')) onClose() }
 
@@ -246,7 +261,14 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
             <select value={chartTicker} onChange={e=>void changeMarket({symbol:e.target.value})}>
               {['TWSE:', 'TWSE_DLY:'].map(prefix=><option key={prefix}>{prefix+listedTicker}</option>)}
             </select></label>}
+          <label className="pine-ticker">圖表類型
+            <select value={priceStyle} onChange={e => { setPriceStyle(e.target.value); chart.current?.renderer.set('priceStyle', e.target.value) }}>
+              {chartStyles.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select></label>
+          <button aria-pressed={logScale} title="對數座標" onClick={() => { chart.current?.renderer.set('logScale', !logScale); setLogScale(!logScale) }}>對數</button>
           <button aria-expanded={readoutOpen} aria-controls="pine-data-window" onClick={() => readout.current?.toggle()}>資料視窗</button>
+          <button aria-pressed={fullscreen} onClick={() => document.fullscreenElement ? void document.exitFullscreen()
+            : void chartFrame.current?.closest('.pine-market')?.requestFullscreen()}>{fullscreen ? '結束全螢幕' : '全螢幕'}</button>
         </div>
         <div ref={chartFrame} className="pine-chart"><div ref={chartHost} className="pine-canvas" aria-label={symbol + ' 進階 K 線'}/>
           {dataStatus && <span className="pine-data-status" role="status">{dataStatus}</span>}</div>
