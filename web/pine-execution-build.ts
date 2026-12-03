@@ -121,7 +121,9 @@ export function adaptPineExecution(source:string) {
     ['Math.log10(y.from(e).get(0))',1],['Math.pow(y.from(e).get(0),y.from(i).get(0))',1],
   ] as const){
     if(source.split(call).length!==count+1)throw Error('Revalidate PineTS math results')
-    source=source.replaceAll(call,call.startsWith('Math.log(')?'globalThis.stockPineLog(y.from(e).get(0))':'globalThis.stockFinitePineNumber('+call+')')
+    // The values are java.lang.Math results (pine-libm.ts, imported by pine-math-build.ts).
+    const java=call.replace('Math.','stockLibm.')
+    source=source.replaceAll(call,'globalThis.stockFinitePineNumber('+java+')')
   }
   const dateString = /if\(r\.dateString!==void 0\)\{const n=r\.dateString\.trim\(\);.*?return new Date\(n\)\.getTime\(\)\}return NaN\}_timestampFromComponents/s
   const constantDate = /function fN\(t\)\{const e=t\.trim\(\),i=\/\[Zz\]\$\/\.test\(e\).*?ot\(r,"int",i\)\}/s

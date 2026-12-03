@@ -11,6 +11,7 @@ import { assertResolutionEvidence } from './pine-resolution-units.mjs'
 import { messagesFromCSV } from '../tests/browser/pine-logs.cjs'
 import {nativeScriptNames,verifyScriptNames} from './pine-script-names.mjs'
 import {quoteTableFunctions,verifyQuoteTables,verifyTableRows,verifyTableIndices} from './pine-quote-tables.mjs'
+import {applyProbeCertificates,probeCertificates} from './pine-probe-certificates.mjs'
 import {accountSourceRevision,calendarSourceRevision,changedHalfYearQuery,halfYearSourceRevision,quarterlyCatalogRevision,verifyEquityAccountReplay,verifyHalfYearBalances,verifyHalfYearWorkspace} from './pine-half-year-balances.mjs'
 import {verifyQuarterlyPrecision} from './pine-quarterly-precision.mjs'
 import {verifyFunctionOverloads,verifyMethodDispatch} from './pine-function-overloads.mjs'
@@ -13265,6 +13266,8 @@ export function coverageRows(hash,{taiwanStocks=false,rendererHash=undefined,all
         status:matched?'已通過官方對照':'待相同輸入及 v6 原生輸出全數相符',evidence:report+' · v6'})
     }
   }
+  // Rows exercised by the native v6 probes (pine-probe-certificates.mjs).
+  if(taiwanV6)applyProbeCertificates(allRows,probeCertificates(parityDirectory,hash))
   const economicKinds=new Set(['經濟欄位','經濟地區','已登錄經濟來源'])
   const financialSources=taiwanFinancialSources(registered,taiwanV6)
   return allRows.filter(row=>{

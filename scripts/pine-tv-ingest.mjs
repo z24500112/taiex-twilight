@@ -1,0 +1,76 @@
+// Usage: node scripts/pine-tv-ingest.mjs <downloaded capture.json> [--rows <prefix=namespace,...>]
+// Stores a native TradingView capture saved by scripts/pine-tv-capture.js in
+// testdata. The capture's source must equal the probe program
+// testdata/<base>.pine, where <base> is the capture name without .json. The
+// capture is gzipped as testdata/<base>-<resolution>.json.gz and listed in the
+// index testdata/<base>.json with its digests, chart settings and the coverage
+// rows that its plot titles exercise.
+//
+// Plot titles follow "<prefix>:<name>[ variant]". P: titles carry the bar
+// inputs (open, high, low, close, volume, time_close). --rows maps the other
+// prefixes to a namespace, for example M=math,T=ta: "M:abs int" exercises the
+// function math.abs. A prefix mapped to "=" names the row by itself, and a
+// "Kind/" prefix selects the coverage kind (Functions by default).
+import {createHash} from 'node:crypto'
+import {existsSync, readFileSync, writeFileSync} from 'node:fs'
+import {basename, dirname, resolve} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {gzipSync} from 'node:zlib'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const [file] = process.argv.slice(2)
+const option = name => { const i = process.argv.indexOf(name); return i < 0 ? undefined : process.argv[i + 1] }
+if (!file) { process.stderr.write('Usage: node scripts/pine-tv-ingest.mjs <capture.json> [--rows M=math,T=ta]\n'); process.exit(2) }
+const sha = bytes => createHash('sha256').update(bytes).digest('hex')
+const raw = readFileSync(file)
+const capture = JSON.parse(raw.toString('utf8'))
+if (capture.tool !== 'pine-tv-capture' || !/^[\w.-]+\.json$/.test(capture.name)) throw Error('not a Pine capture')
+const base = capture.name.replace(/\.json$/, '')
+const program = `${base}.pine`
+const programPath = resolve(root, 'testdata', program)
+if (!existsSync(programPath)) throw Error(`missing probe program testdata/${program}`)
+const source = readFileSync(programPath, 'utf8').replaceAll('\r\n', '\n')
+if (capture.source !== source) throw Error('the captured source differs from the probe program')
+const resolution = capture.chart.resolution
+const target = `${base}-${resolution}.json.gz`
+const packed = gzipSync(raw, {level: 9})
+writeFileSync(resolve(root, 'testdata', target), packed)
+
+// A plot title may append a count to the name, as in "M:max5": resolve it
+// against the official v6 reference.
+const reference = JSON.parse(readFileSync(resolve(root, 'web/pine-reference.json'), 'utf8')).versions['6'].groups
+const known = kind => new Set(reference[kind] ?? [])
+const namespaces = Object.fromEntries((option('--rows') ?? '').split(',').filter(Boolean).map(pair => pair.split('=')))
+const rows = new Map()
+for (const {title} of capture.study.plots) {
+  const match = /^([A-Za-z]+):(\S+)/.exec(title ?? '')
+  if (!match || match[1] === 'P') continue
+  const mapped = namespaces[match[1]]
+  if (mapped === undefined) throw Error(`no namespace for plot prefix ${match[1]} (${title})`)
+  const [kind, namespace] = mapped.includes('/') ? mapped.split('/') : ['Functions', mapped]
+  const qualify = word => namespace === '' ? word : `${namespace}.${word}`
+  let name = qualify(match[2])
+  if (!known(kind).has(name) && known(kind).has(qualify(match[2].replace(/\d+$/, '')))) name = qualify(match[2].replace(/\d+$/, ''))
+  if (!known(kind).has(name)) throw Error(`${title} names no v6 ${kind} entry: ${name}`)
+  const key = `${kind}|${name}`
+  if (!rows.has(key)) rows.set(key, {kind, name, columns: []})
+  rows.get(key).columns.push(title)
+}
+
+const indexPath = resolve(root, 'testdata', `${base}.json`)
+const index = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf8')) : {
+  layout: capture.page, chart: capture.layout, program, source_sha256: sha(source), captures: [], rows: [],
+}
+if (index.source_sha256 !== sha(source)) throw Error('the index belongs to another revision of the program')
+const time = row => new Date(row[0] * 1000).toISOString().slice(0, 10)
+const entry = {
+  file: target, packed_sha256: sha(packed), json_sha256: sha(raw), captured: capture.captured,
+  symbol: capture.chart.symbol, resolution, session: capture.chart.sessionId,
+  dividendsAdjustment: capture.chart.dividendsAdjustment, backAdjustment: capture.chart.backAdjustment,
+  timezone: capture.chart.symbolInfo?.timezone, rows: capture.rows.length, plots: capture.study.plots.length,
+  first: time(capture.rows[0]), last: time(capture.rows.at(-1)), console: capture.console,
+}
+index.captures = [...index.captures.filter(c => c.file !== target), entry]
+index.rows = [...rows.values()]
+writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n')
+process.stdout.write(JSON.stringify({index: basename(indexPath), capture: target, rows: index.rows.length, bytes: packed.length}) + '\n')

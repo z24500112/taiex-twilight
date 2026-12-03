@@ -15,6 +15,7 @@ import { adaptLegacyLoopExecution, adaptPineExecution } from './pine-execution-b
 import { adaptPineCollections } from './pine-collections-build.ts'
 import { adaptPineRealtime, adaptVelaRealtime } from './pine-realtime-build.ts'
 import { adaptPineDirection } from './pine-direction-build.ts'
+import { adaptPineMath } from './pine-math-build.ts'
 import { adaptPineWindows } from './pine-window-build.ts'
 import { adaptLegacyStrings,adaptPineStrings } from './pine-strings-build.ts'
 import { adaptLegacyDrawingValues,adaptPineDrawingValues,adaptVelaDrawingValues } from './pine-drawing-build.ts'
@@ -48,6 +49,7 @@ export async function workerBundle() {
       builder.onResolve({filter:/^stock-legacy-plot-budget$/},()=>({path:join(root,'src/pine-legacy-plot-budget.ts')}))
       builder.onResolve({filter:/^stock-legacy-request-expressions$/},()=>({path:join(root,'src/pine-legacy-request-expressions.ts')}))
       builder.onResolve({filter:/^stock-pine-moments$/},()=>({path:join(root,'src/pine-moments.ts')}))
+      builder.onResolve({filter:/^stock-pine-libm$/},()=>({path:join(root,'src/pine-libm.ts')}))
       builder.onResolve({filter:/^stock-pine-matrix$/},()=>({path:join(root,'src/pine-matrix.ts')}))
       builder.onResolve({filter:/^stock-pine-direction$/},()=>({path:join(root,'src/pine-direction.ts')}))
       builder.onResolve({filter:/^stock-pine-colors$/},()=>({path:join(root,'src/pine-colors.ts')}))
@@ -200,7 +202,7 @@ export async function workerBundle() {
           if(contents.split(site).length!==2)throw Error('Revalidate the PineTS channel width adapter')
           contents=contents.replace(site,replacement)
         }
-        contents='import { pineWindowVariance } from "stock-pine-moments";\n'+adaptPineWindows(contents)
+        contents='import { pineWindowVariance } from "stock-pine-moments";\n'+adaptPineMath(adaptPineWindows(contents))
         for(const level of ['log','warn','error']){
           const site='this.context.isSecondaryContext||console.'+level+'('
           if(contents.split(site).length!==2)throw Error('Revalidate the PineTS log adapter for '+level)

@@ -1,0 +1,213 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-math-20261203.pine",
+  "source_sha256": "c87fb613b039897f69e9a1d58edfc9fc3956d62e69b8f7c6d53d369d9e5c09b5",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-math-20261203-1D.json.gz",
+      "packed_sha256": "a8a60ef1c130b80e34acddae71f11f59b0ec9243fbfca6f4fe438c0470f5eda8",
+      "json_sha256": "d2c62347d04425650075fe3f3bf495a84f4e6e29a7b0d3a159c2a7373de64fff",
+      "captured": "2026-12-03T10:12:15.408Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 48,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "math.abs",
+      "columns": [
+        "M:abs",
+        "M:abs int"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.acos",
+      "columns": [
+        "M:acos"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.asin",
+      "columns": [
+        "M:asin"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.atan",
+      "columns": [
+        "M:atan"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.avg",
+      "columns": [
+        "M:avg2",
+        "M:avg4"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.ceil",
+      "columns": [
+        "M:ceil",
+        "M:ceil half"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.cos",
+      "columns": [
+        "M:cos"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.exp",
+      "columns": [
+        "M:exp"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.floor",
+      "columns": [
+        "M:floor",
+        "M:floor half"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.log",
+      "columns": [
+        "M:log"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.log10",
+      "columns": [
+        "M:log10"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.max",
+      "columns": [
+        "M:max2",
+        "M:max5",
+        "M:max int"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.min",
+      "columns": [
+        "M:min2",
+        "M:min5",
+        "M:min int"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.pow",
+      "columns": [
+        "M:pow root",
+        "M:pow cube",
+        "M:pow negative base"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.random",
+      "columns": [
+        "M:random seed",
+        "M:random range"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.round",
+      "columns": [
+        "M:round",
+        "M:round precision",
+        "M:round half",
+        "M:round signed"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.round_to_mintick",
+      "columns": [
+        "M:round_to_mintick",
+        "M:round_to_mintick half"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.sign",
+      "columns": [
+        "M:sign",
+        "M:sign int"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.sin",
+      "columns": [
+        "M:sin"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.sqrt",
+      "columns": [
+        "M:sqrt"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.sum",
+      "columns": [
+        "M:sum5",
+        "M:sum20",
+        "M:sum na"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.tan",
+      "columns": [
+        "M:tan"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.todegrees",
+      "columns": [
+        "M:todegrees"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "math.toradians",
+      "columns": [
+        "M:toradians"
+      ]
+    }
+  ]
+}

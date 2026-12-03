@@ -1,0 +1,62 @@
+// Coverage certificates from the native TradingView v6 probes.
+//
+// A probe is a v6 script in testdata/pine-tv-taiwan-v6-<topic>-<date>.pine that
+// plots its bar inputs and the outputs of the built-in functions it exercises.
+// scripts/pine-tv-capture.js runs it unchanged in the logged-in TradingView
+// chart and saves every bar of its native output; scripts/pine-tv-ingest.mjs
+// stores the capture and an index listing the coverage rows each plot title
+// exercises; scripts/pine-v6-probe.cjs replays the source on the site's engine
+// with the same bars and writes reports/pine-v6-probe-<topic>.json.
+//
+// A row passes when that report was produced by the build being checked, the
+// index, the captures and the program still have their recorded digests, the
+// comparison covers the verification window from 2021-01-01, and every column
+// of the row was compared on at least one valid bar with no difference.
+import {createHash} from 'node:crypto'
+import {existsSync, readdirSync, readFileSync} from 'node:fs'
+
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
+const windowStart = Date.parse('2021-01-01T00:00:00+08:00')
+
+export function probeCertificates(parityDirectory, hash) {
+  const certificates = new Map()
+  const testdata = name => new URL('../testdata/' + name, parityDirectory)
+  if (!existsSync(parityDirectory)) return certificates
+  for (const file of readdirSync(parityDirectory).filter(name => /^pine-v6-probe-[\w-]+\.json$/.test(name))) {
+    let report
+    try { report = JSON.parse(readFileSync(new URL(file, parityDirectory), 'utf8')) } catch { continue }
+    if (!/^[a-f0-9]{64}$/.test(report.runtime_sha256 ?? '') || (hash && report.runtime_sha256 !== hash)) continue
+    if (!(Date.parse(report.window_start) <= windowStart) || !existsSync(testdata(report.index ?? ''))) continue
+    const indexBytes = readFileSync(testdata(report.index))
+    if (sha256(indexBytes) !== report.index_sha256) continue
+    const index = JSON.parse(indexBytes)
+    if (!existsSync(testdata(index.program))) continue
+    const source = readFileSync(testdata(index.program), 'utf8').replaceAll('\r\n', '\n')
+    if (sha256(source) !== index.source_sha256 || report.source_sha256 !== index.source_sha256) continue
+    const captures = index.captures ?? []
+    if (!captures.length || !captures.every(c => existsSync(testdata(c.file)) && sha256(readFileSync(testdata(c.file))) === c.packed_sha256 &&
+        c.first <= '2021-01-04')) continue
+    if (report.captures?.length !== captures.length || report.captures.some(c => c.status !== 'model')) continue
+    for (const row of report.rows ?? []) {
+      const listed = index.rows.find(r => r.kind === row.kind && r.name === row.name)
+      if (!listed || row.passed !== true || !(row.compared > 0) || row.differences !== 0) continue
+      const columns = report.captures.flatMap(c => listed.columns.map(title => c.columns?.[title]))
+      if (!columns.every(c => c && c.compared > 0 && c.valid > 0 && c.differences === 0)) continue
+      const key = row.kind + '|' + row.name
+      certificates.set(key, [certificates.get(key), file + ' · ' + index.program].filter(Boolean).join(' · '))
+    }
+  }
+  return certificates
+}
+
+// Marks the v6 rows that a probe certificate covers as passed.
+export function applyProbeCertificates(rows, certificates) {
+  for (const row of rows) {
+    if (row.version !== 6) continue
+    const evidence = certificates.get(row.kind + '|' + row.name)
+    if (!evidence) continue
+    row.status = '已通過官方對照'
+    row.evidence = [row.evidence, evidence].filter(Boolean).join(' · ')
+  }
+  return rows
+}

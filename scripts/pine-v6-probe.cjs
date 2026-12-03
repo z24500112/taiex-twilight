@@ -1,0 +1,113 @@
+// Usage: node --experimental-strip-types scripts/pine-v6-probe.cjs <preview> <index> <report> [--from YYYY-MM-DD]
+// Replays a native TradingView v6 probe on the site's Pine engine with the same
+// bars. <index> is a testdata/pine-tv-taiwan-v6-*.json index written by
+// scripts/pine-tv-ingest.mjs. Each capture holds every bar the native script
+// ran on, with its open, high, low, close, volume and close time as P: plots,
+// and the chart's symbol settings. The engine runs the identical source on those
+// bars, and every other plot is compared bar by bar, exactly, from the start of
+// the verification window (2021-01-01 unless --from is given). The report lists
+// each coverage row with the comparisons of its columns.
+const assert = require('node:assert/strict')
+const {createHash} = require('node:crypto')
+const {readFileSync, writeFileSync} = require('node:fs')
+const path = require('node:path')
+const {gunzipSync} = require('node:zlib')
+const {executeChart, withPineBrowser} = require('../web/tests/browser/pine-test-browser.cjs')
+
+const testdata = path.resolve(__dirname, '..', 'testdata')
+const sha = bytes => createHash('sha256').update(bytes).digest('hex')
+const read = (name, digest) => {
+  const bytes = readFileSync(path.join(testdata, name))
+  assert.equal(sha(bytes), digest, name)
+  return bytes
+}
+const inputs = ['P:open', 'P:high', 'P:low', 'P:close', 'P:volume', 'P:time_close']
+
+// The chart's own symbol settings, in the engine's symbol information shape.
+function symbolInfo(chart) {
+  const info = chart.symbolInfo
+  const [prefix, root] = chart.symbol.split(':')
+  const pricescale = info.pricescale, minmove = info.minmov
+  return {
+    ticker: root, tickerid: chart.symbol, prefix, root, description: info.description ?? root,
+    type: info.type, currency: info.currency_code ?? info.currency_id ?? 'TWD', timezone: info.timezone,
+    session: info.session, session_extended: info.session_extended ?? info.session,
+    pricescale, minmove, mintick: minmove / pricescale, pointvalue: info.pointvalue ?? 1, mincontract: 1,
+    country: 'TW', volumetype: 'n/a', timeframes: {finest: '1S', default: chart.resolution},
+  }
+}
+
+function same(a, b) {
+  if (a === null || a === undefined || Number.isNaN(a)) return b === null || b === undefined || Number.isNaN(b)
+  return a === b
+}
+
+async function main() {
+  const [preview, indexName, output] = process.argv.slice(2)
+  assert.ok(preview && indexName && output)
+  const fromIndex = process.argv.indexOf('--from')
+  const from = Date.parse((fromIndex < 0 ? '2021-01-01' : process.argv[fromIndex + 1]) + 'T00:00:00+08:00')
+  const indexBytes = readFileSync(path.join(testdata, path.basename(indexName)))
+  const index = JSON.parse(indexBytes)
+  const source = readFileSync(path.join(testdata, index.program), 'utf8').replaceAll('\r\n', '\n')
+  assert.equal(sha(source), index.source_sha256)
+  const report = {index: path.basename(indexName), index_sha256: sha(indexBytes), program: index.program,
+    source_sha256: index.source_sha256, window_start: new Date(from).toISOString(), captures: [], rows: []}
+  await withPineBrowser(preview, async (page, hash) => {
+    report.runtime_sha256 = hash
+    for (const ref of index.captures) {
+      const capture = JSON.parse(gunzipSync(read(ref.file, ref.packed_sha256)))
+      assert.equal(capture.source, source)
+      const titles = capture.study.plots.map(p => p.title)
+      const at = Object.fromEntries(inputs.map(t => [t, titles.indexOf(t) + 1]))
+      assert.ok(Object.values(at).every(i => i > 0), 'the probe must plot its bar inputs')
+      const bars = capture.rows.map(row => ({time: row[0] * 1000, open: row[at['P:open']], high: row[at['P:high']],
+        low: row[at['P:low']], close: row[at['P:close']], volume: row[at['P:volume']], closeTime: row[at['P:time_close']]}))
+      const market = {symbol: capture.chart.symbol, session: capture.chart.sessionId ?? 'regular',
+        timeframe: capture.chart.resolution, symbolInfo: symbolInfo(capture.chart)}
+      const compared = titles.filter(t => !inputs.includes(t))
+      const run = await executeChart(page, source, bars, market, false, compared, [], [], 'static', {}, [], {fullDiagnostic: true})
+      const summary = {file: ref.file, symbol: market.symbol, resolution: market.timeframe, bars: bars.length,
+        status: run.status, ...(run.message && {message: run.message}), columns: {}}
+      if (run.status === 'model') {
+        for (const title of compared) {
+          const column = titles.indexOf(title) + 1
+          const points = new Map((run.plots[title] ?? []).map(p => [p.time, p.value]))
+          const stats = {compared: 0, differences: 0, valid: 0, before: {compared: 0, differences: 0}}
+          for (const row of capture.rows) {
+            const time = row[0] * 1000, native = row[column], site = points.get(time)
+            const bucket = time >= from ? stats : stats.before
+            bucket.compared++
+            if (time >= from && native !== null) stats.valid++
+            if (!same(native, site)) {
+              bucket.differences++
+              if (time >= from && !stats.first) stats.first = {time: new Date(time).toISOString(), native, site: site ?? null}
+              if (time >= from && typeof native === 'number' && typeof site === 'number') {
+                const relative = Math.abs(native - site) / Math.max(Math.abs(native), Number.MIN_VALUE)
+                stats.maxRelative = Math.max(stats.maxRelative ?? 0, relative)
+              }
+            }
+          }
+          summary.columns[title] = stats
+        }
+      }
+      report.captures.push(summary)
+      process.stdout.write(`${ref.file}\t${run.status}\t${Object.values(summary.columns).filter(c => c.differences).length} differing columns\n`)
+    }
+  })
+  for (const row of index.rows) {
+    const checks = report.captures.flatMap(c => row.columns.map(title => c.columns[title] ?? {compared: 0, differences: 1, missing: true}))
+    const passed = checks.length > 0 && checks.every(c => c.compared > 0 && c.valid > 0 && c.differences === 0)
+    report.rows.push({kind: row.kind, name: row.name, columns: row.columns, passed,
+      compared: checks.reduce((n, c) => n + c.compared, 0), differences: checks.reduce((n, c) => n + c.differences, 0)})
+  }
+  report.passed = report.rows.every(r => r.passed)
+  writeFileSync(output, JSON.stringify(report, null, 2) + '\n')
+  process.stdout.write(JSON.stringify({rows: report.rows.length, passed: report.rows.filter(r => r.passed).length}) + '\n')
+  for (const row of report.rows.filter(r => !r.passed)) {
+    const firsts = report.captures.flatMap(c => row.columns.map(t => [t, c.columns[t]?.first, c.columns[t]?.maxRelative]))
+      .filter(([, f]) => f).map(([t, f, m]) => `${t} @${f.time.slice(0, 10)} native=${f.native} site=${f.site}${m ? ' rel=' + m.toExponential(2) : ''}`)
+    process.stdout.write(`FAIL ${row.name}: ${firsts.join(' | ')}\n`)
+  }
+}
+main().catch(error => { console.error(error); process.exitCode = 1 })
