@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { registerLocale, Vela, type IndicatorHandle, type ScriptRun, type StrategyTrade } from '@luxalgo/vela'
+import { registerLocale, Vela, type IndicatorHandle, type ScriptRun } from '@luxalgo/vela'
 import zhHant from '@luxalgo/vela/locales/zh-Hant'
 import { applyTheme, createTheme, ensureUIHost } from '@luxalgo/vela/ui'
 import { DataWindow, ObjectTree } from '@luxalgo/vela/widget'
 import PineCodeEditor from './PineCodeEditor'
+import { StrategyTester } from './PineStrategyTester'
 import { diagnosticLine } from '../pine-highlight'
-import { api, fmt, today } from '../api'
+import { api, today } from '../api'
 import { createPineEngine, type PineLog, type PineRequestLimit } from '../pine-engine'
 import { createPineFeed } from '../pine-feed'
 import { indexSymbolInfo } from '../pine-index-symbols'
@@ -18,43 +19,9 @@ import './PineWorkspace.css'
 registerLocale(zhHant)
 const pineTheme = createTheme({base:'dark'})
 const periods = [['1', '1 分'], ['5', '5 分'], ['10', '10 分'], ['15', '15 分'], ['30', '30 分'], ['60', '60 分'], ['1D', '日 K'], ['1W', '週 K'], ['1M', '月 K']]
-const tradeTime = new Intl.DateTimeFormat('zh-TW', {
-  timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false,
-})
 
 const logLevels = {log:'訊息', warn:'警告', error:'錯誤'} as const
 const maxLogs = 1000
-
-// The performance figures the engine reports for a strategy run. Optional
-// figures appear only when the engine computes them.
-function StrategySummary({ run }: { run: ScriptRun }) {
-  const state = run.strategy
-  if (!state) return null
-  const closed = state.wins + state.losses + state.even
-  const money = (value: number | undefined) => value == null || !Number.isFinite(value) ? '—' : fmt(value, 2)
-  const rows: [string, string][] = [
-    ['淨損益', money(state.netPnl)],
-    ['毛利', money(state.grossProfit)],
-    ['毛損', money(state.grossLoss)],
-    ['獲利因子', state.grossLoss ? fmt(state.grossProfit / Math.abs(state.grossLoss), 3) : '—'],
-    ['已平倉交易', String(closed)],
-    ['勝率', closed ? fmt(state.wins / closed * 100, 2) + '%' : '—'],
-    ['獲利／虧損／平手', `${state.wins}／${state.losses}／${state.even}`],
-    ['最大回落', money(state.maxDrawdown)],
-    ['最大上漲', money(state.maxRunup)],
-    ['未實現損益', money(state.openPnl)],
-    ['持倉數量', String(state.position)],
-    ['帳戶權益', money(state.equity)],
-    ['初始資金', money(state.initialCapital)],
-  ]
-  if (state.cagr != null) rows.push(['年化報酬率', fmt(state.cagr, 2) + '%'])
-  if (state.sharpe != null) rows.push(['夏普比率', fmt(state.sharpe, 3)])
-  if (state.sortino != null) rows.push(['索提諾比率', fmt(state.sortino, 3)])
-  if (state.buyHoldPnl != null) rows.push(['買進持有損益', money(state.buyHoldPnl)])
-  return <dl className="pine-summary" aria-label={run.title + '策略績效'}>
-    {rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-  </dl>
-}
 
 // TradingView's alerts log for the scripts on this chart: what alert() and the
 // alertcondition() calls raised on live bars. History and replayed bars raise
@@ -95,33 +62,6 @@ function PineLogs({ logs, onClear }: { logs: PineLog[]; onClear: () => void }) {
   </section>
 }
 
-function TradeList({ run }: { run: ScriptRun }) {
-  const [trades, setTrades] = useState<readonly StrategyTrade[] | null>(null)
-  const [error, setError] = useState('')
-  useEffect(() => {
-    let current = true
-    setTrades(null)
-    setError('')
-    run.trades().then(items => { if (current) setTrades(items) })
-      .catch(e => { if (current) setError(e.message) })
-    return () => { current = false }
-  }, [run])
-  return <section className="pine-ledger" aria-label={run.title + '交易明細'}>
-    <h3>{run.title} · 模擬交易{trades && <small> {trades.length} 筆</small>}</h3>
-    <StrategySummary run={run}/>
-    {trades?.length ? <div className="table-scroll"><table><thead><tr>
-      {['方向', '進場時間', '進場價', '出場時間', '出場價', '數量', '損益', '手續費', '最大有利變動', '最大不利變動', '進場訊號', '出場訊號'].map(title => <th key={title}>{title}</th>)}
-    </tr></thead><tbody>{trades.map((trade, index) => <tr key={trade.id + '-' + index}>
-      <td>{trade.side === 'long' ? '多' : '空'}</td><td>{tradeTime.format(trade.entry.time)}</td><td>{trade.entry.price}</td>
-      <td>{trade.exit ? tradeTime.format(trade.exit.time) : '持倉中'}</td><td>{trade.exit?.price ?? '—'}</td>
-      <td>{trade.qty}</td><td>{trade.pnl == null ? '—' : fmt(trade.pnl, 2)}</td>
-      <td>{fmt(trade.commission, 2)}</td><td>{fmt(trade.maxRunup, 2)}</td>
-      <td>{fmt(trade.maxDrawdown ? -trade.maxDrawdown : trade.maxDrawdown, 2)}</td>
-      <td className="pine-signal">{trade.entry.comment || trade.entry.id}</td>
-      <td className="pine-signal">{trade.exit?.comment || trade.exit?.id || '—'}</td>
-    </tr>)}</tbody></table></div> : <p>{error || (trades ? '此區間沒有成交。' : '讀取交易明細…')}</p>}
-  </section>
-}
 
 interface Props { symbol: string; date: string; initialTimeframe: string; live?: boolean; trigger: HTMLButtonElement; onClose: () => void }
 
@@ -352,7 +292,8 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
           {(item.inputs.length > 0 || item.props.length > 0) && <button onClick={() => chart.current?.renderer.openIndicatorSettings(item.id)}>調整參數</button>}
           <button aria-label={'移除 ' + (runs[item.id]?.title ?? item.title)} onClick={() => item.remove()}>移除</button>
         </div>)}</div>}
-        {Object.values(runs).filter(run => run.kind === 'strategy').map(run => <TradeList key={run.id} run={run}/>)}
+        {Object.values(runs).filter(run => run.kind === 'strategy').map(run => <StrategyTester key={run.id} run={run} handle={handles.find(item => item.id === run.id)}
+          symbol={chartTicker || symbol} timeframe={periods.find(([id]) => id === timeframe)?.[1] ?? timeframe}/>)}
       </section>
       <aside className="pine-editor">
         <h3>Pine 編輯器</h3>
