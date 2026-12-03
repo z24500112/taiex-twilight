@@ -77,3 +77,7 @@
   .pine-editor { border-left:0; border-top:1px solid var(--line); }
   .pine-chart { height:54dvh; }
 }
+.pine-completion { position:absolute; z-index:5; min-width:220px; max-height:240px; overflow:auto; margin:0; padding:4px 0; list-style:none; background:#131c2a; border:1px solid #3d4c61; border-radius:6px; box-shadow:0 6px 18px rgba(0,0,0,.45); font:13px/1.6 'Courier Prime',Consolas,monospace; }
+.pine-completion li { display:flex; justify-content:space-between; gap:16px; padding:1px 10px; cursor:pointer; color:#dce7f4; }
+.pine-completion li small { color:#6a7b91; font-family:inherit; }
+.pine-completion li[aria-selected=true] { background:#22324a; color:#fff; }

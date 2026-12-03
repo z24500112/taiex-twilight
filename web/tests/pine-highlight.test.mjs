@@ -33,3 +33,16 @@ test('a diagnostic names its line', () => {
   assert.equal(diagnosticLine('Undeclared identifier "bar"', source), 4)
   assert.equal(diagnosticLine("Could not find function or function reference 'ta.smaa' (CE10271)", ['x = 1', 'y = ta.smaa(close, 2)'].join('\n')), 2)
 })
+
+test('completion lists v6 names for the identifier before the caret', async () => {
+  const { completePine, completionPrefix } = await import('../src/pine-highlight.ts')
+  const names = [{ name: 'ta.sma', kind: '函式' }, { name: 'ta.smma', kind: '函式' }, { name: 'ta.stdev', kind: '函式' }, { name: 'tan', kind: '函式' },
+    { name: 'ta', kind: '函式' }, { name: 'close', kind: '變數' }]
+  assert.deepEqual(completePine(names, 'ta.sm').map(item => item.name), ['ta.sma', 'ta.smma'])
+  assert.deepEqual(completePine(names, 'ta').map(item => item.name), ['tan', 'ta.sma', 'ta.smma', 'ta.stdev'])
+  assert.deepEqual(completePine(names, ''), [])
+  const source = 'x = ta.sm\ny = "ta.sm"\n// ta.sm'
+  assert.equal(completionPrefix(source, 9), 'ta.sm')
+  assert.equal(completionPrefix(source, source.indexOf('"ta.sm"') + 6), '')
+  assert.equal(completionPrefix(source, source.length), '')
+})

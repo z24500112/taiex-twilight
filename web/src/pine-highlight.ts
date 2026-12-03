@@ -69,3 +69,29 @@ export function diagnosticLine(message: string, source = ''): number | undefined
   }
   return undefined
 }
+
+export type PineCompletion = { name: string; kind: '函式' | '變數' | '常數' | '關鍵字' | '型別' }
+
+/** The v6 names that complete a prefix, as TradingView's editor suggests them:
+ *  names starting with the prefix (a namespace prefix lists its members),
+ *  shortest first, then alphabetically. */
+export function completePine(names: readonly PineCompletion[], prefix: string, limit = 12): PineCompletion[] {
+  if (!prefix) return []
+  return names.filter(item => item.name.startsWith(prefix) && item.name !== prefix)
+    .sort((a, b) => a.name.length - b.name.length || a.name.localeCompare(b.name)).slice(0, limit)
+}
+
+/** The identifier being typed before the caret, unless the caret is in a
+ *  comment or a string. */
+export function completionPrefix(source: string, caret: number): string {
+  const line = source.slice(source.lastIndexOf('\n', caret - 1) + 1, caret)
+  let quote = ''
+  for (let i = 0; i < line.length; i++) {
+    const char = line[i]
+    if (quote) { if (char === '\\') i++; else if (char === quote) quote = '' }
+    else if (char === '"' || char === "'") quote = char
+    else if (char === '/' && line[i + 1] === '/') return ''
+  }
+  if (quote) return ''
+  return /[A-Za-z_][\w.]*$/.exec(line)?.[0] ?? ''
+}
