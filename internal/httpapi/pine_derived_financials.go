@@ -34,9 +34,12 @@ type pineDerivedFinancial struct {
 	unit                   string
 }
 
-func pineLine(dataset, key string) pineTerm        { return pineTerm{dataset, key, 1, false} }
+func pineLine(dataset, key string) pineTerm         { return pineTerm{dataset, key, 1, false} }
 func pineOptionalLine(dataset, key string) pineTerm { return pineTerm{dataset, key, 1, true} }
 func pineNegatedLine(dataset, key string) pineTerm  { return pineTerm{dataset, key, -1, false} }
+func pineNegatedOptionalLine(dataset, key string) pineTerm {
+	return pineTerm{dataset, key, -1, true}
+}
 
 var (
 	pineShortTermDebt = []pineTerm{pineOptionalLine(pineBalance, "ShorttermBorrowings"),
@@ -90,9 +93,17 @@ var pineDerivedFinancials = map[string]pineDerivedFinancial{
 	"EBIT":                     pineSumOf(pineEBIT...),
 	"EBITDA":                   pineSumOf(pineEBITDA...),
 	// Cash flow lines. Outflows keep the statement's negative sign.
-	"CAPITAL_EXPENDITURES":                 pineSumOf(pineLine(pineCash, "PropertyAndPlantAndEquipment")),
-	"FREE_CASH_FLOW":                       pineSumOf(pineFreeCashFlow...),
-	"DEPRECIATION":                         pineSumOf(pineLine(pineCash, "Depreciation")),
+	"CAPITAL_EXPENDITURES": pineSumOf(pineLine(pineCash, "PropertyAndPlantAndEquipment")),
+	"FREE_CASH_FLOW":       pineSumOf(pineFreeCashFlow...),
+	"DEPRECIATION":         pineSumOf(pineLine(pineCash, "Depreciation")),
+	// The native income-statement D&A is the cash-flow depreciation and
+	// amortization with an expense sign, and cost of goods excluding D&A is
+	// the signed cost of goods sold net of it (TSMC daily probe, 2026-12-03).
+	"DEPRECIATION_DEPLETION": pineSumOf(pineLine(pineCash, "Depreciation")),
+	"DEP_AMORT_EXP_INCOME_S": pineSumOf(pineNegatedOptionalLine(pineCash, "Depreciation"),
+		pineNegatedOptionalLine(pineCash, "AmortizationExpense")),
+	"COST_OF_GOODS_EXCL_DEP_AMORT": pineSumOf(pineNegatedLine(pineIncome, "CostOfGoodsSold"),
+		pineOptionalLine(pineCash, "Depreciation"), pineOptionalLine(pineCash, "AmortizationExpense")),
 	"AMORTIZATION":                         pineSumOf(pineLine(pineCash, "AmortizationExpense")),
 	"CASH_FLOW_DEPRECATION_N_AMORTIZATION": pineSumOf(pineOptionalLine(pineCash, "Depreciation"), pineOptionalLine(pineCash, "AmortizationExpense")),
 	"ISSUANCE_OF_LONG_TERM_DEBT":           pineSumOf(pineLine(pineCash, "ProceedsFromLongTermDebt")),
@@ -105,7 +116,9 @@ var pineDerivedFinancials = map[string]pineDerivedFinancial{
 	"LONG_TERM_DEBT_TO_ASSETS": pineRatioOf(pineLongTermDebt, []pineTerm{pineLine(pineBalance, "TotalAssets")}, 1, "ratio"),
 	"CASH_TO_DEBT":             pineRatioOf([]pineTerm{pineLine(pineBalance, "CashAndCashEquivalents")}, pineTotalDebt, 1, "ratio"),
 	"EBITDA_MARGIN":            pineRatioOf(pineEBITDA, []pineTerm{pineLine(pineIncome, "Revenue")}, 100, "percent"),
-	"FREE_CASH_FLOW_MARGIN":    pineRatioOf(pineFreeCashFlow, []pineTerm{pineLine(pineIncome, "Revenue")}, 100, "percent"),
+	// TradingView reports this one as a fraction of revenue, not a percent.
+	"COGS_TO_REVENUE":       pineRatioOf([]pineTerm{pineLine(pineIncome, "CostOfGoodsSold")}, []pineTerm{pineLine(pineIncome, "Revenue")}, 1, "ratio"),
+	"FREE_CASH_FLOW_MARGIN": pineRatioOf(pineFreeCashFlow, []pineTerm{pineLine(pineIncome, "Revenue")}, 100, "percent"),
 }
 
 // pineDerivedComponent returns one provider line for the requested fiscal
@@ -149,8 +162,8 @@ func (s *Server) pineDerivedComponent(ctx context.Context, code, end, exchange s
 	return values, rows.Err()
 }
 
-// pineDerivedSum adds the terms on one date. It reports false when a required
-// term is absent, or when every term is absent.
+// pineDerivedSum adds the terms on one date exactly. It reports false when a
+// required term is absent, or when every term is absent.
 func pineDerivedSum(terms []pineTerm, components map[pineTerm]map[string]float64, date string) (float64, bool) {
 	sum, present := 0.0, false
 	for _, term := range terms {
@@ -209,6 +222,13 @@ func (s *Server) writePineDerivedFinancial(w http.ResponseWriter, r *http.Reques
 				continue
 			}
 			value /= divisor
+		} else {
+			// TradingView's standardized statements keep each period's amount
+			// in millions: a quarter, a year or a trailing year plots as the
+			// double nearest its exact amount in millions, times a million
+			// (TSMC amortization: 2094.758 million plots as 2094757999.9999998,
+			// a trailing 8416.092 million as 8416092000.000001).
+			value = value / 1_000_000 * 1_000_000
 		}
 		value *= derived.scale
 		// The anchors of the statement queries: the fiscal close in New York for

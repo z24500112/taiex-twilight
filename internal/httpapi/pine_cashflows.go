@@ -83,8 +83,16 @@ const pineCashFlowPeriods = `
 // last regular trading bar of the fiscal quarter, including quarter-end holidays.
 const pineCashFlowFiscalClose = pineFinancialProjection + pineLastFiscalTradingBar
 
+// The last trading day of the fiscal period: the symbol's last price in the
+// period, or the exchange's last open day when the site holds no price for the
+// period (a statement older than the site's price history, which TradingView
+// still plots on its own bars).
 const pineLastFiscalTradingBar = `
-    SELECT date FROM prices WHERE symbol=$1 AND date<=r.date AND date>=date_trunc('month',r.date)-interval '2 months'
-    ORDER BY date DESC LIMIT 1
+    SELECT date FROM (
+      SELECT date FROM prices WHERE symbol=$1 AND date<=r.date AND date>=date_trunc('month',r.date)-interval '2 months'
+      UNION ALL
+      SELECT c.date FROM market_calendar c WHERE c.is_open AND c.date<=r.date AND c.date>=date_trunc('month',r.date)-interval '2 months'
+        AND NOT EXISTS (SELECT 1 FROM prices p WHERE p.symbol=$1 AND p.date<=r.date AND p.date>=date_trunc('month',r.date)-interval '2 months')
+    ) days ORDER BY date DESC LIMIT 1
   ) bar WHERE r.preferred=1
 `
