@@ -1,0 +1,164 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-events-20261204.pine",
+  "source_sha256": "dfb6be8f656bba26f41e46d4be7d134226dde2fd5fd05b4ede753bf8d238166b",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-events-20261204-2330-1D.json.gz",
+      "packed_sha256": "b079dfcc9d6045f6fbd62a1a16c56e24041fc2228bfa4d8a9fdbd9e9ae460334",
+      "json_sha256": "451da05f28721449da02cf4e7ddd229c98571aefeb92d40724332e9981803b08",
+      "captured": "2026-12-03T20:09:56.018Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 27,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-events-20261204-0050-1D.json.gz",
+      "packed_sha256": "b538d40b8e5aad501d6b0f6ffdebc761baffadd364b8062c3253565d86267da9",
+      "json_sha256": "23e5c0c36963bd09968c42c048bf8b9d47bb4c221ffb7397fafef821f7bf0571",
+      "captured": "2026-12-03T20:10:06.220Z",
+      "symbol": "TWSE_DLY:0050",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 5213,
+      "plots": 27,
+      "first": "2005-06-30",
+      "last": "2026-12-03",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-events-20261204-2454-1D.json.gz",
+      "packed_sha256": "d97fc652f99cc83d0843c36b9d406cf6bd78fcc8893b1e598b5745969d3fa59d",
+      "json_sha256": "c9542efe8d6715293e97be250002602929d68645596c08f14a0cb6b27b35c76e",
+      "captured": "2026-12-03T20:10:16.680Z",
+      "symbol": "TWSE_DLY:2454",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 6219,
+      "plots": 27,
+      "first": "2001-07-23",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Constants",
+      "name": "earnings.actual",
+      "columns": [
+        "EV:earnings.actual"
+      ]
+    },
+    {
+      "kind": "Constants",
+      "name": "earnings.estimate",
+      "columns": [
+        "EV:earnings.estimate"
+      ]
+    },
+    {
+      "kind": "Constants",
+      "name": "earnings.standardized",
+      "columns": [
+        "EV:earnings.standardized"
+      ]
+    },
+    {
+      "kind": "Constants",
+      "name": "dividends.gross",
+      "columns": [
+        "EV:dividends.gross"
+      ]
+    },
+    {
+      "kind": "Constants",
+      "name": "dividends.net",
+      "columns": [
+        "EV:dividends.net"
+      ]
+    },
+    {
+      "kind": "Constants",
+      "name": "splits.numerator",
+      "columns": [
+        "EV:splits.numerator"
+      ]
+    },
+    {
+      "kind": "Constants",
+      "name": "splits.denominator",
+      "columns": [
+        "EV:splits.denominator"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "request.earnings",
+      "columns": [
+        "EV:earnings.actual",
+        "EV:earnings.estimate",
+        "EV:earnings.standardized",
+        "earnings_actual_gaps"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "request.dividends",
+      "columns": [
+        "EV:dividends.gross",
+        "EV:dividends.net",
+        "dividends_gross_gaps"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "request.splits",
+      "columns": [
+        "EV:splits.numerator",
+        "EV:splits.denominator"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "request.currency_rate",
+      "columns": [
+        "currency_USD_TWD",
+        "currency_TWD_USD",
+        "currency_JPY_TWD",
+        "currency_EUR_USD"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "request.economic",
+      "columns": [
+        "economic_TW_INTR",
+        "economic_TW_CPI",
+        "economic_TW_IRYY",
+        "economic_TW_UR",
+        "economic_US_INTR",
+        "economic_US_CPI",
+        "economic_US_NFP"
+      ]
+    }
+  ],
+  "site": {
+    "file": "pine-site-taiwan-v6-events-20261204-api.json",
+    "sha256": "76d9c939b109aabd2d1c64afd0a60b2331cbc0e98a6e74bfa7a8bfd43c8d4890"
+  }
+}

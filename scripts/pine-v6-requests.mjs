@@ -1,0 +1,17 @@
+// The data requests with literal arguments that a native v6 probe makes, as
+// the Pine runtime asks the stock page for them (web/src/pine-requests.ts):
+// kind, ticker and field as the event arguments, period for financials, and
+// the key of the site API path (web/src/pine-events.ts).
+export function probeRequests(source, ticker) {
+  const requests = []
+  for (const [, field, period] of source.matchAll(/request\.financial\(syminfo\.tickerid, "([A-Z0-9_]+)", "([A-Z]+)"/g))
+    requests.push({kind: 'financial', ticker, key: ticker.toUpperCase(), field, period})
+  for (const [, kind, , field] of source.matchAll(/request\.(earnings|dividends|splits)\(syminfo\.tickerid, (earnings|dividends|splits)\.(\w+)/g))
+    requests.push({kind, ticker, key: ticker.toUpperCase(), field})
+  for (const [, from, to] of source.matchAll(/request\.currency_rate\("([A-Z]{3})", "([A-Z]{3})"/g))
+    requests.push({kind: 'currency_rate', ticker: from, key: from, field: to})
+  for (const [, country, field] of source.matchAll(/request\.economic\("([A-Z]+)", "([A-Z0-9]+)"/g))
+    requests.push({kind: 'economic', ticker: country, key: country, field})
+  const seen = new Set()
+  return requests.filter(r => { const id = [r.kind, r.ticker, r.field, r.period].join('|'); return !seen.has(id) && seen.add(id) })
+}

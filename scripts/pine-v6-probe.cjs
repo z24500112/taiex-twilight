@@ -80,10 +80,10 @@ async function siteData(index) {
     // The data requests the probe makes with literal arguments on its own
     // symbol, answered as the stock page answers them (web/src/pine-events.ts).
     async events(source, ticker) {
-      const calls = [...source.matchAll(/request\.financial\(syminfo\.tickerid, "([A-Z0-9_]+)", "([A-Z]+)"/g)]
-      return Promise.all(calls.map(async ([, field, period]) => {
-        const request = {kind: 'financial', ticker, field, period}
-        try { return {...request, dataset: await loadPineEventDataset('financial', ticker, field, period, snapshot.through, siteRead)} }
+      const {probeRequests} = await import('./pine-v6-requests.mjs')
+      return Promise.all(probeRequests(source, ticker).map(async ({kind, ticker, field, period}) => {
+        const request = {kind, ticker, field, period}
+        try { return {...request, dataset: await loadPineEventDataset(kind, ticker, field, period, snapshot.through, siteRead)} }
         catch (error) { return {...request, error: {message: error.message, status: error.status}} }
       }))
     },

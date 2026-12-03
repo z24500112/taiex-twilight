@@ -1,0 +1,34 @@
+//@version=6
+indicator("P v6 events", precision=16, calc_bars_count=10000)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+plot(request.earnings(syminfo.tickerid, earnings.actual, ignore_invalid_symbol = true), "EV:earnings.actual")
+plot(request.earnings(syminfo.tickerid, earnings.estimate, ignore_invalid_symbol = true), "EV:earnings.estimate")
+plot(request.earnings(syminfo.tickerid, earnings.standardized, ignore_invalid_symbol = true), "EV:earnings.standardized")
+plot(request.earnings(syminfo.tickerid, earnings.actual, gaps = barmerge.gaps_on, ignore_invalid_symbol = true), "earnings_actual_gaps")
+plot(request.dividends(syminfo.tickerid, dividends.gross, ignore_invalid_symbol = true), "EV:dividends.gross")
+plot(request.dividends(syminfo.tickerid, dividends.net, ignore_invalid_symbol = true), "EV:dividends.net")
+plot(request.dividends(syminfo.tickerid, dividends.gross, gaps = barmerge.gaps_on, ignore_invalid_symbol = true), "dividends_gross_gaps")
+plot(request.splits(syminfo.tickerid, splits.numerator, ignore_invalid_symbol = true), "EV:splits.numerator")
+plot(request.splits(syminfo.tickerid, splits.denominator, ignore_invalid_symbol = true), "EV:splits.denominator")
+plot(request.currency_rate("USD", "TWD", ignore_invalid_currency = true), "currency_USD_TWD")
+plot(request.currency_rate("TWD", "USD", ignore_invalid_currency = true), "currency_TWD_USD")
+plot(request.currency_rate("JPY", "TWD", ignore_invalid_currency = true), "currency_JPY_TWD")
+plot(request.currency_rate("EUR", "USD", ignore_invalid_currency = true), "currency_EUR_USD")
+plot(request.economic("TW", "INTR", ignore_invalid_symbol = true), "economic_TW_INTR")
+plot(request.economic("TW", "CPI", ignore_invalid_symbol = true), "economic_TW_CPI")
+plot(request.economic("TW", "IRYY", ignore_invalid_symbol = true), "economic_TW_IRYY")
+plot(request.economic("TW", "UR", ignore_invalid_symbol = true), "economic_TW_UR")
+plot(request.economic("US", "INTR", ignore_invalid_symbol = true), "economic_US_INTR")
+plot(request.economic("US", "CPI", ignore_invalid_symbol = true), "economic_US_CPI")
+plot(request.economic("US", "NFP", ignore_invalid_symbol = true), "economic_US_NFP")
+plot(request.economic("TW", "GDP", ignore_invalid_symbol = true), "economic_TW_GDP")
+// @check request.earnings EV:earnings.actual EV:earnings.estimate EV:earnings.standardized earnings_actual_gaps
+// @check request.dividends EV:dividends.gross EV:dividends.net dividends_gross_gaps
+// @check request.splits EV:splits.numerator EV:splits.denominator
+// @check request.currency_rate currency_USD_TWD currency_TWD_USD currency_JPY_TWD currency_EUR_USD
+// @check request.economic economic_TW_INTR economic_TW_CPI economic_TW_IRYY economic_TW_UR economic_US_INTR economic_US_CPI economic_US_NFP

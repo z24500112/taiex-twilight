@@ -18,6 +18,9 @@ const quarterlyWeightedShareDecimals: Readonly<Record<string, number>> = { 'TWSE
 // The API's answer to an invalid financial ID or period. Its other 422
 // answers to a financial request mean that the site has no usable value.
 const pineInvalidFinancial = '無效的財報欄位或期間'
+// The API's answers to a valid economic series or currency pair without site data.
+const pineMissingEconomic = '本站尚無對應的總經資料集'
+const pineMissingRates = '本站尚未匯入 '
 
 /** Source timestamps use Unix milliseconds and retain the data provider's session. */
 export async function loadPineEventDataset(
@@ -45,6 +48,10 @@ export async function loadPineEventDataset(
     // reports why: no source, no matching filing, or conflicting lines.
     if (kind === 'financial' && (error as {status?: number}).status === 422 &&
         (error as Error).message !== pineInvalidFinancial) return { items: [], unit: '' }
+    // The same holds for an economic series or a supported currency pair that
+    // the site has not imported: na, not a stopped script.
+    if ((error as {status?: number}).status === 422 && (kind === 'economic' && (error as Error).message === pineMissingEconomic ||
+        kind === 'currency_rate' && (error as Error).message.startsWith(pineMissingRates))) return { items: [], unit: '' }
     throw error
   }
   if (kind !== 'financial' || period !== 'FQ' || data.unit !== 'shares' ||

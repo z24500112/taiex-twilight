@@ -38,6 +38,12 @@ test('invalid Pine tickers and unsupported financial sources have different stat
   const invalid = Object.assign(new Error('無效的財報欄位或期間'), { status: 422 })
   await assert.rejects(loadPineEventSeries('financial', 'TWSE:2330', 'TOTAL_ASSETS', 'TTM', '2020-06-04', async () => { throw invalid }), error => error === invalid)
   await assert.rejects(loadPineEventSeries('earnings', 'TWSE:2330', 'actual', undefined, '2020-06-04', fetchMissingSource), error => error === unsupported)
+  // An economic series or a supported currency pair the site lacks plots na;
+  // an unsupported currency still stops the script.
+  const answer = message => async () => { throw Object.assign(new Error(message), { status: 422 }) }
+  assert.deepEqual(await loadPineEventSeries('economic', 'TW', 'GDP', undefined, '2020-06-04', answer('本站尚無對應的總經資料集')), [])
+  assert.deepEqual(await loadPineEventSeries('currency_rate', 'USD', 'TWD', undefined, '2020-06-04', answer('本站尚未匯入 USD/TWD 的臺灣銀行牌告匯率')), [])
+  await assert.rejects(loadPineEventSeries('currency_rate', 'XYZ', 'TWD', undefined, '2020-06-04', answer('本站匯率資料集未收錄 XYZ')), { status: 422 })
 })
 
 test('quarterly share precision retains dates, missing values, integral counts and other source series',async()=>{
