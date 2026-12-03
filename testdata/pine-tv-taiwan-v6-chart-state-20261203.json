@@ -37,6 +37,23 @@
       "first": "2026-03-02",
       "last": "2026-12-03",
       "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-chart-state-20261203-60.json.gz",
+      "packed_sha256": "c4b1e9d79f7cd90efef8ef0320f7ea33a301951369dc4ad14dc95fb3343c79bc",
+      "json_sha256": "471d6e267a5ce00ec57419c40f4142bdced77a0598b26737b667c70e957f77c1",
+      "captured": "2026-12-03T13:46:38.967Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 10000,
+      "plots": 53,
+      "first": "2018-09-11",
+      "last": "2026-12-03",
+      "console": []
     }
   ],
   "rows": [

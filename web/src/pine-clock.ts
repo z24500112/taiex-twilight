@@ -75,20 +75,20 @@ export function createPineClock(readYear:(year:number)=>Promise<SessionDate[]>, 
         const period=(time:number)=>zonedPeriod(time,target,String(info.exchangeHours||''),String(args.timezone),'23456')
         const zoned=period(source.openTime)
         if(zoned!==undefined){
-          if(main.unit==='' || main.unit==='S'){
-            // On an intraday chart the period closes at the next period's
-            // first session, and a bar of a session that opened before the
-            // chart's first bar has no period (native 5-minute 2330 probe).
-            if(!zoned || zoned.session<ctx.marketData[0].openTime)return NaN
-            return field==='openTime'?zoned.start:zoned.next
-          }
-          if(!zoned || field==='openTime')return zoned?.start??NaN
+          const intraday=main.unit==='' || main.unit==='S'
+          // On an intraday chart a bar of a session that opened before the
+          // chart's first bar has no period (native 5-minute 2330 probe).
+          if(!zoned || intraday && zoned.session<ctx.marketData[0].openTime)return NaN
+          if(field==='openTime')return zoned.start
           // The close is projected on the period's first chart bar. It stays
           // na for the whole period when that bar opens after it, as on the
           // first bar after a week-long holiday read in another time zone.
           let first=ctx.idx-Math.max(0,chartBack)
           while(first>0 && period(ctx.marketData[first-1].openTime)?.key===zoned.key)first--
-          return ctx.marketData[first].openTime<zoned.end?zoned.end:NaN
+          if(ctx.marketData[first].openTime>=zoned.end)return NaN
+          // An intraday chart closes the period at the next period's first
+          // session (native 5- and 60-minute probes).
+          return intraday?zoned.next:zoned.end
         }
       }
       if(args.session){
