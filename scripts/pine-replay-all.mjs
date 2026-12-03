@@ -1,8 +1,9 @@
-// Usage: node scripts/pine-replay-all.mjs <preview> --stage <dir> [--only <regex>] [--jobs <n>] [--timeout <seconds>] [--promote]
+// Usage: node scripts/pine-replay-all.mjs <preview> --stage <dir> [--only <regex>] [--jobs <n>] [--timeout <seconds>] [--resume] [--promote]
 // Replays every resolved entry of reports/pine-replay-manifest.json on the given
 // preview build. Reports are written to the stage directory, never to reports/.
 // Each staged report is compared with the recorded one, ignoring the build
-// hashes, and classified as same, differs, failed or timeout. --promote copies
+// hashes, and classified as same, differs, failed or timeout. --resume compares
+// a report already staged by an interrupted run instead of replaying it. --promote copies
 // the staged reports classified as same over the recorded ones.
 import {spawn} from 'node:child_process'
 import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs'
@@ -35,8 +36,19 @@ function differences(recorded, replayed, path = '', found = []) {
   return found
 }
 
+function classify(entry, staged, seconds) {
+  let replayed
+  try { replayed = JSON.parse(readFileSync(staged, 'utf8')) } catch (error) {
+    return {report:entry.report, result:'failed', seconds, error:`staged report is not JSON: ${error.message}`}
+  }
+  const paths = differences(JSON.parse(readFileSync(resolve(root, entry.report), 'utf8')), replayed)
+  return {report:entry.report, result:paths.length ? 'differs' : 'same', seconds, runtime_sha256:replayed.runtime_sha256 ?? null,
+    ...(paths.length && {paths})}
+}
+
 function run(entry) {
   const name = basename(entry.report), staged = resolve(stageDir, name)
+  if (argv.includes('--resume') && existsSync(staged)) return Promise.resolve({...classify(entry, staged, 0), resumed:true})
   const args = [...entry.flags, entry.script, ...entry.args.map(word => word === '{report}' ? staged : word === '{preview}' ? preview : word)]
   const started = Date.now()
   return new Promise(done => {
@@ -50,13 +62,7 @@ function run(entry) {
       clearTimeout(timer)
       const seconds = Math.round((Date.now() - started) / 1000)
       if (code !== 0 || !existsSync(staged)) return done({report:entry.report, result:'failed', code, seconds, output:output.slice(-1500)})
-      let replayed
-      try { replayed = JSON.parse(readFileSync(staged, 'utf8')) } catch (error) {
-        return done({report:entry.report, result:'failed', seconds, error:`staged report is not JSON: ${error.message}`})
-      }
-      const paths = differences(JSON.parse(readFileSync(resolve(root, entry.report), 'utf8')), replayed)
-      done({report:entry.report, result:paths.length ? 'differs' : 'same', seconds, runtime_sha256:replayed.runtime_sha256 ?? null,
-        ...(paths.length && {paths})})
+      done(classify(entry, staged, seconds))
     })
   })
 }

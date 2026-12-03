@@ -603,7 +603,7 @@
       "replay_sha256": "487f43b2c0e530abd5f6286749e65c5a43b5f0b73121afc4d3bf07f42bfd1fa9"
     }
   },
-  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "runtime_sha256": "21d7368347fba3075404df89f97dcabf857a62211d8b345018302b1846dc640e",
   "status": "model",
   "seriesTitles": [
     "Chart close time",

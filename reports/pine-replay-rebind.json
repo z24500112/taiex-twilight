@@ -1,0 +1,910 @@
+{
+  "description": "Replay of reports/pine-replay-manifest.json on the frozen Phase 1 preview build. Reports classified as same were promoted by scripts/pine-replay-promote.mjs, except those bound to the stock page renderer, a legend or workspace companion, or a partner that did not replay identically.",
+  "runtime_sha256": "21d7368347fba3075404df89f97dcabf857a62211d8b345018302b1846dc640e",
+  "count": {
+    "same": 140,
+    "differs": 21,
+    "failed": 16,
+    "skipped": 84
+  },
+  "results": [
+    {
+      "report": "reports/pine-corpus.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-dataset-syntax.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-footprint-parity.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-language-parity.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-legacy-parity.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-margin-parity.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-request-depth-parity.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-security-parity.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-series-parity.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-session-parity.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-strategy-parity.json",
+      "result": "differs",
+      "paths": [
+        "nativeConditionalOrders.localMagnifier.message",
+        "nativeHistoricalFills.localRestriction.message"
+      ]
+    },
+    {
+      "report": "reports/pine-ta-parity.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-3321-capital.json",
+      "result": "differs",
+      "paths": [
+        "inputs.site",
+        "inputs.records",
+        "inputs.adjusted",
+        "inputs.exchange",
+        "inputs.terms",
+        "inputs.revisions",
+        "api",
+        "cases.0.site",
+        "cases.1.site",
+        "cases.2.site",
+        "cases.3.site",
+        "cases.4.site",
+        "cases.5.site",
+        "cases.6.site",
+        "cases.7.site",
+        "cases.8.site",
+        "cases.9.site",
+        "cases.10.site",
+        "cases.11.site",
+        "independent"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-account-currency.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-active-inputs.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-annual-shares.json",
+      "result": "failed",
+      "reason": "expression evaluated to a falsy value: assert.ok(financialReplaySourcesMatch(spec.supportingSources)) at main (C:\\Users\\User\\Documents\\ChatGPT\\台灣股票\\web\\tests\\browser\\pine-taiwan-annual-shares.cjs:45:10) { generatedMessage: true, code: 'ERR_ASSERTION', actual: false, expected: true, operator: '==' } "
+    },
+    {
+      "report": "reports/pine-taiwan-assignments.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-atr-windows.json",
+      "result": "differs",
+      "paths": [
+        "implementation_sha256"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-balance-ratios.json",
+      "result": "failed",
+      "reason": "xpression evaluated to a falsy value: assert.ok(financialReplaySourcesMatch(spec.supportingSources)) at main (C:\\Users\\User\\Documents\\ChatGPT\\台灣股票\\web\\tests\\browser\\pine-taiwan-balance-ratios.cjs:73:10) { generatedMessage: true, code: 'ERR_ASSERTION', actual: false, expected: true, operator: '==' } "
+    },
+    {
+      "report": "reports/pine-taiwan-balance-sheets.json",
+      "result": "failed",
+      "reason": "ON]: The expression evaluated to a falsy value: assert.ok(financialReplaySourcesMatch(spec.supportingSources)) at main (C:\\Users\\User\\Documents\\ChatGPT\\台灣股票\\scripts\\pine-taiwan-balance-sheets.cjs:22:10) { generatedMessage: true, code: 'ERR_ASSERTION', actual: false, expected: true, operator: '==' } "
+    },
+    {
+      "report": "reports/pine-taiwan-bands.json",
+      "result": "differs",
+      "paths": [
+        "baseline"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-bar-states.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-book-value.json",
+      "result": "failed",
+      "reason": "he expression evaluated to a falsy value: assert.ok(financialReplaySourcesMatch(site.supportingSources)) at main (C:\\Users\\User\\Documents\\ChatGPT\\台灣股票\\web\\tests\\browser\\pine-taiwan-book-value.cjs:43:10) { generatedMessage: true, code: 'ERR_ASSERTION', actual: false, expected: true, operator: '==' } "
+    },
+    {
+      "report": "reports/pine-taiwan-boolean.json",
+      "result": "differs",
+      "paths": [
+        "baseline"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-calculation-modes.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-calendar-transitions.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-candle-paths.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-chart-endpoints.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-chart-types.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-clock-boundaries.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-clock-composition.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-color-calls.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-color-series.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-common-shares.json",
+      "result": "failed",
+      "reason": "ed to a falsy value: assert.ok(financialReplaySourcesMatch(commonShareSources(spec,annualShareFixture.sha256))) at main (C:\\Users\\User\\Documents\\ChatGPT\\台灣股票\\scripts\\pine-taiwan-common-shares.cjs:29:10) { generatedMessage: true, code: 'ERR_ASSERTION', actual: false, expected: true, operator: '==' } "
+    },
+    {
+      "report": "reports/pine-taiwan-corporate-calendar.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-cross-ranges.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-currency-codes.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-currency-literals.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-declaration.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-declared-main-period.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-direction.json",
+      "result": "differs",
+      "paths": [
+        "baseline"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-display.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-dollar.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-drawing-arrays.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-drawing-constants.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-drawings.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-enum-inputs.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-equity-arithmetic.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-equity-extremes.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-equity-ticker-options.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-etf-volume.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-exchange-volume.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-exits.json",
+      "result": "differs",
+      "paths": [
+        "baseline"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-field-selectors.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-filed-sources.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-financial-precision.json",
+      "result": "failed",
+      "reason": "feature and might change at any time (Use `node --trace-warnings ...` to show where the warning was created) {\"exports\":87,\"native\":{\"models\":87,\"compared\":172561,\"differences\":0},\"site\":{\"models\":87,\"compared\":172561,\"differences\":31975},\"sameInputs\":{\"models\":87,\"compared\":55946,\"differences\":0}} "
+    },
+    {
+      "report": "reports/pine-taiwan-fiscal-growth.json",
+      "result": "failed",
+      "reason": "\\ChatGPT\\台灣股票\\web\\tests\\browser\\pine-taiwan-fiscal-growth.cjs:109:50) { generatedMessage: false, code: 'ERR_ASSERTION', actual: '371c569b05fcec18c03702423e6eb48065b6b2e82050cc46545030de14b1de84', expected: 'b914cbe709f5b7cf5af8dc52ad8e5f05601270c02593864483820b63050399a9', operator: 'strictEqual' } "
+    },
+    {
+      "report": "reports/pine-taiwan-footprint-rows.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-for.json",
+      "result": "differs",
+      "paths": [
+        "inputs.site",
+        "inputs.daily",
+        "inputs.minute_api",
+        "summary.site.compared",
+        "summary.site.missing",
+        "summary.shortSite.compared",
+        "cases.0.site",
+        "cases.1.site",
+        "cases.2.site",
+        "cases.3.site",
+        "cases.4.site",
+        "cases.5.site",
+        "cases.6.site",
+        "cases.7.site",
+        "cases.8.site",
+        "shortCases.0.site",
+        "shortCases.1.site",
+        "shortCases.2.site",
+        "baseline"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-format-constants.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-format-types.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-function-history.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-function-overloads.json",
+      "result": "differs",
+      "paths": [
+        "fixture",
+        "fixture_sha256",
+        "hourly",
+        "cases.0.tag",
+        "cases.0.csv_sha256",
+        "cases.0.native.checks",
+        "cases.0.native.missing",
+        "cases.0.native.stats.step",
+        "cases.0.native.stats.close[0].calls",
+        "cases.0.native.stats.close[0].calls[1]",
+        "cases.0.native.stats.close[0].x",
+        "cases.0.native.stats.close[0].x[1]",
+        "cases.0.native.stats.close[0].x[2]",
+        "cases.0.native.stats.close[0].doubled[1]",
+        "cases.0.native.stats.open[0].calls",
+        "cases.0.native.stats.open[0].calls[1]",
+        "cases.0.native.stats.open[0].x",
+        "cases.0.native.stats.open[0].x[1]",
+        "cases.0.native.stats.open[0].x[2]",
+        "cases.0.native.stats.open[0].doubled[1]"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-half-year-balances.json",
+      "result": "differs",
+      "paths": [
+        "fixture",
+        "fixture_sha256",
+        "site.file",
+        "site.sha256",
+        "history.file",
+        "history.sha256",
+        "market",
+        "api.before",
+        "api.after",
+        "api.file",
+        "api.sha256",
+        "api.response_sha256",
+        "cases.0.timeframe",
+        "cases.0.tag",
+        "cases.0.csv_sha256",
+        "cases.0.siteBars",
+        "cases.0.before",
+        "cases.0.after.matchedCandles",
+        "cases.0.after.candle_sha256",
+        "cases.0.after.excluded.different volume"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-halts.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-history-buffers.json",
+      "result": "failed",
+      "reason": " inputs 12 differences 0 contract-offset-time model 0 same inputs 12 differences 0 contract-offset-time-close model 0 same inputs 12 differences 0 contract-offset-volume model 0 same inputs 12 differences 0 contract-offset-hl2 model 0 same inputs 12 differences 0 Native diagnostics matched 23 of 24 "
+    },
+    {
+      "report": "reports/pine-taiwan-holder-profiles.json",
+      "result": "failed",
+      "reason": " holders', 0 ], [ 'GWC holders', 0 ], [ 'TSC holders', 0 ], [ 'ETF holders', 0 ], [ 'HonHaiW holders', 0 ] ] [ [ 'ETF', 1 ] ] after issuer TWSE_DLY:2330 model [ [ 'Chart holders', 300 ], [ 'HonHai holders', 0 ], [ 'GWC holders', 0 ], [ 'ETF holders', 0 ], [ 'Weekly holders', 42 ] ] [ [ 'ETF', 1 ] ] "
+    },
+    {
+      "report": "reports/pine-taiwan-hour-grid.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-inputs.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-issuer-profiles.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-iteration.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-legacy-calendar-deltas.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-legacy-colors.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-legacy-merge-options.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-legacy-params.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-legacy-ranks.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-legacy-type-checks.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-libraries.json",
+      "result": "differs",
+      "paths": [
+        "inputs.site",
+        "inputs.daily",
+        "inputs.minute_api",
+        "cases.0.ta14.site",
+        "cases.1.ta14.site",
+        "cases.2.ta14.site",
+        "cases.3.site",
+        "cases.4.site",
+        "cases.5.site",
+        "cases.6.site",
+        "cases.7.site",
+        "cases.8.site",
+        "cases.9.site",
+        "cases.10.site",
+        "summary.site.compared",
+        "summary.site.missing",
+        "baseline"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-live-intrabars.json",
+      "result": "differs",
+      "paths": [
+        "feed_sha256"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-loop-data.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-lower-timeframes.json",
+      "result": "differs",
+      "paths": [
+        "inputs.site",
+        "inputs.daily",
+        "inputs.minute_api",
+        "cases.0.site",
+        "cases.1.site",
+        "cases.2.site",
+        "cases.3.site",
+        "cases.4.site",
+        "cases.5.site",
+        "cases.6.site",
+        "cases.7.site",
+        "cases.8.site",
+        "cases.9.site",
+        "cases.10.site",
+        "cases.11.site",
+        "cases.12.site",
+        "cases.13.site",
+        "cases.14.site",
+        "cases.15.site",
+        "summary.site"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-margin-calls.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-marker-glyphs.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-minute-constituents.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-minute-evidence.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-minute-exits.json",
+      "result": "differs",
+      "paths": [
+        "baseline"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-mixed-oca.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-mode-library.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-momentum.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-named-palette.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-nested-arguments.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-nested-expressions.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-nested-ltf.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-nested-merges.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-nested-stock-history.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-nested-ticker.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-oscillators.json",
+      "result": "differs",
+      "paths": [
+        "baseline"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-panel-constants.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-peer-calendar.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-peer-prices.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-pivot-levels.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-plot-budget.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-plot-offset.json",
+      "result": "differs",
+      "paths": [
+        "baseline"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-plot-styles.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-polyline-allocation.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-polyline-collection.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-polylines.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-price-arrows.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-price-grid.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-price-math.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-price-sources.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-profile-capital.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-profit-margins.json",
+      "result": "failed",
+      "reason": "se `node --trace-warnings ...` to show where the warning was created) {\"exports\":59,\"diagnosticsMatched\":4,\"site\":{\"models\":59,\"compared\":705552,\"differences\":196774},\"samePrices\":{\"models\":59,\"compared\":292496,\"differences\":25863},\"nativePrices\":{\"models\":59,\"compared\":705552,\"differences\":71759}} "
+    },
+    {
+      "report": "reports/pine-taiwan-quarterly-precision.json",
+      "result": "failed",
+      "reason": "e warning was created) 1D model [ 308, 17, 308, 17, 0 ] 1W model [ 308, 17, 308, 17, 0 ] 1M model [ 308, 17, 308, 17, 0 ] 1 model [ 308, 17, 0, 0, 8 ] 5 model [ 308, 17, 0, 0, 0 ] 10 model [ 308, 17, 0, 0, 0 ] 15 model [ 308, 17, 0, 0, 0 ] 30 model [ 308, 17, 0, 0, 0 ] 60 model [ 308, 17, 0, 0, 0 ] "
+    },
+    {
+      "report": "reports/pine-taiwan-quarterly-sources.json",
+      "result": "failed",
+      "reason": "1D 24 model 6448 819 QW 1D 19 model 696 0 QW 1W 19 model 667 0 QW 1M 19 model 667 0 QW 1 19 model 464 0 QW 5 19 model 580 0 QW 10 19 model 638 0 QW 15 19 model 638 0 QW 30 19 model 551 0 QW 60 19 model 580 0 QW 1D 21 model 696 0 QW 1D 24 model 696 192 QH 1W 24 model 6448 819 QH 1M 24 model 6448 819 "
+    },
+    {
+      "report": "reports/pine-taiwan-quartiles.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-quote-strings.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-range-boxes.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-regular-minutes.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-relative-v3.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-renko.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-request-budget.json",
+      "result": "differs",
+      "paths": [
+        "baseline"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-request-count.json",
+      "result": "differs",
+      "paths": [
+        "baseline"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-request-expressions.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-resolution-units.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-revenue-costs.json",
+      "result": "failed",
+      "reason": "se `node --trace-warnings ...` to show where the warning was created) {\"exports\":54,\"diagnosticsMatched\":0,\"site\":{\"models\":54,\"compared\":435744,\"differences\":132957},\"samePrices\":{\"models\":54,\"compared\":209312,\"differences\":27179},\"nativePrices\":{\"models\":54,\"compared\":435744,\"differences\":58994}} "
+    },
+    {
+      "report": "reports/pine-taiwan-runtime-locations.json",
+      "result": "failed",
+      "reason": "tatus\":\"diagnostic\",\"phase\":\"runtime\",\"message\":\"RE10119 · Error on bar 451: 'line.get_price' must be used with lines created using 'xloc=xloc.bar_index'.\",\"matched\":true} {\"summary\":{\"cases\":2,\"inputBars\":454,\"values\":{\"compared\":3267,\"missing\":0,\"differences\":297},\"diagnostics\":7},\"passed\":false} "
+    },
+    {
+      "report": "reports/pine-taiwan-scope-history.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-script-names.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-series-windows.json",
+      "result": "differs",
+      "paths": [
+        "baseline"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-session-flags.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-signal-markers.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-signed-volume-repeat.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-signed-volume.json",
+      "result": "failed",
+      "reason": "t any time (Use `node --trace-warnings ...` to show where the warning was created) {\"native\":{\"models\":28,\"timeouts\":2,\"compared\":125440,\"differences\":0},\"site\":{\"models\":30,\"timeouts\":0,\"compared\":142240,\"differences\":63297},\"sameInputs\":{\"models\":30,\"timeouts\":0,\"compared\":52855,\"differences\":0}} "
+    },
+    {
+      "report": "reports/pine-taiwan-source-lines.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-stochastic.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-stock-sizes.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-strategy-account.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-strategy-constants.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-strategy-fees.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-strategy-positions.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-strategy-sizing.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-strokes.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-symbols.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-synthetic-intrabars.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-table-cells.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-table-indices.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-table-rows.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-tables.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-ticker-context.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-ticker-inherit.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-ticker-stock-options.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-timeframe-arguments.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-timeframe-flags.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-timeframe-seconds.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-timestamps.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-trade-records.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-trade-values.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-trend-events.json",
+      "result": "differs",
+      "paths": [
+        "baseline"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-trix.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-true-range.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-tuple-controls.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-twenty-week.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-typed-assignments.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-volume-format.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-volume-history.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-volume-indicators.json",
+      "result": "failed",
+      "reason": "\"compared\":4200,\"differences\":0},{\"compared\":552,\"differences\":0}],[\"30\",7,0,{\"compared\":182,\"differences\":0},{\"compared\":28,\"differences\":0}],[\"60\",69,0,{\"compared\":4200,\"differences\":0},{\"compared\":276,\"differences\":0}],[\"60\",6,1,{\"compared\":182,\"differences\":0},{\"compared\":34,\"differences\":0}]]} "
+    },
+    {
+      "report": "reports/pine-taiwan-volume-periods.json",
+      "result": "differs",
+      "paths": [
+        "baseline"
+      ]
+    },
+    {
+      "report": "reports/pine-taiwan-volume-pressure.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-weekdays.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-weekly-benchmark.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-weekly-inputs.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-weekly-merge-inputs.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-weighted-indicators.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-window-momentum.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-taiwan-zigzag-sampled.json",
+      "result": "same"
+    },
+    {
+      "report": "reports/pine-volume-parity.json",
+      "result": "same"
+    }
+  ]
+}
