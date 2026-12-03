@@ -23,6 +23,26 @@ const read = (name, digest) => {
 }
 const inputs = ['P:open', 'P:high', 'P:low', 'P:close', 'P:volume', 'P:time_close']
 
+// The exchange calendar the engine asks for, by year. Up to the last captured
+// bar it is the bars' own trading days (a day without a bar is closed);
+// after it, the site's published schedule from the calendar snapshot.
+const calendarSnapshot = 'pine-site-calendar-multiples-20261124.json'
+function tradingCalendars(bars) {
+  const day = ms => new Date(ms + 8 * 3600000).toISOString().slice(0, 10)
+  const traded = new Set(bars.map(bar => day(bar.time)))
+  const first = day(bars[0].time), last = day(bars.at(-1).time), years = {}
+  // Before the first captured bar, which only precedes the verification
+  // window, weekdays count as open.
+  for (let t = Date.parse(first.slice(0, 4) + '-01-01T00:00:00Z'); ; t += 86400000) {
+    const date = new Date(t).toISOString().slice(0, 10), weekday = new Date(t).getUTCDay()
+    if (date > last) break
+    ;(years[date.slice(0, 4)] ??= []).push({date, open: date < first ? weekday !== 0 && weekday !== 6 : traded.has(date)})
+  }
+  for (const row of JSON.parse(readFileSync(path.join(testdata, calendarSnapshot), 'utf8')))
+    if (row.date > last) (years[row.date.slice(0, 4)] ??= []).push(row)
+  return years
+}
+
 // The chart's own symbol settings, in the engine's symbol information shape.
 function symbolInfo(chart) {
   const info = chart.symbolInfo
@@ -66,7 +86,7 @@ async function main() {
       const market = {symbol: capture.chart.symbol, session: capture.chart.sessionId ?? 'regular',
         timeframe: capture.chart.resolution, symbolInfo: symbolInfo(capture.chart)}
       const compared = titles.filter(t => !inputs.includes(t))
-      const run = await executeChart(page, source, bars, market, false, compared, [], [], 'static', {}, [], {fullDiagnostic: true})
+      const run = await executeChart(page, source, bars, market, false, compared, [], [], 'static', {}, [], {fullDiagnostic: true, calendars: tradingCalendars(bars)})
       const summary = {file: ref.file, symbol: market.symbol, resolution: market.timeframe, bars: bars.length,
         status: run.status, ...(run.message && {message: run.message}), columns: {}}
       if (run.status === 'model') {

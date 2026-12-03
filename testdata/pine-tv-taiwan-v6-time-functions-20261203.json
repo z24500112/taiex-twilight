@@ -1,0 +1,270 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-time-functions-20261203.pine",
+  "source_sha256": "c200c1b97aefad4b850b2a853c06c0874800f5476137fdb2457e346e195fc7fa",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-time-functions-20261203-1D.json.gz",
+      "packed_sha256": "37738126e21deb1ea305dc0cdbcc04ddaf3cbd1e49f464e652f0147787b48ab4",
+      "json_sha256": "8e8eeef74baa9d181b15b988812f866d021c44751569fe93dcf1581f886c2c14",
+      "captured": "2026-12-03T11:29:22.237Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 45,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Variables",
+      "name": "bar_index",
+      "columns": [
+        "V:bar_index"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "dayofmonth",
+      "columns": [
+        "V:dayofmonth"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "dayofweek",
+      "columns": [
+        "V:dayofweek"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "hour",
+      "columns": [
+        "V:hour"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "minute",
+      "columns": [
+        "V:minute"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "month",
+      "columns": [
+        "V:month"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "second",
+      "columns": [
+        "V:second"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "time",
+      "columns": [
+        "V:time"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "time_tradingday",
+      "columns": [
+        "V:time_tradingday"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "weekofyear",
+      "columns": [
+        "V:weekofyear"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "year",
+      "columns": [
+        "V:year"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "hl2",
+      "columns": [
+        "V:hl2"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "hlc3",
+      "columns": [
+        "V:hlc3"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "hlcc4",
+      "columns": [
+        "V:hlcc4"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "ohlc4",
+      "columns": [
+        "V:ohlc4"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "last_bar_index",
+      "columns": [
+        "V:last_bar_index"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "last_bar_time",
+      "columns": [
+        "V:last_bar_time"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "dayofmonth",
+      "columns": [
+        "F:dayofmonth utc"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "dayofweek",
+      "columns": [
+        "F:dayofweek new_york"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "hour",
+      "columns": [
+        "F:hour offset"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "minute",
+      "columns": [
+        "F:minute kolkata"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "month",
+      "columns": [
+        "F:month utc"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "second",
+      "columns": [
+        "F:second"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "weekofyear",
+      "columns": [
+        "F:weekofyear utc"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "year",
+      "columns": [
+        "F:year"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "timestamp",
+      "columns": [
+        "F:timestamp exchange",
+        "F:timestamp overflow",
+        "F:timestamp text"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "time",
+      "columns": [
+        "F:time weekly",
+        "F:time session",
+        "F:time timezone"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "time_close",
+      "columns": [
+        "F:time_close monthly",
+        "F:time_close timezone"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "na",
+      "columns": [
+        "F:na"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "nz",
+      "columns": [
+        "F:nz"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "fixnan",
+      "columns": [
+        "F:fixnan"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "int",
+      "columns": [
+        "F:int"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "float",
+      "columns": [
+        "F:float"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "bool",
+      "columns": [
+        "F:bool"
+      ]
+    }
+  ]
+}

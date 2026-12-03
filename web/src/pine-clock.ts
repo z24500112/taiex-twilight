@@ -1,5 +1,5 @@
 import {firstMonday,multiDayOpen,parsePineTimeframe,periodBounds,type SessionDate} from './pine-periods'
-import {projectExplicitSession} from './pine-session-clock'
+import {projectExplicitSession,zonedPeriod} from './pine-session-clock'
 
 const day = 86_400_000, week = 7*day, minute = 60_000
 type Period = ReturnType<typeof parsePineTimeframe>
@@ -71,6 +71,19 @@ export function createPineClock(readYear:(year:number)=>Promise<SessionDate[]>, 
       const source=ctx.marketData[ctx.idx-Math.max(0,chartBack)]
       if(!source)return NaN
       if(main.unit==='T'||target.unit==='T')return undefined
+      if(args.timezone && !args.session && !tfBack && chartBack>=0){
+        const period=(time:number)=>zonedPeriod(time,target,String(info.exchangeHours||''),String(args.timezone),'23456')
+        const zoned=period(source.openTime)
+        if(zoned!==undefined){
+          if(!zoned || field==='openTime')return zoned?.start??NaN
+          // The close is projected on the period's first chart bar. It stays
+          // na for the whole period when that bar opens after it, as on the
+          // first bar after a week-long holiday read in another time zone.
+          let first=ctx.idx-Math.max(0,chartBack)
+          while(first>0 && period(ctx.marketData[first-1].openTime)?.key===zoned.key)first--
+          return ctx.marketData[first].openTime<zoned.end?zoned.end:NaN
+        }
+      }
       if(args.session){
         const time=chartBack<0?this.project(ctx,'openTime',{bars_back:chartBack}):source.openTime
         if(time===undefined)return undefined

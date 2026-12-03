@@ -1,0 +1,314 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-chart-state-20261203.pine",
+  "source_sha256": "6cfe7c1d30d56a68c198923866306f90937f2bf50cd436877ce094eab3e56231",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-chart-state-20261203-1D.json.gz",
+      "packed_sha256": "28886a84c3f4c0245b7cc72e5bb72b3c9ab69a14a6dd8684c04a71dc082afcc1",
+      "json_sha256": "3be46e2fe281678a1471dc41df1a3f930c40f4310217e70b63dbd1dccf6e9b27",
+      "captured": "2026-12-03T11:29:56.054Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 53,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Variables",
+      "name": "barstate.isconfirmed",
+      "columns": [
+        "B:isconfirmed"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "barstate.isfirst",
+      "columns": [
+        "B:isfirst"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "barstate.ishistory",
+      "columns": [
+        "B:ishistory"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "barstate.islast",
+      "columns": [
+        "B:islast"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "barstate.islastconfirmedhistory",
+      "columns": [
+        "B:islastconfirmedhistory"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "barstate.isnew",
+      "columns": [
+        "B:isnew"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "barstate.isrealtime",
+      "columns": [
+        "B:isrealtime"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "session.isfirstbar",
+      "columns": [
+        "N:isfirstbar"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "session.isfirstbar_regular",
+      "columns": [
+        "N:isfirstbar_regular"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "session.islastbar",
+      "columns": [
+        "N:islastbar"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "session.islastbar_regular",
+      "columns": [
+        "N:islastbar_regular"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "session.ismarket",
+      "columns": [
+        "N:ismarket"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "session.ispostmarket",
+      "columns": [
+        "N:ispostmarket"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "session.ispremarket",
+      "columns": [
+        "N:ispremarket"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.isdaily",
+      "columns": [
+        "R:isdaily"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.isdwm",
+      "columns": [
+        "R:isdwm"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.isintraday",
+      "columns": [
+        "R:isintraday"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.isminutes",
+      "columns": [
+        "R:isminutes"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.ismonthly",
+      "columns": [
+        "R:ismonthly"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.isseconds",
+      "columns": [
+        "R:isseconds"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.isticks",
+      "columns": [
+        "R:isticks"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.isweekly",
+      "columns": [
+        "R:isweekly"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.main_period",
+      "columns": [
+        "R:main_period"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.multiplier",
+      "columns": [
+        "R:multiplier"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.period",
+      "columns": [
+        "R:period"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "timeframe.change",
+      "columns": [
+        "K:change weekly",
+        "K:change quarter"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "timeframe.in_seconds",
+      "columns": [
+        "K:in_seconds chart",
+        "K:in_seconds weekly"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "timeframe.from_seconds",
+      "columns": [
+        "K:from_seconds"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "chart.is_standard",
+      "columns": [
+        "H:is_standard"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "chart.is_heikinashi",
+      "columns": [
+        "H:is_heikinashi"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "chart.is_kagi",
+      "columns": [
+        "H:is_kagi"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "chart.is_linebreak",
+      "columns": [
+        "H:is_linebreak"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "chart.is_pnf",
+      "columns": [
+        "H:is_pnf"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "chart.is_range",
+      "columns": [
+        "H:is_range"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "chart.is_renko",
+      "columns": [
+        "H:is_renko"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "chart.point.from_index",
+      "columns": [
+        "Q:from_index index",
+        "Q:from_index price",
+        "Q:from_index time"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "chart.point.from_time",
+      "columns": [
+        "Q:from_time time",
+        "Q:from_time index"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "chart.point.now",
+      "columns": [
+        "Q:now index",
+        "Q:now time",
+        "Q:now price"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "chart.point.copy",
+      "columns": [
+        "Q:copy price"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "chart.point.new",
+      "columns": [
+        "Q:new time"
+      ]
+    }
+  ]
+}

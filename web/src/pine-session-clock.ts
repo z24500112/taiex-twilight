@@ -97,6 +97,40 @@ function selectBar(ranges:Bounds[],time:number,width:number,direction:Direction)
   return {start,end:Math.min(start+width,range.end)}
 }
 
+/**
+ * A weekly or monthly period requested in an explicit time zone without a
+ * session string. TradingView reads the symbol's session hours in that zone
+ * on Monday to Friday and ignores the exchange holiday calendar: the native
+ * time("M", "", "UTC") of January 2021 on 2330 opens at 09:00 UTC on the 1st,
+ * a Taiwan holiday. A bar belongs to the last session that opened at or
+ * before it, and the period is the week (Monday to Sunday) or month of that
+ * session's date. `key` identifies the period. Every 2330 daily bar since 1994
+ * of the native time("M", "", "UTC") and time_close("W", "", "America/New_York")
+ * agrees with this rule.
+ */
+export function zonedPeriod(time:number,timeframe:Timeframe,session:string,timezone:string,defaultDays:string):(Bounds&{key:number})|null|undefined {
+  const {unit,multiplier}=timeframe
+  if((unit!=='W' && unit!=='M') || multiplier!==1)return
+  const hours=schedule(session,timezone,defaultDays)
+  if(!hours)return
+  if(!Number.isFinite(time))return null
+  let date=Math.floor(hours.zone.local(time)/day)*day
+  for(let i=0;i<14;i++,date-=day){
+    const opening=windows(hours,date)[0]?.start
+    if(opening!==undefined && opening<=time)break
+  }
+  const calendar=new Date(date)
+  const first=unit==='W' ? date-((calendar.getUTCDay()+6)%7)*day : Date.UTC(calendar.getUTCFullYear(),calendar.getUTCMonth(),1)
+  const next=unit==='W' ? first+7*day : Date.UTC(calendar.getUTCFullYear(),calendar.getUTCMonth()+1,1)
+  let start:number|undefined, end:number|undefined
+  for(let d=first;d<next && start===undefined;d+=day)start=windows(hours,d)[0]?.start
+  for(let d=next-day;d>=first && end===undefined;d-=day){
+    const segments=windows(hours,d)
+    if(segments.length)end=Math.max(...segments.map(segment=>segment.end))
+  }
+  return start===undefined || end===undefined ? null : {key:first,start,end}
+}
+
 /** Custom session bars use their own local schedule, even across exchange holidays. */
 export function projectExplicitSession(time:number,timeframe:Timeframe,session:string,timezone:string,defaultDays:string,offset=0):Bounds|null|undefined {
   const {unit,multiplier}=timeframe
