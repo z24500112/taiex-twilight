@@ -1,11 +1,14 @@
 package httpapi
 
 import (
+	"bytes"
+	"context"
 	_ "embed"
 	"encoding/json"
 	"errors"
 	"math"
 	"net/http"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -320,7 +323,16 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 	args := []any{code, end, exchange}
 	var dataSQL, dataset, unit string
 	balanceInMillions := false
-	tsmc := exchange == "TWSE" && code == "2330"
+	genericOnly := r.Context().Value(pineGenericOnly{}) != nil
+	if genericOnly {
+		// Read the issuer as one without curated statements (see
+		// pineWithGenericHistory): no curated table matches this symbol.
+		key.Symbol = "GENERIC:" + code
+	}
+	tsmc := exchange == "TWSE" && code == "2330" && !genericOnly
+	// TSMC's balance sheet lines that its curated filings do not cover for a
+	// quarter read the provider statements for that quarter.
+	var historyFilings, historyLine string
 	// The strict Pine request for this listed fund has an empty company-share series.
 	// A registered source above takes precedence. Other unverified requests retain their diagnostics.
 	fundShareSeries := key.Function == "financial" && exchange == "TWSE" && code == "0050" &&
@@ -525,6 +537,9 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 			filings = "[]"
 		}
 		args = append(args, metric.dataset, metric.key, key.Period, filings)
+		if tsmc && metric.dataset == "TaiwanStockBalanceSheet" && key.Period != "FH" {
+			historyFilings, historyLine = filings, metric.key
+		}
 		dataset, unit = metric.dataset, "TWD"
 		if metric.dataset == "TaiwanStockCashFlowsStatement" {
 			dataSQL = pineCashFlowPeriods + pineFinancialAnchor
@@ -842,5 +857,78 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
+	if historyLine != "" {
+		items = s.pineWithGenericHistory(r, items, historyFilings, historyLine)
+	}
 	write(w, 200, map[string]any{"items": items, "dataset": dataset, "unit": unit})
+}
+
+// pineGenericOnly marks an internal request that reads a curated issuer
+// through the provider statements, as for an issuer without curated filings.
+type pineGenericOnly struct{}
+
+// pineRecorder keeps an internal response.
+type pineRecorder struct {
+	header http.Header
+	status int
+	body   bytes.Buffer
+}
+
+func (r *pineRecorder) Header() http.Header         { return r.header }
+func (r *pineRecorder) Write(b []byte) (int, error) { return r.body.Write(b) }
+func (r *pineRecorder) WriteHeader(status int)      { r.status = status }
+
+// pineStatementPeriod is the fiscal quarter of a financial point: a point on
+// the last trading days of a quarter belongs to that quarter, a later one (on
+// a publication date) to the quarter before.
+func pineStatementPeriod(point pineEventPoint) string {
+	newYork, _ := time.LoadLocation("America/New_York")
+	day := time.UnixMilli(point.Time).In(newYork)
+	date := time.Date(day.Year(), day.Month(), day.Day(), 0, 0, 0, 0, time.UTC)
+	quarter := time.Date(date.Year(), time.Month((int(date.Month())+2)/3*3)+1, 1, 0, 0, 0, 0, time.UTC).AddDate(0, 0, -1)
+	if quarter.Sub(date) > 15*24*time.Hour {
+		quarter = time.Date(quarter.Year(), quarter.Month()-2, 1, 0, 0, 0, 0, time.UTC).AddDate(0, 0, -1)
+	}
+	return quarter.Format(time.DateOnly)
+}
+
+// pineWithGenericHistory adds the provider statements for the quarters whose
+// curated filings do not report this balance sheet line and whose curated
+// series has no point. TradingView plots
+// those quarters too (TSMC daily probe from 2021), and the provider's balance
+// sheets match them. A quarter the filings do report keeps the curated value,
+// or none when the provider's line disagrees with the filing.
+func (s *Server) pineWithGenericHistory(r *http.Request, curated []pineEventPoint, filings, line string) []pineEventPoint {
+	var reports []struct {
+		Period  string             `json:"period"`
+		Balance map[string]float64 `json:"balance_thousands_twd"`
+	}
+	if json.Unmarshal([]byte(filings), &reports) != nil {
+		return curated
+	}
+	covered := map[string]bool{}
+	for _, report := range reports {
+		if _, ok := report.Balance[line]; ok {
+			covered[report.Period] = true
+		}
+	}
+	recorder := &pineRecorder{header: http.Header{}, status: 200}
+	s.pineEventSeries(recorder, r.WithContext(context.WithValue(r.Context(), pineGenericOnly{}, true)))
+	var generic struct {
+		Items []pineEventPoint `json:"items"`
+	}
+	if recorder.status != 200 || json.Unmarshal(recorder.body.Bytes(), &generic) != nil {
+		return curated
+	}
+	for _, point := range curated {
+		covered[pineStatementPeriod(point)] = true
+	}
+	merged := append([]pineEventPoint{}, curated...)
+	for _, point := range generic.Items {
+		if !covered[pineStatementPeriod(point)] {
+			merged = append(merged, point)
+		}
+	}
+	sort.SliceStable(merged, func(i, j int) bool { return merged[i].Time < merged[j].Time })
+	return merged
 }

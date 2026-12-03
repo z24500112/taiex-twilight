@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"os"
 	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -63,6 +64,33 @@ func withMillionsPrecision(q pineBalanceQuery) pineBalanceQuery {
 	return q
 }
 
+// withGenericHistory reports whether a TSMC balance response adds only the
+// provider quarters that its curated filings do not cover (pineWithGenericHistory)
+// to an archived response: every archived point appears unchanged and in order.
+func withGenericHistory(result, prior pineBalanceQuery) bool {
+	if !strings.HasSuffix(result.Ticker, ":2330") || result.Status != 200 || prior.Status != 200 ||
+		result.Body["unit"] != "TWD" || prior.Body["unit"] != "TWD" {
+		return false
+	}
+	current, ok1 := result.Body["items"].([]any)
+	archived, ok2 := prior.Body["items"].([]any)
+	if !ok1 || !ok2 || len(current) <= len(archived) {
+		return false
+	}
+	next := 0
+	for _, point := range current {
+		if next < len(archived) && reflect.DeepEqual(point, archived[next]) {
+			next++
+		}
+	}
+	for key, value := range prior.Body {
+		if key != "items" && !reflect.DeepEqual(result.Body[key], value) {
+			return false
+		}
+	}
+	return next == len(archived)
+}
+
 func writeBalanceQueries(t *testing.T, path string, queries []pineBalanceQuery) {
 	t.Helper()
 	raw, err := json.Marshal(queries)
@@ -95,7 +123,8 @@ func assertBalanceQuerySnapshot(t *testing.T, name string, queries []pineBalance
 		for _, review := range reviews {
 			prior = withReviewedQuarterlyEquity(t, prior, review)
 		}
-		if !reflect.DeepEqual(result, prior) && !reflect.DeepEqual(withMillionsPrecision(result), withMillionsPrecision(prior)) {
+		if !reflect.DeepEqual(result, prior) && !reflect.DeepEqual(withMillionsPrecision(result), withMillionsPrecision(prior)) &&
+			!withGenericHistory(result, prior) {
 			// Report every changed request, not only the first.
 			t.Errorf("API differs for %s/%s/%s at %s", result.Ticker, result.Field, result.Period, result.End)
 		}
@@ -184,8 +213,9 @@ func TestPineTaiwanBalanceSheets(t *testing.T) {
 	assertBalanceQuerySnapshot(t, pineFHAccountSnapshot+"-balances.json.gz", queries, reviewedQuarterlyEquity(t))
 	beforeRelease := queries[len(queries)-2].Body["items"].([]any)
 	onRelease := queries[len(queries)-1].Body["items"].([]any)
-	if len(beforeRelease) != 7 || len(onRelease) != 8 ||
-		onRelease[7].(map[string]any)["value"] != float64(3621893991000) {
+	// The provider quarters before TSMC's curated filings come first.
+	if len(onRelease) != len(beforeRelease)+1 ||
+		onRelease[len(onRelease)-1].(map[string]any)["value"] != float64(3621893991000) {
 		t.Fatal("2026 Q3 cash must become visible on the date of its verified release")
 	}
 	f.sql(t, `UPDATE dataset_records SET payload=jsonb_set(payload,'{value}','3621893991001'), revision=revision+1

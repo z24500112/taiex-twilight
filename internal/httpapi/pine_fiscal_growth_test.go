@@ -100,7 +100,8 @@ func TestPineTaiwanFiscalGrowthFinancialRegression(t *testing.T) {
 			status, body := otpHTTP(t, f.client, f.srv.URL, "GET", "/pine-data/"+q.Ticker+
 				"?function=financial&field="+q.Field+"&period="+q.Period+"&end="+q.End, nil)
 			current := pineBalanceQuery{q.Ticker, q.Field, q.Period, q.End, status, body}
-			if status != q.Status || !reflect.DeepEqual(body, q.Body) && !reflect.DeepEqual(withMillionsPrecision(current), withMillionsPrecision(q)) {
+			if status != q.Status || !reflect.DeepEqual(body, q.Body) && !reflect.DeepEqual(withMillionsPrecision(current), withMillionsPrecision(q)) &&
+				!withGenericHistory(current, q) {
 				// Report every changed request, not only the first.
 				t.Errorf("%s %s/%s through %s: %d, expected %d", q.Ticker, q.Field, q.Period, q.End, status, q.Status)
 			}
