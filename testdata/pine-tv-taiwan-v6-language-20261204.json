@@ -1,0 +1,362 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-language-20261204.pine",
+  "source_sha256": "087c6281f2b2f34005e7b1702ad920842fe92555979b8d13eb9a87b1262922b4",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-language-20261204-2330-1D.json.gz",
+      "packed_sha256": "c8fb6c1ce6e8a3ca2a9e4736f3f86ac89e56da4cf4373bbe1a031dc3afef2e32",
+      "json_sha256": "48d1fc472cad83681bcec724adb95ea545453f47cfcf5ed880570ab2f5e5d6c9",
+      "captured": "2026-12-03T23:58:01.295Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 58,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Operators",
+      "name": "-",
+      "columns": [
+        "OP_sub",
+        "OP_neg"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": "-=",
+      "columns": [
+        "OP_subassign"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": "*",
+      "columns": [
+        "OP_mul"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": "*=",
+      "columns": [
+        "OP_mulassign"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": "/",
+      "columns": [
+        "OP_div",
+        "OP_div_const",
+        "OP_div_series_int"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": "/=",
+      "columns": [
+        "OP_divassign"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": "%",
+      "columns": [
+        "OP_mod",
+        "OP_mod_negative",
+        "OP_mod_float"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": "%=",
+      "columns": [
+        "OP_modassign"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": "+",
+      "columns": [
+        "OP_add"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": "+=",
+      "columns": [
+        "OP_addassign"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": "<",
+      "columns": [
+        "OP_lt"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": "<=",
+      "columns": [
+        "OP_le"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": "==",
+      "columns": [
+        "OP_eq"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": "!=",
+      "columns": [
+        "OP_ne"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": ">",
+      "columns": [
+        "OP_gt"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": ">=",
+      "columns": [
+        "OP_ge"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": "?:",
+      "columns": [
+        "OP_ternary"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": "[]",
+      "columns": [
+        "OP_history",
+        "OP_history_series"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": ":=",
+      "columns": [
+        "OP_reassign"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": "=",
+      "columns": [
+        "OP_sub",
+        "OP_subassign"
+      ]
+    },
+    {
+      "kind": "Operators",
+      "name": "=>",
+      "columns": [
+        "KW_switch",
+        "KW_switch_value",
+        "KW_method"
+      ]
+    },
+    {
+      "kind": "Keywords",
+      "name": "and",
+      "columns": [
+        "KW_and"
+      ]
+    },
+    {
+      "kind": "Keywords",
+      "name": "or",
+      "columns": [
+        "KW_or"
+      ]
+    },
+    {
+      "kind": "Keywords",
+      "name": "not",
+      "columns": [
+        "KW_not"
+      ]
+    },
+    {
+      "kind": "Keywords",
+      "name": "if",
+      "columns": [
+        "KW_if"
+      ]
+    },
+    {
+      "kind": "Keywords",
+      "name": "for",
+      "columns": [
+        "KW_for",
+        "KW_for_step"
+      ]
+    },
+    {
+      "kind": "Keywords",
+      "name": "for...in",
+      "columns": [
+        "KW_for_in",
+        "KW_for_in_index"
+      ]
+    },
+    {
+      "kind": "Keywords",
+      "name": "while",
+      "columns": [
+        "KW_while"
+      ]
+    },
+    {
+      "kind": "Keywords",
+      "name": "switch",
+      "columns": [
+        "KW_switch",
+        "KW_switch_value"
+      ]
+    },
+    {
+      "kind": "Keywords",
+      "name": "var",
+      "columns": [
+        "KW_var"
+      ]
+    },
+    {
+      "kind": "Keywords",
+      "name": "varip",
+      "columns": [
+        "KW_varip"
+      ]
+    },
+    {
+      "kind": "Keywords",
+      "name": "type",
+      "columns": [
+        "KW_type"
+      ]
+    },
+    {
+      "kind": "Keywords",
+      "name": "method",
+      "columns": [
+        "KW_method"
+      ]
+    },
+    {
+      "kind": "Keywords",
+      "name": "enum",
+      "columns": [
+        "KW_enum",
+        "KW_enum_title"
+      ]
+    },
+    {
+      "kind": "Types",
+      "name": "const",
+      "columns": [
+        "TY_const_simple"
+      ]
+    },
+    {
+      "kind": "Types",
+      "name": "simple",
+      "columns": [
+        "TY_const_simple"
+      ]
+    },
+    {
+      "kind": "Types",
+      "name": "series",
+      "columns": [
+        "TY_series"
+      ]
+    },
+    {
+      "kind": "Types",
+      "name": "int",
+      "columns": [
+        "TY_int"
+      ]
+    },
+    {
+      "kind": "Types",
+      "name": "float",
+      "columns": [
+        "TY_series"
+      ]
+    },
+    {
+      "kind": "Types",
+      "name": "bool",
+      "columns": [
+        "TY_bool"
+      ]
+    },
+    {
+      "kind": "Types",
+      "name": "string",
+      "columns": [
+        "TY_string"
+      ]
+    },
+    {
+      "kind": "Types",
+      "name": "color",
+      "columns": [
+        "TY_color"
+      ]
+    },
+    {
+      "kind": "Types",
+      "name": "array",
+      "columns": [
+        "TY_array"
+      ]
+    },
+    {
+      "kind": "Types",
+      "name": "matrix",
+      "columns": [
+        "TY_matrix"
+      ]
+    },
+    {
+      "kind": "Types",
+      "name": "map",
+      "columns": [
+        "TY_map"
+      ]
+    },
+    {
+      "kind": "Types",
+      "name": "chart.point",
+      "columns": [
+        "TY_chart_point"
+      ]
+    }
+  ]
+}

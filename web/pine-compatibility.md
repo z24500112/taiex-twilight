@@ -46,6 +46,8 @@ log 探針（`pine-tv-taiwan-v6-logs-20261204`）在台積電日 K 最後一根�
 
 `runtime.error` 探針（`pine-tv-taiwan-v6-runtime-error-20261204`）在第 100 根停止，原生為 `RE10142`、`Error on bar 100: 停止 6.42507`、第 4 行，站內訊息相同。`alert()` 與 `alertcondition()` 只在即時 K 棒觸發，歷史資料沒有原生紀錄可比，維持待驗證。
 
+語言探針（`pine-tv-taiwan-v6-language-20261204`）在台積電日 K 逐棒輸出 21 個運算子（含 `7 / 2`、序列整數相除、負數取餘數、浮點取餘數、複合指定、`:=`、固定與動態索引的歷史參照）、13 個關鍵字（`and`、`or`、`not`、`if` 運算式、`for` 與倒數步進、`for...in` 與索引、`while`、兩種 `switch`、`var`、`varip`、`type`、`method`、`enum`）與 12 種型別宣告（`const`、`simple`、`series`、基本型別、`color`、`array`、`matrix`、`map`、`chart.point`）。2021 年起 46 列逐棒一致。`export`、`import` 屬函式庫（C4），繪圖物件型別見繪圖探針，`footprint`、`volume_row` 待足跡請求探針。
+
 input 探針在台積電日 K 與 60 分 K 用預設值執行全部 13 種 `input.*` 與泛型 `input()` 的多載，含 `options`、列舉標題、時段、時間戳、週期與商品請求。數值逐棒 plot，字串在最後一根寫入表格。14 列都一致。
 
 syminfo 探針在台積電、0050 與環球晶日 K 執行，比對的是站內個股頁實際算出的 syminfo：索引記錄一份站內 `/instruments/<代號>` 的回應快照（`pine-site-taiwan-v6-syminfo-20261203-instruments.json`），重播以 `web/src/pine-feed.ts` 從快照得出商品資訊，K 棒仍用原生擷取。TradingView 這個版面的台積電與 0050 代號為 `TWSE_DLY`，站內以同一代號查詢。字串欄位、價格級距與 `shares_outstanding_total`（含環球晶的 528114000.00000006）等 25 列一致。下列仍待驗證：
