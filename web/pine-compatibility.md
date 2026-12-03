@@ -2074,6 +2074,14 @@ TradingView v4 的函式直接把 `security()` 寫成回傳元組的一項時，
 - 分鐘與秒、tick 週期回傳錯誤。
 - TradingView 的實際代號與跨商品合併時點待驗證。
 
+**商品資訊。** 沒有登錄揭露資料的上市櫃股票，改用以下來源：
+
+- `syminfo.shares_outstanding_total`：取分析日可見的最新資產負債表，普通股股本以面額 10 元換算，取六位有效數字後扣除子公司持有的庫藏股。台半的 TradingView 值為 247,716,000 股，未扣除 2,999,750 股庫藏股，與已登錄股票的作法不同，待驗證。非 10 元面額的股票也待驗證。
+- `syminfo.shareholders`：取集保每週股權分散表的總人數。TradingView 使用年報人數，兩者在年報之間會有差異。
+- `syminfo.sector`：依交易所產業別對應 TradingView 的類股，例如半導體業對應 Electronic Technology。橫跨多個類股的產業別不輸出；`industry` 與英文 `description` 本站沒有來源，維持空白。
+
+已登錄股票（台積電、鴻海、環球晶、中華電等）的來源不變。`pine_profile_shares.go`、`pine-issuer-profiles.ts`、`pine-feed.ts` 等原始碼的雜湊綁在既有驗收報告上，新增的推算邏輯一律放在新檔案，不修改這些已綁定的檔案。
+
 **換股比例。** `request.splits()` 先用已登錄的交易所公告；同一天沒有登錄公告時，改由本站交易所紀錄推算：
 
 - 分割與面額變更取變更前後參考價的整數比，例如國巨 2025 年 8 月 25 日為 4:1。

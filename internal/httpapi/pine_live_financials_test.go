@@ -229,3 +229,22 @@ func TestLivePineGenericMatchesCuratedIssuers(t *testing.T) {
 	}
 	t.Logf("same %d, differ %d, curated only %d, generic only %d", same, differ, onlyCurated, onlyGeneric)
 }
+
+// Every listed stock carries shares outstanding, a holder count and a sector category.
+func TestLivePineInstrumentProfiles(t *testing.T) {
+	s := livePineServer(t)
+	end := livePineEnd()
+	for _, code := range []string{"2330", "2317", "2454", "2882", "5483", "0050"} {
+		request := httptest.NewRequest(http.MethodGet, "/api/v1/instruments/"+code+"?date="+end, nil)
+		request.SetPathValue("symbol", code)
+		response := httptest.NewRecorder()
+		s.instrument(response, request)
+		var body map[string]any
+		_ = json.Unmarshal(response.Body.Bytes(), &body)
+		t.Logf("%s\t%d\tshares=%v\tholders=%v\tcategory=%v", code, response.Code,
+			body["pine_shares_outstanding_total"], body["pine_shareholders"], body["pine_industry_category"])
+		if response.Code != 200 {
+			t.Errorf("%s: %d %s", code, response.Code, response.Body.String())
+		}
+	}
+}

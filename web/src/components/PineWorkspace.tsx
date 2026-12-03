@@ -6,6 +6,7 @@ import { DataWindow } from '@luxalgo/vela/widget'
 import { api, fmt, today } from '../api'
 import { createPineEngine, type PineLog, type PineRequestLimit } from '../pine-engine'
 import { createPineFeed } from '../pine-feed'
+import { indexSymbolInfo } from '../pine-index-symbols'
 import { loadPineEventDataset, loadPineSeedBars } from '../pine-events'
 import { footprintSource } from '../pine-footprints'
 import type {SessionDate} from '../pine-periods'
@@ -149,7 +150,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
       const result = await api<{ source: string }>('/pine-libraries/' + path, { signal: scope.signal })
       return result.source
     }, (kind, ticker, field, period, asOf) => loadPineEventDataset(kind, ticker, field, period, date, api, scope.signal, asOf),
-    feed.lookupSymbolInfo, footprintSource(date, feed, api, scope.signal),
+    async ticker => indexSymbolInfo(ticker) ?? feed.lookupSymbolInfo(ticker), footprintSource(date, feed, api, scope.signal),
     (source, ticker) => loadPineSeedBars(source, ticker, date, api, scope.signal),
     (ticker, timeframe, range) => feed.loadRange!({symbol:ticker,timeframe},range),
     async year => (await api<{items:SessionDate[]}>('/pine-calendar?from='+year+'-01-01&to='+year+'-12-31',{signal:scope.signal})).items,

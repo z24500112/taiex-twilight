@@ -34,9 +34,13 @@ func TestPineProfileShares(t *testing.T) {
 		check(symbol, day, qty)
 		check(symbol, "2026-11-26", nil)
 	}
-	for _, symbol := range []string{"0050", "5425", "2881"} {
+	for _, symbol := range []string{"0050", "2881"} {
 		check(symbol, day, nil)
 	}
+	// An issuer without a registered disclosure reads its latest visible
+	// balance sheet. TradingView's 247,716,000 for 5425 keeps the 2,999,750
+	// shares held by the issuer, which the registered series subtract.
+	check("5425", day, float64(244716250))
 	f.sql(t, `UPDATE instruments SET isin='TW0002330008' WHERE symbol='6488'`)
 	check("6488", day, nil)
 	f.sql(t, `UPDATE dataset_records SET payload=payload-'value'

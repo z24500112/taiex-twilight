@@ -3,6 +3,7 @@ import type { MinuteBar } from './intraday.ts'
 import { taipeiDate } from './realtime.ts'
 import { taiwanPineTickerPattern } from './pine-tickers.ts'
 import { pineIssuerProfile } from './pine-issuer-profiles.ts'
+import { pineCategorySector } from './pine-sectors.ts'
 import { financialBars, financialTicker, loadFinancialSource } from './pine-financial-source.ts'
 import { aggregateDaily, aggregateMinuteBars, calendarPeriodSpans, parsePineTimeframe, periodEnd, sessionOpen, sessionClose, tradingDaySpans, type PineTimeframe, type SessionDate } from './pine-periods.ts'
 
@@ -42,7 +43,7 @@ export interface PineDataset {
   pricescale?: number
   isin?: string
   referencePrice?: number
-  issuerProfile?: NonNullable<ReturnType<typeof pineIssuerProfile>>
+  issuerProfile?: NonNullable<ReturnType<typeof pineIssuerProfile>> | {sector: string}
   shareholders?: number
   sharesOutstandingTotal?: number
   timeframe: PineTimeframe
@@ -60,6 +61,7 @@ interface Instrument {
   pine_shareholders?: number | null
   pine_shares_outstanding_total?: number | null
   pine_split_history?: boolean
+  pine_industry_category?: string | null
   market_periods?: { market: string; from_date: string; to_date: string | null }[]
 }
 
@@ -173,7 +175,7 @@ export async function loadPineInstrument(ticker: string, cutoff: string, read: P
   // K/M/S/C suffixes identify a foreign-currency ETF class, not its currency.
   // Without denomination metadata, expose no currency instead of assuming TWD.
   const currency = stock.currency || (stock.kind === 'etf' && /[KMSC]$/.test(code) ? '' : 'TWD')
-  const issuerProfile = pineIssuerProfile(stock, market, cutoff)
+  const issuerProfile = pineIssuerProfile(stock, market, cutoff) ?? pineCategorySector(stock)
   const instrument: PineInstrument = {
     symbol: exchanges[market] ? exchanges[market] + ':' + code : code,
     ticker: code, name: stock.name, kind: stock.kind, market,
