@@ -8,8 +8,8 @@ function wilder(previous: WilderState | undefined, sample: number, length: numbe
     const sum = state.sum + sample
     return { count, sum, value: count === length ? sum / length : NaN }
   }
-  const alpha = 1 / length
-  return { count, sum: state.sum, value: alpha * sample + (1 - alpha) * state.value }
+  // TradingView's v6 RMA: (previous * (length - 1) + sample) / length.
+  return { count, sum: state.sum, value: (state.value * (length - 1) + sample) / length }
 }
 
 function trueRange(high: number, low: number, previousClose: number): number {
@@ -34,8 +34,9 @@ export function pineDmi(previous: DmiState | undefined, high: number, low: numbe
   const plus = range.value === 0 ? previous?.plus ?? NaN : 100 * rising.value / range.value
   const minus = range.value === 0 ? previous?.minus ?? NaN : 100 * falling.value / range.value
   const total = plus + minus
-  const average = wilder(previous?.average, 100 * Math.abs(plus - minus) / (total === 0 ? 1 : total), smoothing)
-  return { high, low, range, rising, falling, average, plus, minus, adx: average.value }
+  // As in the Pine reference: adx = 100 * rma(abs(plus - minus) / (sum == 0 ? 1 : sum), smoothing).
+  const average = wilder(previous?.average, Math.abs(plus - minus) / (total === 0 ? 1 : total), smoothing)
+  return { high, low, range, rising, falling, average, plus, minus, adx: 100 * average.value }
 }
 
 type SupertrendState = {

@@ -28,6 +28,31 @@ export function adaptPineMath(source: string) {
     // The final HMA weighting adds the window from its oldest sample.
     ['let d=0,g=0;for(let _=0;_<a;_++){const v=a-_;d+=f.at(_)*v,g+=v}const m=d/g;return t.precision(m)}',
       'let d=0,g=0;for(let _=a-1;_>=0;_--){const v=a-_;d+=f.at(_)*v,g+=v}const m=d/g;return m}'],
+    // linreg fits x = 1..length from the oldest sample, adding the window from
+    // the oldest sample: slope (n*Sxy - Sx*Sy)/(n*Sxx - Sx*Sx), intercept
+    // Sy/n - slope*Sx/n + slope at the oldest bar, and the value
+    // intercept + slope*(length - 1 - offset). The window step returns the
+    // samples, oldest first, instead of rolling sums.
+    [',!this.seriesForm)return this.slots.step(e,i,r,n);const s=this.carry.h;if(!(!Ir(r)||s.size<r||s.nas(r)>0))return[s.sum(r),s.wsum(r)]}}',
+      ',!this.seriesForm){if(!this.slots.step(e,i,r,n))return;const w=[];for(let u=r-1;u>=0;u--)w.push(this.slots.ring.read(e-u));return w}const s=this.carry.h;if(!(!Ir(r)||s.size<r||s.nas(r)>0))return Array.from(s.view(r))}}'],
+    ['const h=s,p=h*(h-1)/2,f=(h-1)*h*(2*h-1)/6,d=u[0],g=u[1]-u[0],m=h*f-p*p;if(m===0)return l.line?t.precision(l.line[1]+l.line[0]*(s-1-a)):NaN;const _=(h*g-p*d)/m,v=(d-_*p)/h;l.line=[_,v];const E=v+_*(s-1-a);return t.precision(E)}}',
+      'const h=s;let p=0,d=0,f=0,g=0;for(let k=0;k<h;k++){const x=k+1,w=u[k];p+=x,d+=w,f+=x*x,g+=x*w}const m=h*f-p*p;if(m===0)return l.line?l.line[1]+l.line[0]*(s-1-a):NaN;const _=(h*g-p*d)/m,v=d/h-_*p/h+_;l.line=[_,v];return v+_*(s-1-a)}}'],
+    // The EMAs inside tsi, kc and kcw update as previous + alpha*(value - previous),
+    // unlike ta.ema's value*alpha + previous*(1 - alpha).
+    ['v=u*p+v*(1-p);', 'v=v+p*(u-v);'],
+    ['w=h*d+w*(1-d),', 'w=w+d*(h-w),'],
+    ['F=v*f+F*(1-f);', 'F=F+f*(v-F);'],
+    ['A=w*g+A*(1-g),', 'A=A+g*(w-A),'],
+    ['const A=2/(k+1),te=T*A+q*(1-A);', 'const A=2/(k+1),te=q+A*(T-q);'],
+    ['const q=2/(T+1),A=w*q+L*(1-q);', 'const q=2/(T+1),A=L+q*(w-L);'],
+    // kcw is (upper - lower) / basis.
+    ['const v=2*_*o/m;return t.precision(v)', 'const v=((m+_*o)-(m-_*o))/m;return v'],
+    // wpr is 100 * (close - highest) / (highest - lowest).
+    ['const d=(h-o)/f*-100;return t.precision(d)', 'const d=100*(o-h)/f;return d'],
+    // rci is 100 * covariance / (stdev of the time ranks * stdev of the price
+    // ranks), each divided by the length.
+    ['return o===0?NaN:s/Math.sqrt(a*o)*100}', 'return o===0?NaN:s/e*100/(Math.sqrt(a/e)*Math.sqrt(o/e))}'],
+    ['return o.result=v===0?NaN:t.precision(m/Math.sqrt(_*v)*100)', 'return o.result=v===0?NaN:m/n*100/(Math.sqrt(_/n)*Math.sqrt(v/n))'],
     // A precision rounds the scaled value half up and scales it back.
     ['if(!n)return gl(r);const s=10**n,a=Math.abs(r)*s*s;return!Number.isFinite(a)||a>=Number.MAX_SAFE_INTEGER?gl(r*s)/s:Math.sign(r)*Math.round(Math.round(a)/s)/s}',
       'if(!n)return gl(r);const s=10**n;return Math.round(r*s)/s}'],

@@ -1,0 +1,117 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-ta-variables-20261203.pine",
+  "source_sha256": "fb8941a02027d1fa65329e3b4ab6513246c3f6a46f74017b4f80b33ce3017ecf",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-ta-variables-20261203-1D.json.gz",
+      "packed_sha256": "6a4babe8502c210a4272ed8c8e749ec98049182c551701582de09558672643da",
+      "json_sha256": "59afe044f3d5616b3ff8b8be3b6e2612fd0bca59c466ee991102862df6812d6f",
+      "captured": "2026-12-03T11:08:21.953Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 30,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Variables",
+      "name": "ta.accdist",
+      "columns": [
+        "V:accdist"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.iii",
+      "columns": [
+        "V:iii"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.nvi",
+      "columns": [
+        "V:nvi"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.obv",
+      "columns": [
+        "V:obv"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.pvi",
+      "columns": [
+        "V:pvi"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.pvt",
+      "columns": [
+        "V:pvt"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.tr",
+      "columns": [
+        "V:tr"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.vwap",
+      "columns": [
+        "V:vwap"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.wad",
+      "columns": [
+        "V:wad"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.wvad",
+      "columns": [
+        "V:wvad"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.linreg",
+      "columns": [
+        "T:linreg 2",
+        "T:linreg 2 offset 1",
+        "T:linreg 3",
+        "T:linreg 3 offset 1",
+        "T:linreg 3 offset 2",
+        "T:linreg 4",
+        "T:linreg 5",
+        "T:linreg 5 offset 2",
+        "T:linreg 7",
+        "T:linreg 14",
+        "T:linreg 14 forward",
+        "T:linreg scaled",
+        "T:linreg bar_index",
+        "T:linreg sqrt"
+      ]
+    }
+  ]
+}

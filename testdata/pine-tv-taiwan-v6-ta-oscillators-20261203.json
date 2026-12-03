@@ -1,0 +1,205 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-ta-oscillators-20261203.pine",
+  "source_sha256": "c69bcbf2f82f5f0bef73ff5e54582cb1098d8646fa30bd0407de290a1fc55663",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-ta-oscillators-20261203-1D.json.gz",
+      "packed_sha256": "766fd028e50efe9220f87a596b62a2728a72ef817c3913e145e9f9c4dff2b127",
+      "json_sha256": "087f18f161477d5b93de42bb01bfd07dead9131f1d0124179028234cb2d2712e",
+      "captured": "2026-12-03T11:08:07.338Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 52,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "ta.rsi",
+      "columns": [
+        "T:rsi 14",
+        "T:rsi na"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.cci",
+      "columns": [
+        "T:cci 20"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.cmo",
+      "columns": [
+        "T:cmo 9"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.mfi",
+      "columns": [
+        "T:mfi 14"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.tsi",
+      "columns": [
+        "T:tsi"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.wpr",
+      "columns": [
+        "T:wpr 14"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.stoch",
+      "columns": [
+        "T:stoch 14"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.rci",
+      "columns": [
+        "T:rci 10"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.macd",
+      "columns": [
+        "T:macd line",
+        "T:macd signal",
+        "T:macd hist"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.bb",
+      "columns": [
+        "T:bb middle",
+        "T:bb upper",
+        "T:bb lower"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.bbw",
+      "columns": [
+        "T:bbw 20"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.kc",
+      "columns": [
+        "T:kc middle",
+        "T:kc upper",
+        "T:kc lower",
+        "T:kc range upper"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.kcw",
+      "columns": [
+        "T:kcw 20",
+        "T:kcw range"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.dmi",
+      "columns": [
+        "T:dmi plus",
+        "T:dmi minus",
+        "T:dmi adx"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.supertrend",
+      "columns": [
+        "T:supertrend value",
+        "T:supertrend direction"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.sar",
+      "columns": [
+        "T:sar"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.atr",
+      "columns": [
+        "T:atr 14"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.tr",
+      "columns": [
+        "T:tr true",
+        "T:tr false"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.vwap",
+      "columns": [
+        "T:vwap session",
+        "T:vwap month",
+        "T:vwap upper",
+        "T:vwap lower"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.pivothigh",
+      "columns": [
+        "T:pivothigh 5",
+        "T:pivothigh source"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.pivotlow",
+      "columns": [
+        "T:pivotlow 5"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.pivot_point_levels",
+      "columns": [
+        "T:pivot_point_levels traditional p",
+        "T:pivot_point_levels traditional r1",
+        "T:pivot_point_levels traditional s1",
+        "T:pivot_point_levels fibonacci r1",
+        "T:pivot_point_levels woodie r1",
+        "T:pivot_point_levels classic r2",
+        "T:pivot_point_levels dm p",
+        "T:pivot_point_levels camarilla r1"
+      ]
+    }
+  ]
+}
