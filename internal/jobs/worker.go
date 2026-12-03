@@ -231,6 +231,9 @@ func (w *Worker) step(ctx context.Context, j job) error {
 	if j.Kind == "datasets" {
 		return w.datasetStep(ctx, j)
 	}
+	if j.Kind == "mops-income" {
+		return w.mopsIncomeStep(ctx, j)
+	}
 	if j.Kind == "official" {
 		if j.Params.Purpose == "daily-core" {
 			return w.officialCoreStep(ctx, j)

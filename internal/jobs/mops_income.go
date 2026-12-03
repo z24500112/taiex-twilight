@@ -8,6 +8,8 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/jackc/pgx/v5"
+
 	"twstock/internal/provider"
 	"twstock/internal/store"
 )
@@ -57,7 +59,7 @@ func ImportMOPSIncome(ctx context.Context, s *store.Store, o *provider.Official,
 				return err
 			}
 			if !stored {
-				page, err := o.MOPSStatementPage(ctx, symbol, year, season)
+				page, err := mopsStatementPage(ctx, o, symbol, year, season)
 				var cooldown *store.SourceCooldownError
 				if errors.As(err, &cooldown) {
 					select {
@@ -127,4 +129,103 @@ func saveMOPSIncome(ctx context.Context, s *store.Store, symbol, end, source str
 		}
 	}
 	return tx.Commit(ctx)
+}
+
+// mopsStatementPage reads one t164sb01 page; tests replace it.
+var mopsStatementPage = func(ctx context.Context, o *provider.Official, symbol string, year, season int) ([]byte, error) {
+	return o.MOPSStatementPage(ctx, symbol, year, season)
+}
+
+// MOPSIncomeStart is the first quarter the scheduled import keeps: the
+// verification period from 2021 needs the trailing quarters of 2020.
+const MOPSIncomeStart = "2020-03-31"
+
+// mopsIncomeStep runs a scheduled MOPS income job. It queues the quarters for
+// which the site already holds the provider's statements of a listed stock
+// but no MOPS income statement, so it reads only filed reports; a quarter whose
+// page had no statement waits a week before it is asked again. Each step then
+// reads one page.
+func (w *Worker) mopsIncomeStep(ctx context.Context, j job) error {
+	if !j.Prepared {
+		tx, err := w.S.DB.Begin(ctx)
+		if err != nil {
+			return err
+		}
+		defer tx.Rollback(ctx)
+		if _, err = tx.Exec(ctx, `INSERT INTO job_items(job_id,symbol,dataset,start_date,end_date)
+			SELECT DISTINCT $1::bigint,f.symbol,$4::text,f.date,f.date FROM dataset_records f
+			JOIN instruments i ON i.symbol=f.symbol AND i.kind='stock' AND i.delisted_on IS NULL
+			WHERE f.dataset='TaiwanStockFinancialStatements' AND f.date BETWEEN $2::date AND $3::date
+			  AND extract(month FROM f.date) IN (3,6,9,12) AND f.date=(date_trunc('month',f.date)+interval '1 month - 1 day')::date
+			  AND NOT EXISTS(SELECT 1 FROM dataset_records m WHERE m.dataset=$4 AND m.symbol=f.symbol AND m.date=f.date)
+			  AND NOT EXISTS(SELECT 1 FROM coverage c WHERE c.symbol=f.symbol AND c.dataset=$4 AND c.start_date=f.date
+			    AND c.status='no_data' AND c.checked_at>now()-interval '7 days')
+			  AND NOT EXISTS(SELECT 1 FROM job_items x JOIN jobs o ON o.id=x.job_id WHERE o.kind='mops-income' AND o.id<>$1
+			    AND x.dataset=$4 AND x.symbol=f.symbol AND x.start_date=f.date AND x.state IN ('pending','running'))
+			ON CONFLICT DO NOTHING`, j.ID, j.Params.Start, j.Params.End, MOPSIncomeDataset); err != nil {
+			return err
+		}
+		if _, err = tx.Exec(ctx, `UPDATE jobs SET checkpoint='{"prepared":true}',total=(SELECT count(*) FROM job_items WHERE job_id=$1),
+			state='queued',message='公開資訊觀測站綜合損益表：補抓已公告季報' WHERE id=$1 AND state='running'`, j.ID); err != nil {
+			return err
+		}
+		return tx.Commit(ctx)
+	}
+	var id int64
+	var symbol, date string
+	var attempts int
+	err := w.S.DB.QueryRow(ctx, `SELECT id,symbol,start_date::text,attempts FROM job_items WHERE job_id=$1 AND state='pending'
+		ORDER BY start_date DESC,symbol LIMIT 1`, j.ID).Scan(&id, &symbol, &date, &attempts)
+	if err == pgx.ErrNoRows {
+		return w.finish(ctx, j)
+	}
+	if err != nil {
+		return err
+	}
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case <-time.After(2 * time.Second):
+	}
+	var active bool
+	if err = w.S.DB.QueryRow(ctx, "SELECT state='running' FROM jobs WHERE id=$1", j.ID).Scan(&active); err != nil || !active {
+		return err
+	}
+	if _, err = w.S.DB.Exec(ctx, "UPDATE job_items SET state='running',attempts=attempts+1 WHERE id=$1", id); err != nil {
+		return err
+	}
+	// Another import (twstock mops-income) may have stored it meanwhile.
+	var stored bool
+	if err = w.S.DB.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM dataset_records WHERE dataset=$1 AND symbol=$2 AND date=$3)`,
+		MOPSIncomeDataset, symbol, date).Scan(&stored); err != nil {
+		return err
+	}
+	if stored {
+		return w.itemSourceResult(ctx, j, id, symbol, MOPSIncomeDataset, date, date, "fetched", 0, "已由其他匯入保存", "mops")
+	}
+	end, err := time.Parse(time.DateOnly, date)
+	if err != nil {
+		return err
+	}
+	year, season := end.Year(), int(end.Month())/3
+	w.S.DB.Exec(ctx, "UPDATE jobs SET message=$2,updated_at=now() WHERE id=$1", j.ID, fmt.Sprintf("公開資訊觀測站綜合損益表 · %s %dQ%d", symbol, year, season))
+	page, err := mopsStatementPage(ctx, provider.NewOfficialWithStore(w.S), symbol, year, season)
+	var lines []provider.MOPSLine
+	if err == nil {
+		lines, err = provider.ParseMOPSIncome(page, season)
+	}
+	if err == nil {
+		err = saveMOPSIncome(ctx, w.S, symbol, date, provider.MOPSStatementURL(symbol, year, season), lines)
+	}
+	if err != nil {
+		if attempts >= 2 {
+			return w.itemSourceResult(ctx, j, id, symbol, MOPSIncomeDataset, date, date, "failed", 0, err.Error(), "mops")
+		}
+		w.S.DB.Exec(ctx, "UPDATE job_items SET state='pending' WHERE id=$1", id)
+		return err
+	}
+	if len(lines) == 0 {
+		return w.itemSourceResult(ctx, j, id, symbol, MOPSIncomeDataset, date, date, "no_data", 0, "觀測站此季尚無合併綜合損益表", "mops")
+	}
+	return w.itemSourceResult(ctx, j, id, symbol, MOPSIncomeDataset, date, date, "fetched", len(lines), "觀測站綜合損益表已保存", "mops")
 }

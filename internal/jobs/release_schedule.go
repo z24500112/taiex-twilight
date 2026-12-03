@@ -135,6 +135,9 @@ func (w *Worker) scheduleReleases(ctx context.Context, now time.Time) error {
 			if e == nil {
 				_, e = tx.Exec(ctx, "UPDATE jobs SET total=(SELECT count(*) FROM job_items WHERE job_id=$1) WHERE id=$1", jobID)
 			}
+		} else if r.Dataset == provider.MOPSIncomeSchedule {
+			e = tx.QueryRow(ctx, `INSERT INTO jobs(kind,params,stage,message) VALUES('mops-income',$1,'extension','發布後更新：公開資訊觀測站綜合損益表') RETURNING id`,
+				marshal(Params{Purpose: "mops-income", Start: MOPSIncomeStart, End: r.Date, Datasets: []string{MOPSIncomeDataset}})).Scan(&jobID)
 		} else {
 			d, ok := provider.Lookup(r.Dataset)
 			if !ok {

@@ -1,0 +1,94 @@
+package jobs
+
+import (
+	"context"
+	"os"
+	"testing"
+
+	"twstock/internal/provider"
+)
+
+// The scheduled import reads only quarters whose provider statements are on
+// the site and that lack a MOPS income statement, then stores each page.
+func TestMOPSIncomeJobReadsFiledQuarters(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	w := Worker{S: s}
+	page, err := os.ReadFile("../provider/testdata/mops-t164sb01-2454-2024Q3.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var asked []string
+	defer func(previous func(context.Context, *provider.Official, string, int, int) ([]byte, error)) { mopsStatementPage = previous }(mopsStatementPage)
+	mopsStatementPage = func(_ context.Context, _ *provider.Official, symbol string, year, season int) ([]byte, error) {
+		asked = append(asked, symbol)
+		if season != 3 || year != 2024 {
+			return []byte("<html></html>"), nil
+		}
+		return page, nil
+	}
+	_, err = s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('2454','聯發科','twse','stock'),('0050','元大台灣50','twse','etf');
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+		SELECT 'TaiwanStockFinancialStatements',s,d,'Revenue','{"type":"Revenue","value":1}',1
+		FROM unnest(ARRAY['2454','0050']) s CROSS JOIN unnest(ARRAY[date '2024-06-30',date '2024-09-30',date '2024-12-31']) d;
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+		VALUES('MOPSIncomeStatement','2454','2024-06-30','6300/3','{"type":"6300","months":3,"value":1}',1)`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var id int64
+	if err = s.DB.QueryRow(ctx, `INSERT INTO jobs(kind,params,state) VALUES('mops-income',$1,'running') RETURNING id`,
+		marshal(Params{Purpose: "mops-income", Start: MOPSIncomeStart, End: "2024-12-31"})).Scan(&id); err != nil {
+		t.Fatal(err)
+	}
+	j := job{ID: id, Kind: "mops-income", Params: Params{Start: MOPSIncomeStart, End: "2024-12-31"}}
+	if err = w.mopsIncomeStep(ctx, j); err != nil {
+		t.Fatal(err)
+	}
+	var items int
+	s.DB.QueryRow(ctx, `SELECT count(*) FROM job_items WHERE job_id=$1`, id).Scan(&items)
+	if items != 2 {
+		t.Fatalf("queued %d items, want the stock's 2024 Q3 and Q4", items)
+	}
+	j.Prepared = true
+	for range 3 {
+		s.DB.Exec(ctx, "UPDATE jobs SET state='running' WHERE id=$1", id)
+		if err = w.mopsIncomeStep(ctx, j); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var rd float64
+	if err = s.DB.QueryRow(ctx, `SELECT (payload->>'value')::float8 FROM dataset_records WHERE dataset='MOPSIncomeStatement'
+		AND symbol='2454' AND date='2024-09-30' AND record_key='6300/3'`).Scan(&rd); err != nil || rd != 33260937000 {
+		t.Fatalf("2024 Q3 R&D %v, %v", rd, err)
+	}
+	var noData, state string
+	s.DB.QueryRow(ctx, `SELECT state FROM job_items WHERE job_id=$1 AND start_date='2024-12-31'`, id).Scan(&noData)
+	s.DB.QueryRow(ctx, `SELECT state FROM jobs WHERE id=$1`, id).Scan(&state)
+	if noData != "no_data" || len(asked) != 2 || state != "completed" {
+		t.Fatalf("Q4 %s, asked %v, job %s", noData, asked, state)
+	}
+	// A quarter whose page was empty waits a week before it is queued again.
+	if _, err = s.DB.Exec(ctx, `INSERT INTO jobs(kind,params,state) VALUES('mops-income',$1,'running')`,
+		marshal(Params{Start: MOPSIncomeStart, End: "2024-12-31"})); err != nil {
+		t.Fatal(err)
+	}
+	var again int64
+	s.DB.QueryRow(ctx, `SELECT max(id) FROM jobs`).Scan(&again)
+	if err = w.mopsIncomeStep(ctx, job{ID: again, Kind: "mops-income", Params: Params{Start: MOPSIncomeStart, End: "2024-12-31"}}); err != nil {
+		t.Fatal(err)
+	}
+	s.DB.QueryRow(ctx, `SELECT count(*) FROM job_items WHERE job_id=$1`, again).Scan(&items)
+	if items != 0 {
+		t.Fatalf("requeued %d items", items)
+	}
+}
+
+func TestMOPSIncomeIsScheduled(t *testing.T) {
+	for _, s := range provider.ReleaseSchedules() {
+		if s.Dataset == provider.MOPSIncomeSchedule && s.Check == "22:00" && len(s.Weekdays) == 7 {
+			return
+		}
+	}
+	t.Fatal("the MOPS income import has no release schedule")
+}
