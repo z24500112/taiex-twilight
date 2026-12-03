@@ -119,6 +119,14 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   const [priceStyle, setPriceStyle] = useState('candles')
   const [logScale, setLogScale] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
+  // Bar replay (TradingView's Bar Replay): the chart rewinds to a past bar and
+  // reveals the next ones by hand or on a timer; scripts see them as new bars.
+  const [replayOpen, setReplayOpen] = useState(false)
+  const [replay, setReplay] = useState<{active: boolean; playing: boolean; cursorTime: number | null; remaining: number}>({active: false, playing: false, cursorTime: null, remaining: 0})
+  const [replayFrom, setReplayFrom] = useState(() => { const d = new Date(date + 'T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() - 3); return d.toISOString().slice(0, 10) })
+  const [replaySpeed, setReplaySpeed] = useState(1000)
+  const pickingReplay = useRef(false)
+  const [picking, setPicking] = useState(false)
   const requestLimit = useRef<PineRequestLimit>(40)
   const [timeframe, setTimeframe] = useState(initialTimeframe)
   const [chartTicker, setChartTicker] = useState('')
@@ -188,6 +196,15 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     const scripts = () => setHandles(instance.indicators().filter(item => item.language === 'pine'))
     instance.on('load:start', () => { setDataStatus('載入行情…'); setRuns({}); setLogs([]) })
     instance.on('load:end', ({ bars }) => setDataStatus(bars ? '' : '此商品與週期尚無可用行情。'))
+    const replayState = () => setReplay({...instance.replay.state})
+    for (const event of ['replay:start', 'replay:step', 'replay:play', 'replay:pause', 'replay:end'] as const) instance.on(event, replayState)
+    instance.renderer.onClick(({ time }) => {
+      if (!pickingReplay.current || time === null) return
+      pickingReplay.current = false
+      setPicking(false)
+      setReplayFrom(new Date(time + 8 * 3600_000).toISOString().slice(0, 10))
+      void instance.replay.start({from: time})
+    })
     instance.on('data:unavailable', ({ reason }) => setError('無法載入此行情 · ' + reason))
     instance.on('indicator:error', ({ error }) => setError(error.message))
     instance.on('indicator:removed', ({ id }) => {
@@ -265,11 +282,26 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
             <select value={priceStyle} onChange={e => { setPriceStyle(e.target.value); chart.current?.renderer.set('priceStyle', e.target.value) }}>
               {chartStyles.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select></label>
-          <button aria-pressed={logScale} title="對數座標" onClick={() => { chart.current?.renderer.set('logScale', !logScale); setLogScale(!logScale) }}>對數</button>
-          <button aria-expanded={readoutOpen} aria-controls="pine-data-window" onClick={() => readout.current?.toggle()}>資料視窗</button>
-          <button aria-pressed={fullscreen} onClick={() => document.fullscreenElement ? void document.exitFullscreen()
-            : void chartFrame.current?.closest('.pine-market')?.requestFullscreen()}>{fullscreen ? '結束全螢幕' : '全螢幕'}</button>
+          <div className="pine-chart-actions">
+            <button aria-pressed={logScale} title="對數座標" onClick={() => { chart.current?.renderer.set('logScale', !logScale); setLogScale(!logScale) }}>對數</button>
+            <button aria-expanded={replayOpen} aria-controls="pine-replay" onClick={() => setReplayOpen(!replayOpen)}>回放</button>
+            <button aria-expanded={readoutOpen} aria-controls="pine-data-window" onClick={() => readout.current?.toggle()}>資料視窗</button>
+            <button aria-pressed={fullscreen} onClick={() => document.fullscreenElement ? void document.exitFullscreen()
+              : void chartFrame.current?.closest('.pine-market')?.requestFullscreen()}>{fullscreen ? '結束全螢幕' : '全螢幕'}</button>
+          </div>
         </div>
+        {replayOpen && <div id="pine-replay" className="pine-replay" role="group" aria-label="K 棒回放">
+          <label>起點<input type="date" value={replayFrom} max={date} onChange={e => setReplayFrom(e.target.value)}/></label>
+          <button onClick={() => void chart.current?.replay.start({from: Date.parse(replayFrom + 'T00:00:00+08:00')})}>{replay.active ? '重設起點' : '開始回放'}</button>
+          <button aria-pressed={picking} onClick={() => { pickingReplay.current = !picking; setPicking(!picking) }}>在圖上點選起點</button>
+          <button disabled={!replay.active || replay.remaining === 0} onClick={() => replay.playing ? chart.current?.replay.pause() : chart.current?.replay.play(replaySpeed)}>{replay.playing ? '暫停' : '播放'}</button>
+          <button disabled={!replay.active || replay.remaining === 0} onClick={() => chart.current?.replay.step()}>下一根</button>
+          <label>速度<select value={replaySpeed} onChange={e => { const pace = Number(e.target.value); setReplaySpeed(pace); if (replay.playing) chart.current?.replay.play(pace) }}>
+            {[[3000, '每 3 秒'], [1000, '每秒'], [300, '每 0.3 秒'], [100, '每 0.1 秒']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select></label>
+          <button disabled={!replay.active} onClick={() => chart.current?.replay.stop()}>結束回放</button>
+          <span role="status">{replay.active && replay.cursorTime !== null ? `回放至 ${new Date(replay.cursorTime + 8 * 3600_000).toISOString().slice(0, 10)}，尚有 ${replay.remaining} 根` : picking ? '請在 K 線圖上點選起點' : '只回放歷史 K 棒，不下單'}</span>
+        </div>}
         <div ref={chartFrame} className="pine-chart"><div ref={chartHost} className="pine-canvas" aria-label={symbol + ' 進階 K 線'}/>
           {dataStatus && <span className="pine-data-status" role="status">{dataStatus}</span>}</div>
         {handles.length > 0 && <div className="pine-studies">{handles.map(item => <div key={item.id}>
