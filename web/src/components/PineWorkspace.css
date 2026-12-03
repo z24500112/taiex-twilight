@@ -81,3 +81,7 @@
 .pine-completion li { display:flex; justify-content:space-between; gap:16px; padding:1px 10px; cursor:pointer; color:#dce7f4; }
 .pine-completion li small { color:#6a7b91; font-family:inherit; }
 .pine-completion li[aria-selected=true] { background:#22324a; color:#fff; }
+.pine-alerts li { display:grid; grid-template-columns:auto 1fr; gap:2px 10px; }
+.pine-alerts li time { color:var(--muted); font-variant-numeric:tabular-nums; }
+.pine-alerts li span { color:var(--accent); }
+.pine-alerts li pre { grid-column:1 / -1; margin:0; white-space:pre-wrap; }

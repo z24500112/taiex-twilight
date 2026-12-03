@@ -56,6 +56,27 @@ function StrategySummary({ run }: { run: ScriptRun }) {
   </dl>
 }
 
+// TradingView's alerts log for the scripts on this chart: what alert() and the
+// alertcondition() calls raised on live bars. History and replayed bars raise
+// none, as in TradingView. The site sends no notifications.
+type PineAlert = { time: number; indicator: string; message: string; title?: string; frequency?: string }
+const maxAlerts = 500
+const alertFrequencies: Record<string, string> = { all: '每根 K 棒每次', once_per_bar: '每根 K 棒一次', once_per_bar_close: 'K 棒收盤時一次' }
+
+function PineAlerts({ alerts, onClear }: { alerts: PineAlert[]; onClear: () => void }) {
+  return <section className="pine-logs pine-alerts" aria-label="警示紀錄">
+    <header>
+      <h3>警示紀錄 <small>{alerts.length >= maxAlerts ? `最近 ${maxAlerts} 筆` : `${alerts.length} 筆`}</small></h3>
+      <button type="button" onClick={onClear}>清除</button>
+    </header>
+    <ol>{alerts.map((item, index) => <li key={index}>
+      <time dateTime={new Date(item.time).toISOString()}>{new Date(item.time + 8 * 3600_000).toISOString().slice(0, 16).replace('T', ' ')}</time>
+      <span>{item.indicator}{item.title ? ' · ' + item.title : ''}{item.frequency && alertFrequencies[item.frequency] ? ' · ' + alertFrequencies[item.frequency] : ''}</span>
+      <pre>{item.message}</pre>
+    </li>)}</ol>
+  </section>
+}
+
 function PineLogs({ logs, onClear }: { logs: PineLog[]; onClear: () => void }) {
   const [level, setLevel] = useState<'all' | PineLog['level']>('all')
   const shown = level === 'all' ? logs : logs.filter(item => item.level === level)
@@ -145,6 +166,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   const [target, setTarget] = useState('')
   const [running, setRunning] = useState(false)
   const [logs, setLogs] = useState<PineLog[]>([])
+  const [alerts, setAlerts] = useState<PineAlert[]>([])
   const noteDirty = useCallback((value: boolean) => setDirty(value), [])
   useEffect(() => {
     const change = () => { setFullscreen(!!document.fullscreenElement); chart.current?.resize() }
@@ -211,6 +233,8 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     setTreeOpen(false)
     const scripts = () => setHandles(instance.indicators().filter(item => item.language === 'pine'))
     instance.on('load:start', () => { setDataStatus('載入行情…'); setRuns({}); setLogs([]) })
+    instance.on('alert', alert => setAlerts(current => [{ time: alert.time, indicator: alert.indicator ?? '', message: alert.message,
+      title: alert.title, frequency: alert.freq }, ...current].slice(0, maxAlerts)))
     instance.on('load:end', ({ bars }) => setDataStatus(bars ? '' : '此商品與週期尚無可用行情。'))
     const replayState = () => setReplay({...instance.replay.state})
     for (const event of ['replay:start', 'replay:step', 'replay:play', 'replay:pause', 'replay:end'] as const) instance.on(event, replayState)
@@ -345,6 +369,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
           {running ? '執行中…' : '套用到圖表'}</button>
         {error && <pre className="pine-error" role="alert">{error}</pre>}
         {Object.values(runs).flatMap(run => run.warnings.map((warn, i) => <p className="pine-warning" key={run.id + i}>{run.title} · {warn.message}</p>))}
+        {alerts.length > 0 && <PineAlerts alerts={alerts} onClear={() => setAlerts([])}/>}
         {logs.length > 0 && <PineLogs logs={logs} onClear={() => setLogs([])}/>}
         <PineLibrary draft={draft} setDraft={setDraft} onDirty={noteDirty}/>
         <footer><a href="/pine-coverage.csv" download>相容性清單</a><a href="/pine-source.tgz" download>本站對應原始碼</a><a href="/pine-licenses/pinets.txt" target="_blank" rel="noreferrer">引擎授權</a></footer>
