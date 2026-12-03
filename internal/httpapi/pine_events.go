@@ -355,6 +355,12 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 		args = append(args, pineTWSEDividendNoticesJSON, string(pineVerifiedPayoutJSON), pineDividendRevisionsJSON)
 		dataSQL, dataset, unit = pineDividendRows, "TaiwanStockDividendResult 與已核對的發行人公告", "TWD/share"
 	case "financial":
+		// A curated issuer's diluted net income over a trailing year.
+		if curatedIssuer && key.Field == "DILUTED_NET_INCOME" && key.Period == "TTM" {
+			s.writePineDerivedFinancial(w, r, key, exchange, code, end,
+				pineSumOf(pineTerm{pineTrailingField, "DILUTED_NET_INCOME", 1, false}))
+			return
+		}
 		// The fields computed from other fields, for an issuer without curated
 		// statements or registered publication evidence, whose fields read the
 		// provider statements at the fiscal close.
@@ -885,7 +891,7 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	if historyLine != "" {
-		items = s.pineWithGenericHistory(r, items, historyFilings, historyLine)
+		items = s.pineWithGenericHistory(r, items, historyFilings, historyLine, key.Period)
 	}
 	// TSMC's quarters without a curated value of a field computed from other
 	// fields come from those fields, as for an issuer without curated statements.
@@ -1031,7 +1037,7 @@ func pineStatementPeriod(point pineEventPoint) string {
 // those quarters too (TSMC daily probe from 2021), and the provider's balance
 // sheets match them. A quarter the filings do report keeps the curated value,
 // or none when the provider's line disagrees with the filing.
-func (s *Server) pineWithGenericHistory(r *http.Request, curated []pineEventPoint, filings, line string) []pineEventPoint {
+func (s *Server) pineWithGenericHistory(r *http.Request, curated []pineEventPoint, filings, line, period string) []pineEventPoint {
 	// A report covers the line when any of its statements (balance sheet,
 	// quarterly or year-to-date income) reports it.
 	var reports []map[string]json.RawMessage
@@ -1050,6 +1056,25 @@ func (s *Server) pineWithGenericHistory(r *http.Request, curated []pineEventPoin
 				covered[period] = true
 			}
 		}
+	}
+	if period == "TTM" {
+		// A trailing year needs the filings of all four of its quarters: one
+		// that starts before the first filing reads the provider statements
+		// (Hon Hai's and GlobalWafers' 2022 Q1 to Q3).
+		trailing := map[string]bool{}
+		for quarter := range covered {
+			end, err := time.Parse(time.DateOnly, quarter)
+			if err != nil {
+				continue
+			}
+			whole := true
+			for back := 1; back <= 3; back++ {
+				prior := time.Date(end.Year(), end.Month()-time.Month(3*back)+1, 1, 0, 0, 0, 0, time.UTC).AddDate(0, 0, -1)
+				whole = whole && covered[prior.Format(time.DateOnly)]
+			}
+			trailing[quarter] = whole
+		}
+		covered = trailing
 	}
 	recorder := &pineRecorder{header: http.Header{}, status: 200}
 	s.pineEventSeries(recorder, r.WithContext(context.WithValue(r.Context(), pineGenericOnly{}, true)))

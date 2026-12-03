@@ -20,6 +20,9 @@ const (
 	pineField = "pine-field"
 	// pineIssuedShares terms read the exchange's daily count of issued shares.
 	pineIssuedShares = "TaiwanStockShareholding"
+	// pineTrailingField terms sum four consecutive quarters of the site's
+	// quarterly series for a Pine financial ID.
+	pineTrailingField = "pine-field-ttm"
 )
 
 // pineRounding is how TradingView stores a derived ratio.
@@ -213,7 +216,7 @@ var pineDerivedFinancials = map[string]pineDerivedFinancial{
 func (s *Server) pineDerivedComponent(ctx context.Context, code, end, exchange string, term pineTerm, period string) (map[string]float64, error) {
 	var query string
 	switch term.dataset {
-	case pineField:
+	case pineField, pineTrailingField:
 		return nil, nil // read by pineFieldComponent
 	case pineIssuedShares:
 		rows, err := s.S.DB.Query(ctx, `SELECT date::text,(payload->>$3)::float8 FROM dataset_records
@@ -317,8 +320,11 @@ func (s *Server) pineDerivedItems(r *http.Request, key pineSeriesKey, exchange, 
 			continue
 		}
 		values, err := s.pineDerivedComponent(r.Context(), code, end, exchange, term, key.Period)
-		if term.dataset == pineField {
-			values, err = s.pineFieldComponent(r, term.key)
+		switch term.dataset {
+		case pineField:
+			values, err = s.pineFieldComponent(r, term.key, "")
+		case pineTrailingField:
+			values, err = s.pineTrailingFieldComponent(r, term.key)
 		}
 		if err != nil {
 			return nil, err
@@ -397,25 +403,62 @@ func (s *Server) pineDerivedItems(r *http.Request, key pineSeriesKey, exchange, 
 // period of the request, keyed by the New York date of each point (the fiscal
 // close of a quarter, a year or a trailing year). An unanswered request leaves
 // the operand absent.
-func (s *Server) pineFieldComponent(r *http.Request, field string) (map[string]float64, error) {
+func (s *Server) pineFieldComponent(r *http.Request, field, period string) (map[string]float64, error) {
+	points, err := s.pineFieldPoints(r, field, period)
+	values := map[string]float64{}
+	newYork, _ := time.LoadLocation("America/New_York")
+	for _, point := range points {
+		values[time.UnixMilli(point.Time).In(newYork).Format(time.DateOnly)] = *point.Value
+	}
+	return values, err
+}
+
+// pineTrailingFieldComponent sums each four consecutive quarters of the site's
+// quarterly series, keyed by the New York date of the last one. A curated
+// issuer's diluted net income over a trailing year is the sum of its four
+// quarterly amounts on every native period of Hon Hai and GlobalWafers.
+func (s *Server) pineTrailingFieldComponent(r *http.Request, field string) (map[string]float64, error) {
+	points, err := s.pineFieldPoints(r, field, "FQ")
+	values := map[string]float64{}
+	newYork, _ := time.LoadLocation("America/New_York")
+	for i := 3; i < len(points); i++ {
+		sum, consecutive := 0.0, true
+		for back := 0; back < 4; back++ {
+			end, _ := time.Parse(time.DateOnly, pineStatementPeriod(points[i]))
+			expected := time.Date(end.Year(), end.Month()-time.Month(3*back)+1, 1, 0, 0, 0, 0, time.UTC).AddDate(0, 0, -1)
+			consecutive = consecutive && pineStatementPeriod(points[i-back]) == expected.Format(time.DateOnly)
+			sum += *points[i-back].Value
+		}
+		if consecutive {
+			values[time.UnixMilli(points[i].Time).In(newYork).Format(time.DateOnly)] = sum
+		}
+	}
+	return values, err
+}
+
+// pineFieldPoints is the site's series for a supported financial ID, in the
+// request's period or the given one, without missing values.
+func (s *Server) pineFieldPoints(r *http.Request, field, period string) ([]pineEventPoint, error) {
 	request := r.Clone(r.Context())
 	query := request.URL.Query()
 	query.Set("field", field)
+	if period != "" {
+		query.Set("period", period)
+	}
 	request.URL.RawQuery = query.Encode()
 	recorder := &pineRecorder{header: http.Header{}, status: 200}
 	s.pineEventSeries(recorder, request)
-	values := map[string]float64{}
 	var series struct {
 		Items []pineEventPoint `json:"items"`
 	}
 	if recorder.status != 200 || json.Unmarshal(recorder.body.Bytes(), &series) != nil {
-		return values, nil
+		return nil, nil
 	}
-	newYork, _ := time.LoadLocation("America/New_York")
+	points := []pineEventPoint{}
 	for _, point := range series.Items {
 		if point.Value != nil {
-			values[time.UnixMilli(point.Time).In(newYork).Format(time.DateOnly)] = *point.Value
+			points = append(points, point)
 		}
 	}
-	return values, nil
+	return points, nil
 }
