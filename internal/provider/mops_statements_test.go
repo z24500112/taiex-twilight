@@ -1,0 +1,67 @@
+package provider
+
+import (
+	"os"
+	"reflect"
+	"testing"
+)
+
+// The fixtures keep the title and a few rows of each statement of MediaTek's
+// 2024 Q3 and Q4 t164sb01 pages, in the page's Big5 encoding.
+func TestParseMOPSIncome(t *testing.T) {
+	read := func(name string, season int) map[string]MOPSLine {
+		t.Helper()
+		page, err := os.ReadFile("testdata/" + name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		lines, err := ParseMOPSIncome(page, season)
+		if err != nil {
+			t.Fatal(err)
+		}
+		byCode := map[string]MOPSLine{}
+		for _, line := range lines {
+			byCode[line.Code] = line
+		}
+		return byCode
+	}
+	q3 := read("mops-t164sb01-2454-2024Q3.html", 3)
+	if _, ok := q3["1100"]; ok {
+		t.Fatal("a balance sheet line was read as income")
+	}
+	if _, ok := q3["A20300"]; ok {
+		t.Fatal("a cash flow line was read as income")
+	}
+	for code, want := range map[string]map[int]float64{
+		"5000": {3: 67465873, 9: 196158189},
+		"6100": {3: 4233215, 9: 11443881},
+		"6200": {3: 2985443, 9: 8752502},
+		"6300": {3: 33260937, 9: 95240679},
+		"6000": {3: 40483455, 9: 115384527},
+	} {
+		if !reflect.DeepEqual(q3[code].Amounts, want) {
+			t.Fatalf("Q3 %s: %+v, want %v", code, q3[code], want)
+		}
+	}
+	if q3["6300"].Label != "Research and development expenses" {
+		t.Fatalf("label %q", q3["6300"].Label)
+	}
+	q4 := read("mops-t164sb01-2454-2024Q4.html", 4)
+	if !reflect.DeepEqual(q4["6300"].Amounts, map[int]float64{12: 131993135}) ||
+		!reflect.DeepEqual(q4["5000"].Amounts, map[int]float64{12: 267200185}) {
+		t.Fatalf("Q4: %+v %+v", q4["6300"], q4["5000"])
+	}
+}
+
+func TestMOPSAmount(t *testing.T) {
+	for cell, want := range map[string]float64{"1,234": 1234, "(52,535)": -52535, "-7": -7, "0": 0} {
+		if got := mopsAmount(cell); got == nil || *got != want {
+			t.Fatalf("%q: %v", cell, got)
+		}
+	}
+	for _, cell := range []string{"", "-", "Selling expenses"} {
+		if got := mopsAmount(cell); got != nil {
+			t.Fatalf("%q: %v", cell, *got)
+		}
+	}
+}

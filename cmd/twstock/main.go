@@ -19,6 +19,7 @@ import (
 	"twstock/internal/httpapi"
 	"twstock/internal/jobs"
 	"twstock/internal/marketdata"
+	"twstock/internal/provider"
 	"twstock/internal/realtime"
 	"twstock/internal/research"
 	"twstock/internal/security"
@@ -99,6 +100,35 @@ func main() {
 			log.Fatal(err)
 		}
 		json.NewEncoder(os.Stdout).Encode(map[string]any{"queued_symbols": count, "message": "已核對既存下市與零成交證據，排入自動重算"})
+		return
+	}
+	if mode == "mops-income" {
+		// Comprehensive income lines from MOPS's IFRS statement pages, one
+		// company and quarter at a time, for the Pine financial IDs that the
+		// provider's statements lack (research and development expenses).
+		if len(os.Args) != 5 {
+			log.Fatal("usage: twstock mops-income SYMBOL[,SYMBOL...]|all FROM TO   (quarters as YYYYQn)")
+		}
+		symbols := strings.Split(os.Args[2], ",")
+		if os.Args[2] == "all" {
+			rows, err := s.DB.Query(ctx, `SELECT symbol FROM instruments WHERE kind='stock' AND delisted_on IS NULL ORDER BY symbol`)
+			if err != nil {
+				log.Fatal(err)
+			}
+			symbols = nil
+			for rows.Next() {
+				var symbol string
+				if err := rows.Scan(&symbol); err != nil {
+					log.Fatal(err)
+				}
+				symbols = append(symbols, symbol)
+			}
+			rows.Close()
+		}
+		if err := jobs.ImportMOPSIncome(ctx, s, provider.NewOfficialWithStore(s), symbols, os.Args[3], os.Args[4], 2*time.Second,
+			func(message string) { log.Println(message) }); err != nil {
+			log.Fatal(err)
+		}
 		return
 	}
 	if mode == "repair-main" {

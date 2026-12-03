@@ -23,6 +23,9 @@ const (
 	// pineTrailingField terms sum four consecutive quarters of the site's
 	// quarterly series for a Pine financial ID.
 	pineTrailingField = "pine-field-ttm"
+	// pineMOPSIncome terms read an account of the comprehensive income
+	// statements imported from MOPS (jobs.MOPSIncomeDataset) by its code.
+	pineMOPSIncome = "MOPSIncomeStatement"
 )
 
 // pineRounding is how TradingView stores a derived ratio.
@@ -193,7 +196,13 @@ var pineDerivedFinancials = map[string]pineDerivedFinancial{
 	// on every native period of both issuers with the native cost of goods.
 	"COST_OF_GOODS_EXCL_DEP_AMORT": pineSumOf(pineFieldOf("COST_OF_GOODS"),
 		pineOptionalLine(pineCash, "Depreciation"), pineOptionalLine(pineCash, "AmortizationExpense")),
-	"AMORTIZATION":                         pineSumOf(pineLine(pineCash, "AmortizationExpense")),
+	"AMORTIZATION": pineSumOf(pineLine(pineCash, "AmortizationExpense")),
+	// Research and development expenses with an expense sign, and their share
+	// of revenue in percent: MediaTek's and TSMC's MOPS statements give the
+	// native amounts (2024 Q3: 33,260,937 and 52,783,826 thousand).
+	"RESEARCH_AND_DEV": pineSumOf(pineTerm{pineMOPSIncome, "6300", -1, false}),
+	"RESEARCH_AND_DEVELOP_TO_REVENUE": pineRatioOf([]pineTerm{{pineMOPSIncome, "6300", 1, false}},
+		[]pineTerm{pineFieldOf("TOTAL_REVENUE")}, 100, "percent"),
 	"CASH_FLOW_DEPRECATION_N_AMORTIZATION": pineSumOf(pineOptionalLine(pineCash, "Depreciation"), pineOptionalLine(pineCash, "AmortizationExpense")),
 	"ISSUANCE_OF_LONG_TERM_DEBT":           pineSumOf(pineLine(pineCash, "ProceedsFromLongTermDebt")),
 	"REDUCTION_OF_LONG_TERM_DEBT": pineSumOf(pineOptionalLine(pineCash, "RepaymentOfLongTermDebt"),
@@ -216,8 +225,8 @@ var pineDerivedFinancials = map[string]pineDerivedFinancial{
 func (s *Server) pineDerivedComponent(ctx context.Context, code, end, exchange string, term pineTerm, period string) (map[string]float64, error) {
 	var query string
 	switch term.dataset {
-	case pineField, pineTrailingField:
-		return nil, nil // read by pineFieldComponent
+	case pineField, pineTrailingField, pineMOPSIncome:
+		return nil, nil // read by pineFieldComponent and pineMOPSIncomeComponent
 	case pineIssuedShares:
 		rows, err := s.S.DB.Query(ctx, `SELECT date::text,(payload->>$3)::float8 FROM dataset_records
 			WHERE dataset=$1 AND symbol=$2 AND date<=$4::date AND jsonb_typeof(payload->$3)='number'`, term.dataset, code, term.key, end)
@@ -325,6 +334,8 @@ func (s *Server) pineDerivedItems(r *http.Request, key pineSeriesKey, exchange, 
 			values, err = s.pineFieldComponent(r, term.key, "")
 		case pineTrailingField:
 			values, err = s.pineTrailingFieldComponent(r, term.key)
+		case pineMOPSIncome:
+			values, err = s.pineMOPSIncomeComponent(r, code, end, term.key, key.Period)
 		}
 		if err != nil {
 			return nil, err
@@ -461,4 +472,81 @@ func (s *Server) pineFieldPoints(r *http.Request, field, period string) ([]pineE
 		}
 	}
 	return points, nil
+}
+
+// pineMOPSIncomeComponent is an account of the MOPS income statements for the
+// requested period: a quarter (the fourth is the year less the first three),
+// a fiscal year or a trailing year. Each period takes the date of the site's
+// revenue for that period, so it is visible when the statements are.
+func (s *Server) pineMOPSIncomeComponent(r *http.Request, code, end, account, period string) (map[string]float64, error) {
+	rows, err := s.S.DB.Query(r.Context(), `SELECT date::text,(payload->>'months')::int,(payload->>'value')::float8
+		FROM dataset_records WHERE dataset=$1 AND symbol=$2 AND payload->>'type'=$3 AND date<$4::date
+		  AND jsonb_typeof(payload->'value')='number'`, pineMOPSIncome, code, account, end)
+	if err != nil {
+		return nil, err
+	}
+	statements := map[string]map[int]float64{}
+	for rows.Next() {
+		var date string
+		var months int
+		var value float64
+		if err := rows.Scan(&date, &months, &value); err != nil {
+			rows.Close()
+			return nil, err
+		}
+		if statements[date] == nil {
+			statements[date] = map[int]float64{}
+		}
+		statements[date][months] = value
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	quarter := func(date string) (float64, bool) {
+		day, err := time.Parse(time.DateOnly, date)
+		if err != nil {
+			return 0, false
+		}
+		if day.Month() != 12 {
+			value, ok := statements[date][3]
+			return value, ok
+		}
+		year, ok1 := statements[date][12]
+		nine, ok2 := statements[time.Date(day.Year(), 9, 30, 0, 0, 0, 0, time.UTC).Format(time.DateOnly)][9]
+		return year - nine, ok1 && ok2
+	}
+	amounts := map[string]float64{}
+	for date := range statements {
+		day, _ := time.Parse(time.DateOnly, date)
+		switch period {
+		case "FQ":
+			if value, ok := quarter(date); ok {
+				amounts[date] = value
+			}
+		case "FY":
+			if value, ok := statements[date][12]; ok && day.Month() == 12 {
+				amounts[date] = value
+			}
+		case "TTM":
+			sum, whole := 0.0, true
+			for back := 0; back < 4 && whole; back++ {
+				prior := time.Date(day.Year(), day.Month()-time.Month(3*back)+1, 1, 0, 0, 0, 0, time.UTC).AddDate(0, 0, -1)
+				value, ok := quarter(prior.Format(time.DateOnly))
+				sum, whole = sum+value, ok
+			}
+			if whole {
+				amounts[date] = sum
+			}
+		}
+	}
+	anchors, err := s.pineFieldPoints(r, "TOTAL_REVENUE", period)
+	values := map[string]float64{}
+	newYork, _ := time.LoadLocation("America/New_York")
+	for _, point := range anchors {
+		if value, ok := amounts[pineStatementPeriod(point)]; ok {
+			values[time.UnixMilli(point.Time).In(newYork).Format(time.DateOnly)] = value
+		}
+	}
+	return values, err
 }

@@ -3,6 +3,7 @@ package httpapi
 import (
 	"crypto/sha256"
 	"encoding/json"
+	"math"
 	"os"
 	"testing"
 	"time"
@@ -68,6 +69,19 @@ func TestPineMOPSFinancialFilings(t *testing.T) {
 		SELECT dataset,symbol,date,record_key,payload,revision FROM jsonb_to_recordset($1)
 		AS r(dataset text,symbol text,date date,record_key text,payload jsonb,revision bigint)`, records)
 	}
+	// GlobalWafers' research and development expenses read the MOPS income
+	// statements (twstock mops-income), like any issuer's.
+	mopsRaw, err := os.ReadFile("../../testdata/pine-site-taiwan-gwc-mops-income-20261204.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var mopsSnapshot struct{ Records json.RawMessage }
+	if err := json.Unmarshal(mopsRaw, &mopsSnapshot); err != nil {
+		t.Fatal(err)
+	}
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+		SELECT dataset,symbol,date,record_key,payload,revision FROM jsonb_to_recordset($1)
+		AS r(dataset text,symbol text,date date,record_key text,payload jsonb,revision bigint)`, mopsSnapshot.Records)
 	for _, prices := range []json.RawMessage{snapshot.Prices, gwcSnapshot.Prices} {
 		f.sql(t, `INSERT INTO prices(symbol,date,close,volume,market,source,revision)
 		SELECT symbol,date,close,volume,market,'site-snapshot',1 FROM jsonb_to_recordset($1)
@@ -124,6 +138,33 @@ func TestPineMOPSFinancialFilings(t *testing.T) {
 	logSeries("PINE_MOPS_FINANCIAL_API", requests, 36)
 	logSeries("PINE_ISSUER_EPS_API", epsRequests, 34)
 	logSeries("PINE_GWC_COST_API", gwcRequests, 38)
+	// Each quarter's MOPS amount is the research expense of the issuer's
+	// filed functional-expense notes.
+	var facts []struct {
+		Date     string  `json:"date"`
+		Research float64 `json:"research"`
+	}
+	if err := json.Unmarshal([]byte(pineGlobalWafersCostsJSON), &facts); err != nil {
+		t.Fatal(err)
+	}
+	research := map[string]float64{}
+	for _, point := range read(financialSeries{"TPEX:6488", "RESEARCH_AND_DEV", "FQ", "TWD"}, snapshot.Cutoff) {
+		research[pineStatementPeriod(point)] = *point.Value
+	}
+	compared := 0
+	for _, fact := range facts {
+		if value, ok := research[fact.Date]; ok {
+			compared++
+			// The plotted amount is the double nearest the amount in millions,
+			// times a million (2022 Q4: -527205000.00000006, as natively).
+			if math.Round(value) != -fact.Research*1000 {
+				t.Fatalf("%s research: MOPS %v, notes %v", fact.Date, value, -fact.Research*1000)
+			}
+		}
+	}
+	if compared == 0 {
+		t.Fatal("no quarter compared with the notes")
+	}
 	logSeries("PINE_ISSUER_SHARE_API", sharesRequests, 36)
 	t.Logf("PINE_MOPS_FINANCIAL_INPUT %x", sha256.Sum256(raw))
 	t.Logf("PINE_MOPS_FINANCIAL_NOTES %x", sha256.Sum256([]byte(pineHonHaiNotesJSON)))

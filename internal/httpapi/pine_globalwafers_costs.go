@@ -22,13 +22,14 @@ func pineGlobalWafersCostUnit(field, period string) string {
 	case "GROSS_MARGIN":
 		return "percent"
 	}
+	// Research and development expenses and their share of revenue read the
+	// MOPS income statements like any issuer's, from 2019 on: the same filed
+	// amounts, with the ratio to 15 significant digits.
 	if period == "FQ" {
 		switch field {
-		case "OPERATING_EXPENSES", "SELL_GEN_ADMIN_EXP_TOTAL", "RESEARCH_AND_DEV",
+		case "OPERATING_EXPENSES", "SELL_GEN_ADMIN_EXP_TOTAL",
 			"OTHER_OPER_EXPENSE_TOTAL", "SELL_GEN_ADMIN_EXP_OTHER":
 			return "TWD"
-		case "RESEARCH_AND_DEVELOP_TO_REVENUE":
-			return "percent"
 		case "COGS_TO_REVENUE":
 			return "ratio"
 		}
