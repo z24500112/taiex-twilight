@@ -60,6 +60,22 @@ function symbolInfo(chart) {
   }
 }
 
+// The site's own symbol information, from a snapshot of its API responses:
+// the stock page's feed (web/src/pine-feed.ts) turns /instruments/<code> into
+// syminfo exactly as it does for a chart.
+async function siteSymbols(index) {
+  if (!index.site) return undefined
+  const snapshot = JSON.parse(read(index.site.file, index.site.sha256))
+  const {createPineFeed} = await import('../web/src/pine-feed.ts')
+  const feed = createPineFeed(snapshot.through, async requestPath => {
+    const hit = snapshot.responses[requestPath]
+    if (!hit) throw Object.assign(Error('the site snapshot has no ' + requestPath), {status: 404})
+    if (hit.status !== 200) throw Object.assign(Error(hit.body?.error ?? 'HTTP ' + hit.status), {status: hit.status})
+    return structuredClone(hit.body)
+  })
+  return symbol => feed.lookupSymbolInfo(symbol)
+}
+
 function same(a, b) {
   if (a === null || a === undefined || Number.isNaN(a)) return b === null || b === undefined || Number.isNaN(b)
   return a === b
@@ -96,9 +112,11 @@ async function main() {
       return [...new Set([resolution, short])].map(timeframe => ({symbol: capture.chart.symbol, timeframe, bars}))
     })
     const daily = loaded.find(({capture}) => /^1?D$/.test(capture.chart.resolution))
+    const site = await siteSymbols(index)
+    if (site) report.site = index.site
     for (const {ref, capture, titles, bars} of loaded) {
       const market = {symbol: capture.chart.symbol, session: capture.chart.sessionId ?? 'regular',
-        timeframe: capture.chart.resolution, symbolInfo: symbolInfo(capture.chart)}
+        timeframe: capture.chart.resolution, symbolInfo: site ? await site(capture.chart.symbol) : symbolInfo(capture.chart)}
       const compared = titles.filter(t => !inputs.includes(t))
       // A weekly or monthly chart takes its trading days from the daily capture.
       const days = /^\d*[WM]$/.test(market.timeframe) && daily ? daily.bars : bars
@@ -143,7 +161,10 @@ async function main() {
   })
   for (const row of index.rows) {
     const checks = report.captures.flatMap(c => row.columns.map(title => c.columns[title] ?? {compared: 0, differences: 1, missing: true}))
-    const passed = checks.length > 0 && checks.every(c => c.compared > 0 && c.valid > 0 && c.differences === 0)
+    // Every capture compares each column without a difference, and each column
+    // has a value on at least one capture (an ETF can have none on its own).
+    const passed = checks.length > 0 && checks.every(c => c.compared > 0 && c.differences === 0) &&
+      row.columns.every(title => report.captures.some(c => c.columns[title]?.valid > 0))
     report.rows.push({kind: row.kind, name: row.name, columns: row.columns, passed,
       compared: checks.reduce((n, c) => n + c.compared, 0), differences: checks.reduce((n, c) => n + c.differences, 0)})
   }

@@ -1,0 +1,159 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-inputs-20261203.pine",
+  "source_sha256": "f1dc8c05563744d0f37c2df95616ce860501bf33e233c2e512ffdfcce893686c",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-inputs-20261203-1D.json.gz",
+      "packed_sha256": "4527a0cfc93a10910c8d2b7146b378de0d9ca254e3ddae0f938e7e7dde9853d2",
+      "json_sha256": "37ccaf09c785591ab5064eab6e777945e83dfd175c5f8016c4e6e050875c9d50",
+      "captured": "2026-12-03T15:04:38.877Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 30,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-inputs-20261203-60.json.gz",
+      "packed_sha256": "93cbf4e173badf3d503f2cf80d70d0ab1861a2a1644ee0485bbc01c408ba3d06",
+      "json_sha256": "d2ecd72b0c82025f639c33e92e0ca0fbe650994bf1bc2d09abe316ffcfb2658d",
+      "captured": "2026-12-03T15:04:52.917Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 10000,
+      "plots": 30,
+      "first": "2018-09-11",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "input.int",
+      "columns": [
+        "I:int",
+        "I:int length"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "input.float",
+      "columns": [
+        "I:float"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "input.bool",
+      "columns": [
+        "I:bool"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "input.source",
+      "columns": [
+        "I:source"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "input.string",
+      "columns": [
+        "I:string",
+        "@cells.text"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "input.color",
+      "columns": [
+        "I:color"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "input.enum",
+      "columns": [
+        "I:enum",
+        "I:enum title",
+        "@cells.text"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "input.price",
+      "columns": [
+        "I:price",
+        "I:price cross"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "input.session",
+      "columns": [
+        "I:session",
+        "@cells.text"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "input.time",
+      "columns": [
+        "I:time",
+        "I:time after"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "input.timeframe",
+      "columns": [
+        "I:timeframe",
+        "@cells.text"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "input.symbol",
+      "columns": [
+        "I:symbol",
+        "I:symbol length",
+        "@cells.text"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "input.text_area",
+      "columns": [
+        "I:text_area",
+        "@cells.text"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "input",
+      "columns": [
+        "F:input source",
+        "F:input int",
+        "F:input float",
+        "F:input bool",
+        "F:input string",
+        "F:input color",
+        "@cells.text"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+//@version=6
+indicator("P v6 inputs", precision=16, calc_bars_count=10000)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+
+enum Mode
+    fast = "Fast mode"
+    slow = "Slow mode"
+    off
+
+len = input.int(14, "Length", minval=1, maxval=200, step=1)
+mult = input.float(2.5, "Multiplier", step=0.25)
+flag = input.bool(true, "Flag")
+src = input.source(hl2, "Source")
+choice = input.string("EMA", "Average", options=["SMA", "EMA", "WMA"])
+col = input.color(color.new(color.teal, 40), "Color")
+mode = input.enum(Mode.slow, "Mode")
+price = input.price(1000.5, "Price")
+sess = input.session("0900-1100", "Session")
+start = input.time(timestamp("2024-01-02T00:00:00+08:00"), "Start")
+tf = input.timeframe("W", "Timeframe")
+sym = input.symbol("TWSE:2330", "Symbol")
+note = input.text_area("first\nsecond", "Notes")
+genericSource = input(ohlc4, "Generic source")
+genericInt = input(20, "Generic int")
+genericFloat = input(1.5, "Generic float")
+genericBool = input(false, "Generic bool")
+genericString = input("abc", "Generic string")
+genericColor = input(color.orange, "Generic color")
+
+rgbt(color c) => color.r(c) * 1000000 + color.g(c) * 1000 + color.b(c) + color.t(c) / 1000
+
+plot(len, "I:int")
+plot(ta.sma(close, len), "I:int length")
+plot(mult, "I:float")
+plot(flag ? 1 : 0, "I:bool")
+plot(src, "I:source")
+plot(choice == "SMA" ? ta.sma(close, len) : choice == "EMA" ? ta.ema(close, len) : ta.wma(close, len), "I:string")
+plot(rgbt(col), "I:color")
+plot(mode == Mode.fast ? 1 : mode == Mode.slow ? 2 : 3, "I:enum")
+plot(str.length(str.tostring(mode)), "I:enum title")
+plot(price, "I:price")
+plot(close > price ? 1 : 0, "I:price cross")
+plot(not na(time(timeframe.period, sess)) ? 1 : 0, "I:session")
+plot(start, "I:time")
+plot(time >= start ? 1 : 0, "I:time after")
+plot(timeframe.in_seconds(tf), "I:timeframe")
+plot(request.security(sym, "D", close), "I:symbol")
+plot(str.length(sym), "I:symbol length")
+plot(str.length(note), "I:text_area")
+plot(genericSource, "F:input source")
+plot(genericInt, "F:input int")
+plot(genericFloat, "F:input float")
+plot(genericBool ? 1 : 0, "F:input bool")
+plot(str.length(genericString), "F:input string")
+plot(rgbt(genericColor), "F:input color")
+
+var shown = table.new(position.bottom_right, 1, 8)
+if barstate.islast
+    table.cell(shown, 0, 0, choice)
+    table.cell(shown, 0, 1, str.tostring(mode))
+    table.cell(shown, 0, 2, sess)
+    table.cell(shown, 0, 3, tf)
+    table.cell(shown, 0, 4, sym)
+    table.cell(shown, 0, 5, note)
+    table.cell(shown, 0, 6, genericString)
+    table.cell(shown, 0, 7, str.tostring(start))
+// The string values are compared in the table after the last bar.
+// @check input.string @cells.text
+// @check input.enum @cells.text
+// @check input.session @cells.text
+// @check input.timeframe @cells.text
+// @check input.symbol @cells.text
+// @check input.text_area @cells.text
+// @check input @cells.text

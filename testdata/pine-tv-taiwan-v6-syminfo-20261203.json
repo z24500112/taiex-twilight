@@ -1,0 +1,360 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-syminfo-20261203.pine",
+  "source_sha256": "4f4aa62f1b5a0f871452d29e69aae9a175d4f0b8cda9271c39a8e289c713b259",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-syminfo-20261203-2330-1D.json.gz",
+      "packed_sha256": "018064174cffdbd11b9df77cc5d4c3072a06adb1aac0f4a534a59774f3e0732e",
+      "json_sha256": "1293878971b20cb66f6951b69703353156701d0be004efafbcca090e5ef9883c",
+      "captured": "2026-12-03T15:07:06.816Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 30,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-syminfo-20261203-0050-1D.json.gz",
+      "packed_sha256": "56b9a0f12744e63952478bd548f725547213bf959f14ec4d493eeeb8187d880b",
+      "json_sha256": "21cb5e33aacfeece1c7c1f77a08fffc82c51f37eaffcf684e3bbda8e374bf0ea",
+      "captured": "2026-12-03T15:07:26.361Z",
+      "symbol": "TWSE_DLY:0050",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 5213,
+      "plots": 30,
+      "first": "2005-06-30",
+      "last": "2026-12-03",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-syminfo-20261203-6488-1D.json.gz",
+      "packed_sha256": "61c446a238069f41aa99b2473a96e0e945574c98b713d38237ce9e3e3ec75b7f",
+      "json_sha256": "43e5dfcaf85e117e550098c845d6143d728eee7c2a8a42e3d71350c96dd8b03a",
+      "captured": "2026-12-03T15:07:37.060Z",
+      "symbol": "TPEX:6488",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 2935,
+      "plots": 30,
+      "first": "2014-10-28",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Variables",
+      "name": "syminfo.mincontract",
+      "columns": [
+        "S:mincontract"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.minmove",
+      "columns": [
+        "S:minmove"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.mintick",
+      "columns": [
+        "S:mintick",
+        "S:mintick steps"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.pointvalue",
+      "columns": [
+        "S:pointvalue"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.pricescale",
+      "columns": [
+        "S:pricescale"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.employees",
+      "columns": [
+        "S:employees"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.shareholders",
+      "columns": [
+        "S:shareholders"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.shares_outstanding_float",
+      "columns": [
+        "S:shares_outstanding_float"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.shares_outstanding_total",
+      "columns": [
+        "S:shares_outstanding_total"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.recommendations_buy",
+      "columns": [
+        "S:recommendations_buy"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.recommendations_buy_strong",
+      "columns": [
+        "S:recommendations_buy_strong"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.recommendations_date",
+      "columns": [
+        "S:recommendations_date"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.recommendations_hold",
+      "columns": [
+        "S:recommendations_hold"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.recommendations_sell",
+      "columns": [
+        "S:recommendations_sell"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.recommendations_sell_strong",
+      "columns": [
+        "S:recommendations_sell_strong"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.recommendations_total",
+      "columns": [
+        "S:recommendations_total"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.target_price_average",
+      "columns": [
+        "S:target_price_average"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.target_price_date",
+      "columns": [
+        "S:target_price_date"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.target_price_estimates",
+      "columns": [
+        "S:target_price_estimates"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.target_price_high",
+      "columns": [
+        "S:target_price_high"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.target_price_low",
+      "columns": [
+        "S:target_price_low"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.target_price_median",
+      "columns": [
+        "S:target_price_median"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.expiration_date",
+      "columns": [
+        "S:expiration_date"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.basecurrency",
+      "columns": [
+        "@cells[0:0:0].text"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.country",
+      "columns": [
+        "@cells[0:1:0].text"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.currency",
+      "columns": [
+        "@cells[0:2:0].text"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.current_contract",
+      "columns": [
+        "@cells[0:3:0].text"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.description",
+      "columns": [
+        "@cells[0:4:0].text"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.industry",
+      "columns": [
+        "@cells[0:5:0].text"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.isin",
+      "columns": [
+        "@cells[0:6:0].text"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.main_tickerid",
+      "columns": [
+        "@cells[0:7:0].text"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.prefix",
+      "columns": [
+        "@cells[0:8:0].text"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.root",
+      "columns": [
+        "@cells[0:9:0].text"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.sector",
+      "columns": [
+        "@cells[0:10:0].text"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.session",
+      "columns": [
+        "@cells[0:11:0].text"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.ticker",
+      "columns": [
+        "@cells[0:12:0].text"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.tickerid",
+      "columns": [
+        "@cells[0:13:0].text"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.timezone",
+      "columns": [
+        "@cells[0:14:0].text"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.type",
+      "columns": [
+        "@cells[0:15:0].text"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.volumetype",
+      "columns": [
+        "@cells[0:16:0].text"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "syminfo.prefix",
+      "columns": [
+        "@cells[0:17:0].text"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "syminfo.ticker",
+      "columns": [
+        "@cells[0:18:0].text"
+      ]
+    }
+  ],
+  "site": {
+    "file": "pine-site-taiwan-v6-syminfo-20261203-instruments.json",
+    "sha256": "3d641e38e75d3af49367e9d734aa7d3c97b1e6293f86cee6f3f6518ff0518d7c"
+  }
+}

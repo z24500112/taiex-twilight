@@ -1,0 +1,75 @@
+//@version=6
+indicator("P v6 syminfo", precision=16, calc_bars_count=10000)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+
+plot(syminfo.mincontract, "S:mincontract")
+plot(syminfo.minmove, "S:minmove")
+plot(syminfo.mintick, "S:mintick")
+plot(syminfo.pointvalue, "S:pointvalue")
+plot(syminfo.pricescale, "S:pricescale")
+plot(syminfo.employees, "S:employees")
+plot(syminfo.shareholders, "S:shareholders")
+plot(syminfo.shares_outstanding_float, "S:shares_outstanding_float")
+plot(syminfo.shares_outstanding_total, "S:shares_outstanding_total")
+plot(syminfo.recommendations_buy, "S:recommendations_buy")
+plot(syminfo.recommendations_buy_strong, "S:recommendations_buy_strong")
+plot(syminfo.recommendations_date, "S:recommendations_date")
+plot(syminfo.recommendations_hold, "S:recommendations_hold")
+plot(syminfo.recommendations_sell, "S:recommendations_sell")
+plot(syminfo.recommendations_sell_strong, "S:recommendations_sell_strong")
+plot(syminfo.recommendations_total, "S:recommendations_total")
+plot(syminfo.target_price_average, "S:target_price_average")
+plot(syminfo.target_price_date, "S:target_price_date")
+plot(syminfo.target_price_estimates, "S:target_price_estimates")
+plot(syminfo.target_price_high, "S:target_price_high")
+plot(syminfo.target_price_low, "S:target_price_low")
+plot(syminfo.target_price_median, "S:target_price_median")
+plot(syminfo.expiration_date, "S:expiration_date")
+plot(close / syminfo.mintick, "S:mintick steps")
+
+// String fields, one table row each, compared after the last bar.
+var shown = table.new(position.bottom_right, 1, 19)
+if barstate.islast
+    table.cell(shown, 0, 0, syminfo.basecurrency)
+    table.cell(shown, 0, 1, syminfo.country)
+    table.cell(shown, 0, 2, syminfo.currency)
+    table.cell(shown, 0, 3, syminfo.current_contract)
+    table.cell(shown, 0, 4, syminfo.description)
+    table.cell(shown, 0, 5, syminfo.industry)
+    table.cell(shown, 0, 6, syminfo.isin)
+    table.cell(shown, 0, 7, syminfo.main_tickerid)
+    table.cell(shown, 0, 8, syminfo.prefix)
+    table.cell(shown, 0, 9, syminfo.root)
+    table.cell(shown, 0, 10, syminfo.sector)
+    table.cell(shown, 0, 11, syminfo.session)
+    table.cell(shown, 0, 12, syminfo.ticker)
+    table.cell(shown, 0, 13, syminfo.tickerid)
+    table.cell(shown, 0, 14, syminfo.timezone)
+    table.cell(shown, 0, 15, syminfo.type)
+    table.cell(shown, 0, 16, syminfo.volumetype)
+    table.cell(shown, 0, 17, syminfo.prefix("TPEX:6488"))
+    table.cell(shown, 0, 18, syminfo.ticker("TPEX:6488"))
+// @check Variables/syminfo.basecurrency @cells[0:0:0].text
+// @check Variables/syminfo.country @cells[0:1:0].text
+// @check Variables/syminfo.currency @cells[0:2:0].text
+// @check Variables/syminfo.current_contract @cells[0:3:0].text
+// @check Variables/syminfo.description @cells[0:4:0].text
+// @check Variables/syminfo.industry @cells[0:5:0].text
+// @check Variables/syminfo.isin @cells[0:6:0].text
+// @check Variables/syminfo.main_tickerid @cells[0:7:0].text
+// @check Variables/syminfo.prefix @cells[0:8:0].text
+// @check Variables/syminfo.root @cells[0:9:0].text
+// @check Variables/syminfo.sector @cells[0:10:0].text
+// @check Variables/syminfo.session @cells[0:11:0].text
+// @check Variables/syminfo.ticker @cells[0:12:0].text
+// @check Variables/syminfo.tickerid @cells[0:13:0].text
+// @check Variables/syminfo.timezone @cells[0:14:0].text
+// @check Variables/syminfo.type @cells[0:15:0].text
+// @check Variables/syminfo.volumetype @cells[0:16:0].text
+// @check syminfo.prefix @cells[0:17:0].text
+// @check syminfo.ticker @cells[0:18:0].text

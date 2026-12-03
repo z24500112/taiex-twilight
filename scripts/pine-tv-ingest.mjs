@@ -1,4 +1,4 @@
-// Usage: node scripts/pine-tv-ingest.mjs <downloaded capture.json> [--rows <prefix=namespace,...>]
+// Usage: node scripts/pine-tv-ingest.mjs <downloaded capture.json> [--rows <prefix=namespace,...>] [--site <snapshot.json>] [--by-symbol]
 // Stores a native TradingView capture saved by scripts/pine-tv-capture.js in
 // testdata. The capture's source must equal the probe program
 // testdata/<base>.pine, where <base> is the capture name without .json. The
@@ -32,7 +32,9 @@ if (!existsSync(programPath)) throw Error(`missing probe program testdata/${prog
 const source = readFileSync(programPath, 'utf8').replaceAll('\r\n', '\n')
 if (capture.source !== source) throw Error('the captured source differs from the probe program')
 const resolution = capture.chart.resolution
-const target = `${base}-${resolution}.json.gz`
+// --by-symbol keeps one capture per symbol and resolution, as <base>-<code>-<resolution>.
+const code = capture.chart.symbol.split(':').at(-1)
+const target = process.argv.includes('--by-symbol') ? `${base}-${code}-${resolution}.json.gz` : `${base}-${resolution}.json.gz`
 const packed = gzipSync(raw, {level: 9})
 writeFileSync(resolve(root, 'testdata', target), packed)
 
@@ -93,6 +95,13 @@ const entry = {
   first: time(capture.rows[0]), last: time(capture.rows.at(-1)), console: capture.console,
 }
 index.captures = [...index.captures.filter(c => c.file !== target), entry]
+// --site names a testdata snapshot of the site's own API responses. The replay
+// then reads the chart symbol's information from it instead of the capture.
+const site = option('--site')
+if (site) {
+  if (!existsSync(resolve(root, 'testdata', site))) throw Error(`missing site snapshot testdata/${site}`)
+  index.site = {file: site, sha256: sha(readFileSync(resolve(root, 'testdata', site)))}
+}
 index.rows = [...rows.values()]
 writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n')
 process.stdout.write(JSON.stringify({index: basename(indexPath), capture: target, rows: index.rows.length, bytes: packed.length}) + '\n')

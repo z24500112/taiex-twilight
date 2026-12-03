@@ -38,7 +38,8 @@ function nativeDrawings(capture) {
   const d = capture.drawings
   const color = index => {
     if (index === null || index === undefined) return null
-    if (d.isRGB) { const n = index >>> 0; return hex(n >> 16 & 255) + hex(n >> 8 & 255) + hex(n & 255) + hex(n >>> 24) }
+    // An isRGB study stores the color itself, red in the lowest byte.
+    if (d.isRGB) { const n = index >>> 0; return hex(n & 255) + hex(n >> 8 & 255) + hex(n >> 16 & 255) + hex(n >>> 24) }
     return cssColor(d.palette[index])
   }
   // The chart can hold more bars than the script ran on (calc_bars_count);
@@ -125,6 +126,14 @@ function compareDrawings(native, site) {
     const pairs = kind === 'cells'
       ? a.map(cell => [cell, b.find(other => other.table === cell.table && other.row === cell.row && other.column === cell.column)])
       : a.slice(-Math.min(a.length, b.length)).map((item, i) => [item, b[b.length - Math.min(a.length, b.length) + i]])
+    // Each native cell's text also has a column of its own, named by table,
+    // row and column, as "@cells[0:4:0].text".
+    if (kind === 'cells') for (const [left, right] of pairs) {
+      const same = left.text === right?.text
+      // An empty text is a value too (syminfo.basecurrency of a stock).
+      columns[`@cells[${left.table}:${left.row}:${left.column}].text`] = {compared: 1, valid: 1,
+        differences: same ? 0 : 1, ...(!same && {first: {native: left.text, site: right?.text ?? null}})}
+    }
     for (const field of Object.keys(a[0] ?? {})) {
       if (field === 'id') continue
       const stats = {compared: 0, valid: 0, differences: 0}

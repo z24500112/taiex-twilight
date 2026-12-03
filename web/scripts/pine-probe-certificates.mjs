@@ -11,7 +11,8 @@
 // A row passes when that report was produced by the build being checked, the
 // index, the captures and the program still have their recorded digests, the
 // comparison covers the verification window from 2021-01-01, and every column
-// of the row was compared on at least one valid bar with no difference.
+// of the row was compared with no difference on every capture and on at least
+// one valid bar of some capture.
 import {createHash} from 'node:crypto'
 import {existsSync, readdirSync, readFileSync} from 'node:fs'
 
@@ -33,6 +34,8 @@ export function probeCertificates(parityDirectory, hash) {
     if (!existsSync(testdata(index.program))) continue
     const source = readFileSync(testdata(index.program), 'utf8').replaceAll('\r\n', '\n')
     if (sha256(source) !== index.source_sha256 || report.source_sha256 !== index.source_sha256) continue
+    // A site snapshot that the replay read its symbol information from.
+    if (index.site && (!existsSync(testdata(index.site.file)) || sha256(readFileSync(testdata(index.site.file))) !== index.site.sha256)) continue
     const captures = index.captures ?? []
     // A daily, weekly or monthly capture covers the window from 2021. An
     // intraday capture starts at the first bar the data source still serves.
@@ -43,7 +46,9 @@ export function probeCertificates(parityDirectory, hash) {
       const listed = index.rows.find(r => r.kind === row.kind && r.name === row.name)
       if (!listed || row.passed !== true || !(row.compared > 0) || row.differences !== 0) continue
       const columns = report.captures.flatMap(c => listed.columns.map(title => c.columns?.[title]))
-      if (!columns.every(c => c && c.compared > 0 && c.valid > 0 && c.differences === 0)) continue
+      if (!columns.every(c => c && c.compared > 0 && c.differences === 0)) continue
+      // A column can be na on one capture (an ETF's shares) but not on all.
+      if (!listed.columns.every(title => report.captures.some(c => c.columns?.[title]?.valid > 0))) continue
       const key = row.kind + '|' + row.name
       certificates.set(key, [certificates.get(key), file + ' · ' + index.program].filter(Boolean).join(' · '))
     }
