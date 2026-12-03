@@ -568,9 +568,12 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 		args = append(args, metric.dataset, metric.key, key.Period, filings)
 		// Revenue and net income also read the provider statements for the
 		// quarters before TSMC's curated income filings: on MediaTek's daily
-		// chart the provider's revenue and net income match on every bar.
+		// chart the provider's revenue and net income match on every bar. So
+		// does the total of cost of revenue and operating expenses, which
+		// FactSet's reclassifications between the two leave unchanged
+		// (GlobalWafers' 2020 Q2 to 2021 Q4 match).
 		if (tsmc || curatedIssuer) && key.Period != "FH" && (metric.dataset == "TaiwanStockBalanceSheet" ||
-			key.Field == "TOTAL_REVENUE" || key.Field == "NET_INCOME") {
+			key.Field == "TOTAL_REVENUE" || key.Field == "NET_INCOME" || key.Field == "TOTAL_OPER_EXPENSE") {
 			historyFilings, historyLine = filings, metric.key
 		}
 		dataset, unit = metric.dataset, "TWD"
